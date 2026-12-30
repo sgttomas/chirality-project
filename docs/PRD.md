@@ -1,0 +1,246 @@
+# Chirality Project
+
+**Proposed product requirements** · [Try the two gauges](TWO_GAUGES.md)
+
+A project manager has priced two installations. The client accepts both,
+replaces a demonstration with a data handover and keeps the deadline.
+The engineer wants a specialist to perform the tests. Which parts of
+the offer can the team still count on? Can they deliver on time, and
+what will it now cost?
+
+Chirality Project helps project managers and engineers develop their own
+way of answering those questions. They can build a proposal, work out
+how to execute it and use that work throughout delivery. A colleague
+taking over should be able to find the grounds for an answer, challenge
+the method and make another plan.
+
+The first usable outcome runs from a proposal through award to the
+assessment of a change. It includes the effect of that change on a
+dated forecast. Recurring controls, formal change administration and
+completion extend the same work later. The requirements below describe
+proposed outcomes. The worked example illustrates them using invented
+records.
+
+## What Project adds to App
+
+[Chirality App](https://github.com/sgttomas/chirality-app) lets people
+work with agents, inspect files, compare saved workbooks and develop
+instruments. [Chirality Library](https://github.com/sgttomas/chirality-library)
+supplies methods for establishing a basis, dividing work, writing scopes
+and declaring needs. T3 Code provides App's host for conversations and
+optional executable Workflows.
+
+**Project connects a decision to the work that depends on it.** The
+person who changes a count can find which estimate allowed for it, what
+activities use the effort, which dates might move and who relied on
+those dates. Starting at a threatened milestone, the planner can go
+back to the affected work, constraints, quantities and assumptions.
+
+| Where the work lives | What the practitioner can do |
+| --- | --- |
+| The job | Keep authoritative records in the team's files and systems. Choose the methods, execution policies, people and decisions that govern this job. |
+| Project | Use project delivery Skills, reusable calculations and checks to develop a plan, trace a result and test a different way of doing the work. Keep the relationships open to inspection and correction. |
+| App | Select what to discuss, develop a method or view with an agent and examine a proposed change in context. A user-built dashboard can also run separately. |
+
+Start with a worksheet, a written method or an existing tool wherever it
+serves. A spreadsheet can calculate hire days. A comparison can show that
+two work order cells changed. Establishing whether each site was assigned
+the right order also needs an independent source of that relationship.
+Rechecking thousands of such assignments, booking shared capacity and
+reproducing a forecast are good uses of maintained software. Each major
+addition should identify who needs it, what they tried and which failure
+it addresses.
+
+## From the offer to the work
+
+**P01 · Establish the basis.** Start with a brief or enter a job already
+in progress. Identify the project, applicable source revisions, key
+assumptions, exclusions, constraints, outstanding decisions and people
+responsible. On an existing job, reconcile its own identifiers and issued
+positions first. Repeating setup must preserve local work and flag
+conflicts. A new job can use the Library's starting breakdown.
+
+**P02 · Define the contribution.** Relate each objective and scope item
+to the packages and deliverables that address it. A scope of work says
+what the recipient needs, who is responsible and what will demonstrate
+adequacy. Let the team find unassigned scope, overlap and work with no
+agreed basis. A useful partial estimate can precede a complete plan.
+Show its coverage and the limits on its use.
+
+**P03 · Describe a need from the recipient's side.** Retain the input,
+supplier, particular use, condition and timing. Preliminary dimensions
+may support layout while final issue still needs certification. Keep
+the uses distinct through reordering. Show separately what the supplier
+has undertaken, what arrived, whether it is adequate and who may
+authorise use. Where a need affects the schedule, show the activities,
+release condition and reason for the link. A link alone cannot establish
+a promise or grant permission.
+
+**P04 · Cost the proposed work.** Let the estimator choose how to derive
+quantities, effort, rates and allowances. Support internal labour,
+quoted or purchased items and charges that depend on duration in the
+first job. Show units, currency, time basis, sources, assumptions and
+rounding. Reconcile contributions to totals, including shared items,
+repeated work and omissions. Cost and client price have separate grounds.
+A quote covering two sites may be valid in total even if no site split
+or labour profile is known.
+
+**P05 · Make the execution plan govern the calculation.** Turn the
+team's chosen sequence, release rules, calendars, crew limits, resource
+availability and priorities into a dated plan. Show the effect of logic
+alone and of finite capacity. Identify waits, conflicts, unserved work
+and dates at risk. A practitioner can compare changing the sequence
+with changing the resources and inspect the bookings behind each date.
+Reprice time-dependent charges on the resulting spans.
+
+**P06 · Reconcile work across representations.** An estimate line may
+fund several activities. An activity may draw on several lines. Check
+coverage, amounts, units and assignments in both directions against
+the intended scope. Expose missing or duplicate portions, including a
+required check left unfunded after a split. Allow a supported purchase
+without invented labour hours. If the team cannot establish a mapping,
+retain the gap and qualify the affected result.
+
+**P07 · Issue an offer and reconcile the award.** Assemble the proposed
+scope, exclusions, execution assumptions, estimates, price, resources,
+dates and dependencies. Identify which premises still need commitments.
+Preserve each issued version. At award, account for retained, changed,
+removed, added and unresolved work in both directions. Let practitioners
+split or combine work, change the performer or change estimating methods
+without losing what was offered or agreed. Distinguish an award change
+from a subsequent internal choice. Require separate evidence for an
+authorised budget and schedule baseline, with their effective dates.
+
+## How a result earns reliance
+
+These requirements apply throughout delivery.
+
+**P08 · Keep a method open to revision.** Supply usable starting methods
+and known examples. Let a practitioner change a rule, such as the basis
+of effort or which eligible task gets a scarce crew, and try it in a
+separate case. Recover the earlier result and identify which inputs,
+method versions, policies and calculation components produced each
+answer. Compare an input change under one method and a method change
+on unchanged inputs. Keep limits on replay visible. An experiment leaves
+the last usable plan intact.
+
+**P09 · Use the team's instruments.** Start with editable workbooks and
+ordinary project records. Identify the owner, location, revision and
+meaning of each relied-on input. Show whether a value was observed,
+calculated or assumed, with evidence of relevant refresh and
+recalculation. A saved number alone cannot establish currency. Flag
+changed meanings even when amounts agree, or identify the unverified
+connection. Let people use the job's existing systems without maintaining
+the same fact by hand in two places.
+
+**P10 · Work directly and with an agent.** From App, let the person
+reach the project's files and their own views, including separate tools.
+Keep the job, subject, case, revision and selection evident when sharing
+work. If only a saved revision is available, identify the limit before
+using it to explain a preview. A late reply must remain attributable to
+the earlier selection. A person with the requisite files and tools can
+inspect the basis, revise a premise, calculate and investigate the result
+with App and agents closed and without a development environment.
+
+**P11 · Protect decisions and recover work.** Identify who may propose,
+perform, authorise, reverse and rely on an act. Use the applicable
+authority at the point of effect. A Skill, quotation or completed
+Workflow grants no approval. Where authority cannot be established,
+limit the operation to permitted examination or a proposal. Preserve
+originals and issued records. After interruption determine what took
+effect before retrying. Preserve intervening edits and expose uncertain
+outcomes. Carry only material the recipient may receive. Work must
+remain recoverable after a change of host, personnel or conversation.
+
+## From a change to completion
+
+**P12 · Assess a change at a reporting date.** In the first job, take a
+notice or finding through affected scope, intended uses, cost, remaining
+work, resource availability and dates. Reconcile incurred costs and
+commitments with the remaining estimate, counting each amount once.
+Compare the forecast with the plan, approved budget and contractual
+dates. Distinguish an expectation from permission to act, technical
+acceptance and commercial entitlement. Keep a pending effect in the
+forecast when that is the team's best expectation. Show what each
+possible decision would change.
+
+The next capabilities extend the first assessment into continuing
+administration. The first demonstration should expose the records they
+will need.
+
+**P13 · Maintain controls.** Reconcile dated actuals, quantities,
+progress under a stated credit rule, remaining work and the time-phased
+forecast. Leave missing returns unknown. Account for outstanding orders,
+corrections and disputes. Explain movement against both the prior report
+and the applicable approved position. Preserve issued reports when later
+evidence changes the outlook.
+
+**P14 · Manage a change through its disposition.** Follow a technical,
+operational or commercial change from origin through assessment,
+authorisation, implementation and verification. Identify affected work
+already performed, pending decisions and responsibility for residuals.
+Apply the authorised extent once, including partial approval or
+rejection. A technical release, an internal funding decision, a
+contract amendment and an instruction to proceed can happen separately.
+Keep unrelated work moving while a decision waits.
+
+**P15 · Close and hand over.** Reconcile delivered and accepted scope,
+remaining balances, commitments, changes and continuing obligations.
+Identify what prevents closure and who has agreed to receive outstanding
+work. Let a successor recover the applicable evidence and methods and
+identify what they cannot repeat. A package can close before the job
+where the governing terms allow it.
+
+## What to preserve and how to examine it
+
+Keep the established ability to price labour, construct activity
+networks, level resources, examine staffing and uncertainty, explain
+what governed a result and replay an earlier calculation. Assess existing
+implementations together with their checks before replacing any of them.
+For unchanged behaviour, compare contributions, allocations, dates,
+capacity, refusal cases and reproducibility under the same inputs and
+policies. Where simulation is used, identify the population, seeds,
+sampling method and unresolved runs. Distinguish a forecast percentile
+from the probability of meeting a commitment. Investigate discrepancies
+before relying on a replacement.
+
+The first exercise uses one currency, one calendar, a fixed crew
+arrangement and explicit hires. It need not implement a general
+purchasing system, a common server, a new workbook editor, a dedicated
+desktop or a catalogue of dashboard components. The project view,
+whether arranged by basis, scope, estimate, schedule, cases, progress,
+change or completion, should serve a decision the user is making.
+
+| Examination | What would count against the design |
+| --- | --- |
+| Develop the [two gauges](TWO_GAUGES.md) from the offer through a changed forecast. Reorganise the work at award. | Balanced totals conceal different obligations, double counting or an impossible booking. |
+| Reorder a register and move workbook rows. Keep a stale result, withdraw one supporting input and then restore it. | A different use is silently selected, an unsupported value appears current or the remaining supported work is lost. |
+| Hold inputs fixed and change one allocation rule. Restore the old case. Change focus while an explanation is pending. | The two results cannot be reproduced or the explanation follows the wrong case. |
+| Interrupt an authorised update immediately before and after its effect. Repeat after an unrelated edit and a partial decision. | A duplicate change, lost work or an uncertain result reported as settled. |
+| Hand a second team a job with a lump-sum subcontract and fixed weekly appointments. Let them use their own files. | They must invent labour, inherit the first team's rules or recover the author's conversation. |
+
+For **fitness in use**, observe a project manager and engineer preparing
+and defending a proposal, a planner revising the work after award and a
+colleague continuing it without the original agent. Compare their work
+with their usual tools given the same information and assistance. Ask
+what they had to re-enter, which disagreement they discovered in time
+and which decision they would stand behind. Observe an actual reporting
+cut, change and handover before claiming fitness for those stages.
+
+## Decisions still open
+
+- **First work environment.** The product owner and practitioners should
+  choose the first workbook and scheduling environments before committing
+  to formats or automation. Try saved cases and existing App selections
+  first. If users repeatedly lose which revision was examined, evaluate
+  a dedicated interaction with the App team.
+- **Calculation coverage.** Before committing to a particular implementation,
+  the engineering leads should compare supported cases, refusal behaviour
+  and maintenance needs. The owner decides any change to a reference
+  method. A second calendar, additional currencies and new risk models
+  need evidence from a further job before being promised.
+- **Reliance and distribution.** The organisation identifies decision
+  rights and the adequacy of records on its jobs. The product owner
+  decides the access boundary before live operations and the material
+  eligible for distribution before publication. A design decision confers
+  neither access nor distribution rights.
