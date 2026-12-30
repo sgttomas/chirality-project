@@ -18,5 +18,5 @@ methods and continue working in their usual tools after closing App.
 This repository is for developing the product. Each delivery project keeps
 its own records, methods and decisions. There is no product release yet.
 
-Read the [product requirements](docs/PRD.md) or follow a
+Read the [proposed product requirements](docs/PRD.md) or follow a
 [two-gauge job](docs/TWO_GAUGES.md) from offer to changed forecast.

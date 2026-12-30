@@ -23,12 +23,13 @@ records.
 
 ## What Project adds to App
 
-[Chirality App](https://github.com/sgttomas/chirality-app) lets people
-work with agents, inspect files, compare saved workbooks and develop
-instruments. [Chirality Library](https://github.com/sgttomas/chirality-library)
+At the [examined App revision](https://github.com/sgttomas/chirality-app/blob/43d2b9b5e4f375e594c3914a5d7bf4f2aebc6cac/README.md#ask-about-a-workbook)
+people can compare saved workbooks and quote cells into a draft message.
+The quote records what was shown. It omits the project revision and case.
+A stored formula result may be stale. T3 Code hosts conversations and
+optional executable Workflows. [Chirality Library](https://github.com/sgttomas/chirality-library)
 supplies methods for establishing a basis, dividing work, writing scopes
-and declaring needs. T3 Code provides App's host for conversations and
-optional executable Workflows.
+and declaring needs.
 
 **Project connects a decision to the work that depends on it.** The
 person who changes a count can find which estimate allowed for it, what
@@ -36,11 +37,15 @@ activities use the effort, which dates might move and who relied on
 those dates. Starting at a threatened milestone, the planner can go
 back to the affected work, constraints, quantities and assumptions.
 
-| Where the work lives | What the practitioner can do |
+The [program architecture](https://github.com/sgttomas/chirality-library/blob/91ecb08119ae2d12d7ed95b9599e0e5dec1b76b2/docs/SYSTEM_ARCHITECTURE.md)
+proposes building on App. The following division describes the intended
+experience. It assumes no new feature in App.
+
+| Where the work lives | What the practitioner should be able to do |
 | --- | --- |
 | The job | Keep authoritative records in the team's files and systems. Choose the methods, execution policies, people and decisions that govern this job. |
 | Project | Use project delivery Skills, reusable calculations and checks to develop a plan, trace a result and test a different way of doing the work. Keep the relationships open to inspection and correction. |
-| App | Select what to discuss, develop a method or view with an agent and examine a proposed change in context. A user-built dashboard can also run separately. |
+| App | Select what to discuss, develop a method or view with an agent and examine a proposed change in context. Keep a custom view as a project file or separate program. |
 
 Start with a worksheet, a written method or an existing tool wherever it
 serves. A spreadsheet can calculate hire days. A comparison can show that
@@ -50,6 +55,25 @@ Rechecking thousands of such assignments, booking shared capacity and
 reproducing a forecast are good uses of maintained software. Each major
 addition should identify who needs it, what they tried and which failure
 it addresses.
+
+## What the first job needs
+
+P01–P12 form the proposed first scope. The project ontology consists
+of the distinctions and relationships in those requirements. A team
+can keep its own terms and file layouts. Project must let another
+person follow each relationship and check where it came from.
+
+| Work | Start with | What Project should provide beyond that |
+| --- | --- | --- |
+| Basis, decomposition, scopes and needs (P01–P03) | Library methods, project Skills and the team's registers and documents | Reuse register queries. Check identities, revisions, coverage and distinct uses even after rows move. Leave the adequacy of a technical input to its recipient. |
+| Estimate and plan (P04–P06) | Editable formulas, quotations, planning assumptions and existing calculation tools | Maintain checks from priced work to bookings and back. Reuse labour calculations and capacity scheduling where qualified. A worksheet can add a purchase or calculate hire on the verified span. |
+| Proposal, award and methods (P07–P08) | The issued documents, a correspondence table and separately saved cases | Check for missing or double allocations and replay the identified calculation. The team explains why an obligation survived, changed or ended. |
+| Working in App and ordinary tools (P09–P11) | Workbook and file selections, a project Skill and the job's existing revision and approval procedures | Provide a local check that identifies the subject and tested inputs, detects stale evidence and returns a result a person can reopen. Keep authoritative actions in the responsible system. |
+| First assessment (P12) | A dated worksheet and the organisation's own records | Recalculate the affected plan, reconcile charges, identify exposed commitments and compare a proposed decision with the unchanged approved position. |
+
+The maintained calculations and checks can be small programs callable
+from the team's tools. A new editor, automated approval service or
+common database has no demonstrated role in this first job.
 
 ## From the offer to the work
 
@@ -128,18 +152,23 @@ the last usable plan intact.
 ordinary project records. Identify the owner, location, revision and
 meaning of each relied-on input. Show whether a value was observed,
 calculated or assumed, with evidence of relevant refresh and
-recalculation. A saved number alone cannot establish currency. Flag
-changed meanings even when amounts agree, or identify the unverified
+recalculation. A saved number alone cannot establish that the calculation
+is current. Flag changed meanings even when amounts agree, or identify the unverified
 connection. Let people use the job's existing systems without maintaining
 the same fact by hand in two places.
 
-**P10 · Work directly and with an agent.** From App, let the person
-reach the project's files and their own views, including separate tools.
-Keep the job, subject, case, revision and selection evident when sharing
-work. If only a saved revision is available, identify the limit before
-using it to explain a preview. A late reply must remain attributable to
-the earlier selection. A person with the requisite files and tools can
-inspect the basis, revise a premise, calculate and investigate the result
+**P10 · Work directly and with an agent.** In the first job, Project
+should produce a readable result naming the job, subject, saved case,
+source revisions, selection and method. The person can open or quote it
+in App, identify what a reply concerns and compare it with the current
+work. If the context is missing or changed, obtain the intended record
+before relying on the answer. A late reply about an earlier case must
+stay distinguishable after a switch. An unsaved preview remains outside
+this route. Live selection and running a dashboard inside App would
+need separate agreement and examination.
+
+A person with the requisite files and tools can inspect the basis,
+revise a premise, calculate and investigate the result
 with App and agents closed and without a development environment.
 
 **P11 · Protect decisions and recover work.** Identify who may propose,
@@ -151,6 +180,11 @@ originals and issued records. After interruption determine what took
 effect before retrying. Preserve intervening edits and expose uncertain
 outcomes. Carry only material the recipient may receive. Work must
 remain recoverable after a change of host, personnel or conversation.
+For the first assessment, read the approved position and prepare a
+separate proposal. The project manager uses the responsible system
+to act. After an interruption, reconcile that system's record before
+relying on a decision. Automatic application and retry of budget
+changes belong to P14 if subsequently undertaken.
 
 ## From a change to completion
 
@@ -193,13 +227,19 @@ where the governing terms allow it.
 
 ## What to preserve and how to examine it
 
-Keep the established ability to price labour, construct activity
-networks, level resources, examine staffing and uncertainty, explain
-what governed a result and replay an earlier calculation. Assess existing
-implementations together with their checks before replacing any of them.
+Preserve the meaning of scope, work units, receiver needs, releases,
+allocations and commitments when adapting tools. In the first job,
+retain direct labour pricing, network construction, resource levelling,
+staffing comparisons, explanations of dates and costs, and repeatable
+calculations. Assess existing implementations together with their
+checks before replacing any of them. Prior private reference results
+are unavailable here. Reuse is conditional on a permitted comparison
+or an independently established answer, and on distribution rights.
 For unchanged behaviour, compare contributions, allocations, dates,
 capacity, refusal cases and reproducibility under the same inputs and
-policies. Where simulation is used, identify the population, seeds,
+policies. Keep existing uncertainty and staffing search methods for
+separate qualification. Running simulations or optimising a roster is
+outside P01–P12. Where simulation is later used, identify the population, seeds,
 sampling method and unresolved runs. Distinguish a forecast percentile
 from the probability of meeting a commitment. Investigate discrepancies
 before relying on a replacement.
@@ -216,7 +256,8 @@ change or completion, should serve a decision the user is making.
 | Develop the [two gauges](TWO_GAUGES.md) from the offer through a changed forecast. Reorganise the work at award. | Balanced totals conceal different obligations, double counting or an impossible booking. |
 | Reorder a register and move workbook rows. Keep a stale result, withdraw one supporting input and then restore it. | A different use is silently selected, an unsupported value appears current or the remaining supported work is lost. |
 | Hold inputs fixed and change one allocation rule. Restore the old case. Change focus while an explanation is pending. | The two results cannot be reproduced or the explanation follows the wrong case. |
-| Interrupt an authorised update immediately before and after its effect. Repeat after an unrelated edit and a partial decision. | A duplicate change, lost work or an uncertain result reported as settled. |
+| Reopen a first assessment after losing a reply. For later P14 automation, interrupt an authorised update immediately before and after its effect. Repeat after an unrelated edit and a partial decision. | A duplicate change, lost work or an uncertain result reported as settled. |
+| For P13–P15, correct a return after issue, partially authorise already started work and try to close a package while a residual is disputed. | Yesterday's report changes, the same work is charged twice or responsibility disappears at handover. |
 | Hand a second team a job with a lump-sum subcontract and fixed weekly appointments. Let them use their own files. | They must invent labour, inherit the first team's rules or recover the author's conversation. |
 
 For **fitness in use**, observe a project manager and engineer preparing

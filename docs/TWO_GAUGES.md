@@ -18,8 +18,8 @@ specialist for the tests. The specialist's contract is 1,500, split
 equally between the sites. It replaces the internal testing allowance.
 
 The estimator works at 75 per internal hour. The proposal grouped the
-work by task. The execution plan **P1** splits design by site and
-combines installation and testing within each site package.
+work by task. The execution plan **P1** splits design by site. Each
+site package includes its design, installation and specialist test.
 
 | Offered work | Cost in R1 | Execution treatment | Cost in P1 |
 | --- | ---: | --- | ---: |
@@ -32,9 +32,10 @@ combines installation and testing within each site package.
 | **Total cost** | **4,600** | **40 internal hours plus purchases** | **4,900** |
 
 The manager separately approves **B1**, a cost budget of 4,900 and
-the P1 schedule. The two site packages each account for 1,950 before
-the common handover and hire. A retained demonstration in place of the
-handover would leave both money and hours unchanged while promising the
+the P1 schedule. Each site costs 600 for design, 600 for installation
+and 750 for testing, or 1,950. Add handover and hire once for the job.
+A retained demonstration in place of the handover would leave both
+money and hours unchanged while promising the
 wrong work.
 
 ## Can the team finish on time?
@@ -82,6 +83,9 @@ forecast. The contract and B1 still stand.
 | **Total** | **2,750** | **3,050** | **5,800** |
 
 The outstanding specialist commitment is already in the remaining cost.
+Charging the whole order as incurred and leaving nothing for the
+Outlet test would still give 5,800. It would overstate incurred cost
+and understate remaining cost by 750 each. Check which work was done.
 The nine extra hire days explain the 900 overrun against B1. The manager
 can seek earlier access or negotiate a break in hire. Neither saving is
 in this forecast. An access notice alone establishes no right to recover
@@ -99,16 +103,27 @@ the overrun from the client.
    days later. Hire days equal the final test day minus 2. Day 5 access
    preserves the day 7 finish. Day 6 costs an extra 100 but meets the
    deadline. Day 7 is the first whole-day access date that misses it.
-3. **Lose the reply.** Suppose an authorised internal order effective
-   day 5 adds 400 to the budget and nothing else. If delivery of the
-   decision is retried, the revised budget is still 5,300. B1 remains
-   recoverable. On unchanged evidence the overrun is 500, forecast cost
-   is 5,800, client price is 6,200 and the committed deadline is day 8.
-4. **Correct a report.** After issuing the day 4 forecast, receive a
+3. **Challenge the method.** Keep day 14 access and all work fixed.
+   Save a separate case that prices only active kit days at 100 per day
+   plus one 150 remobilisation charge after the gap, assuming immediate
+   return. Four active days plus that charge cost 550. The alternative
+   forecasts 5,050 and still finishes on day 16. Restore the continuous
+   hire rule and recover 5,800. Keep the alternative conditional until
+   the supplier agrees.
+4. **Lose the reply.** From the continuous hire forecast, assess an
+   internal order effective day 5 adding 400 to the budget alone. A
+   proposal leaves B1 in effect. If the reply is lost, check the
+   authoritative record. Without confirmation leave the outcome open.
+   With confirmation the current budget is 5,300 even if two copies
+   of the same order arrive. Preserve B1. The overrun becomes 500,
+   forecast cost stays 5,800, client price stays 6,200 and the
+   committed deadline stays day 8. A later automated P14 operation
+   would have to produce the same outcome after a retry.
+5. **Correct a report.** After issuing the day 4 forecast, receive a
    correction that moves expected access to day 15. Keep the earlier
    issue and its basis. On the same terms the new forecast is day 17
    and 5,900. Identify who relied on the earlier date.
-5. **Change the terms.** Replace the two separately priced tests with
+6. **Change the terms.** Replace the two separately priced tests with
    one lump sum that gives no split. Remove the evidence of the Inlet
    charge. Identify which total remains supported and which incurred
    and outstanding amounts now need evidence. Payment alone cannot
