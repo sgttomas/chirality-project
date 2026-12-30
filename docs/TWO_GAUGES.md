@@ -110,15 +110,17 @@ the overrun from the client.
    forecasts 5,050 and still finishes on day 16. Restore the continuous
    hire rule and recover 5,800. Keep the alternative conditional until
    the supplier agrees.
-4. **Lose the reply.** From the continuous hire forecast, assess an
-   internal order effective day 5 adding 400 to the budget alone. A
-   proposal leaves B1 in effect. If the reply is lost, check the
-   authoritative record. Without confirmation leave the outcome open.
-   With confirmation the current budget is 5,300 even if two copies
-   of the same order arrive. Preserve B1. The overrun becomes 500,
-   forecast cost stays 5,800, client price stays 6,200 and the
-   committed deadline stays day 8. A later automated P14 operation
-   would have to produce the same outcome after a retry.
+4. **Interrupt the local check.** Propose a 400 budget increase under
+   continuous hire. Stop the assessment while it checks for a decision.
+   Add a note about the next site meeting and reopen the assessment.
+   Keep the note. Without confirmation from the budget system, leave
+   the decision open and identify B1 as the last confirmed position.
+   Now supply two copies of that system's confirmed order C1, effective
+   day 5. The issued day 4 report still shows B1 of 4,900 and a 900
+   overrun. A day 5 comparison on the same forecast counts C1 once.
+   The budget is 5,300 and the overrun is 500. B1, the 5,800 forecast,
+   the 6,200 client price and the day 8 deadline remain unchanged.
+   The assessment only reads the external decision.
 5. **Correct a report.** After issuing the day 4 forecast, receive a
    correction that moves expected access to day 15. Keep the earlier
    issue and its basis. On the same terms the new forecast is day 17

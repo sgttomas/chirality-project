@@ -176,15 +176,18 @@ perform, authorise, reverse and rely on an act. Use the applicable
 authority at the point of effect. A Skill, quotation or completed
 Workflow grants no approval. Where authority cannot be established,
 limit the operation to permitted examination or a proposal. Preserve
-originals and issued records. After interruption determine what took
-effect before retrying. Preserve intervening edits and expose uncertain
-outcomes. Carry only material the recipient may receive. Work must
-remain recoverable after a change of host, personnel or conversation.
-For the first assessment, read the approved position and prepare a
-separate proposal. The project manager uses the responsible system
-to act. After an interruption, reconcile that system's record before
-relying on a decision. Automatic application and retry of budget
-changes belong to P14 if subsequently undertaken.
+originals and issued records. Carry only material the recipient may
+receive. Work must remain recoverable after a change of host, personnel
+or conversation.
+
+For the first assessment, Project reads the approved position and
+prepares a separate proposal. The project manager acts in the system
+that owns the budget. If a local check stops, reopen the assessment,
+preserve intervening edits and check the decision against that system's
+record. Leave an unconfirmed outcome open. Identify each confirmed order
+and count it once in comparisons from its effective date. Preserve the
+original baseline and earlier reports. Project neither submits nor
+retries a budget change in this first scope.
 
 ## From a change to completion
 
@@ -216,6 +219,9 @@ already performed, pending decisions and responsibility for residuals.
 Apply the authorised extent once, including partial approval or
 rejection. A technical release, an internal funding decision, a
 contract amendment and an instruction to proceed can happen separately.
+If automated application is later authorised, determine what took
+effect before any retry. Preserve unrelated edits and keep an uncertain
+outcome open.
 Keep unrelated work moving while a decision waits.
 
 **P15 · Close and hand over.** Reconcile delivered and accepted scope,
@@ -255,8 +261,9 @@ change or completion, should serve a decision the user is making.
 | --- | --- |
 | Develop the [two gauges](TWO_GAUGES.md) from the offer through a changed forecast. Reorganise the work at award. | Balanced totals conceal different obligations, double counting or an impossible booking. |
 | Reorder a register and move workbook rows. Keep a stale result, withdraw one supporting input and then restore it. | A different use is silently selected, an unsupported value appears current or the remaining supported work is lost. |
-| Hold inputs fixed and change one allocation rule. Restore the old case. Change focus while an explanation is pending. | The two results cannot be reproduced or the explanation follows the wrong case. |
-| Reopen a first assessment after losing a reply. For later P14 automation, interrupt an authorised update immediately before and after its effect. Repeat after an unrelated edit and a partial decision. | A duplicate change, lost work or an uncertain result reported as settled. |
+| Hold inputs fixed and change one rule, such as the hire terms in the example. Restore the old case. Change focus while an explanation is pending. | The two results cannot be reproduced or the explanation follows the wrong case. |
+| P11–P12. Interrupt a local check, edit an unrelated note and reopen the assessment. Withhold external confirmation, then supply two copies of the same confirmed order. Compare dates on either side of its effective date. | An unconfirmed decision appears settled, the order counts twice or too early, the baseline or earlier report changes, the note disappears or Project writes to the budget system. |
+| For any later P14 automation, interrupt an authorised update immediately before and after its effect. Repeat with an unrelated edit and a partial decision. | A retry duplicates the effect, exceeds the authorised extent, loses other work or treats an uncertain outcome as settled. |
 | For P13–P15, correct a return after issue, partially authorise already started work and try to close a package while a residual is disputed. | Yesterday's report changes, the same work is charged twice or responsibility disappears at handover. |
 | Hand a second team a job with a lump-sum subcontract and fixed weekly appointments. Let them use their own files. | They must invent labour, inherit the first team's rules or recover the author's conversation. |
 
