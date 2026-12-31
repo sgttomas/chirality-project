@@ -23,7 +23,10 @@ has its own root folder for its decomposition, work and decisions.
 There is no product release yet.
 
 Start with [the delivery organisation and its first project](docs/ORGANISATION_AND_PROJECT.md).
-Then [follow the manager and engineer](docs/WORKING_TOGETHER.md)
-in App and their own files.
-Read the [proposed product requirements](docs/PRD.md) or check the
-[two-gauge calculations](docs/TWO_GAUGES.md) from offer to changed forecast.
+Explore [what to bring to a new bid or a job in progress](docs/ONBOARDING.md).
+The [project ontology](docs/PROJECT_ONTOLOGY.md) remains open for
+discussion. Try its distinctions on the records your team uses.
+
+[Follow the manager and engineer](docs/WORKING_TOGETHER.md) in App and
+their own files, read the [proposed product requirements](docs/PRD.md)
+or check the [two-gauge calculations](docs/TWO_GAUGES.md).

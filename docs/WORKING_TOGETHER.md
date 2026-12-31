@@ -117,6 +117,15 @@ offer. Keep the source revisions alongside them. A later edit to the
 profile must leave that basis intact. Keep the client's request,
 bid rates and job decisions with the job.
 
+**Manager** — We also use a register you haven't asked about.
+
+**Agent** — What do you use it to decide? Show me one entry and the
+work it refers to. I can suggest where it fits and what else it affects.
+
+See [onboarding a new bid or a job in progress](ONBOARDING.md) for
+examples of placing a new input, correcting the agent's interpretation
+and tracing an order across work and cost records.
+
 ### 1. Prepare the offer · P01–P04
 
 **Manager, in App.** Open the job folder. Quote the request for two

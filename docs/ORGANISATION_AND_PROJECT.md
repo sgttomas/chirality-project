@@ -87,45 +87,19 @@ checker or carry over an approval.
 
 ## What the agent brings
 
-These four questions describe the general project ontology. The agent
-should use it to understand the team's language, even when the team has
-never used a formal breakdown.
+The [project ontology](PROJECT_ONTOLOGY.md) is a working proposal.
+The agent asks what constitutes the project and its scope, how the work
+and resources serve objectives and commitments, and how a deliverable
+relates to its scope of work and dependencies.
 
-**What constitutes a project?** People undertake a bounded effort for
-a purpose under particular conditions. Identify the intended results,
-who needs them, who is undertaking the work and the constraints on
-delivery. A project can be under consideration before anyone has
-committed to deliver it.
+During [onboarding](ONBOARDING.md), the team can introduce any record
+or practice. Ask what it tells them and who uses it. An order may cover
+two site packages. The specialist can finish one test while the other
+site is waiting for access. The team needs to follow the order to each
+use without charging for it twice.
 
-**What constitutes scope?** Scope sets the bounds of the results and
-work under consideration. It identifies inclusions, exclusions, interfaces
-with others and points still to settle. Trace each to its source or
-assumption. “Supply two gauges” leaves open who installs them and who
-provides access.
-
-**How does the work fit together?** An objective identifies a condition
-for success. A commitment identifies what someone has undertaken to do,
-for whom and under what conditions. Packages organise scope. Within a
-package a deliverable is a contribution with a responsible party and a
-result someone can use. Several deliverables can serve one objective,
-and one deliverable can serve several obligations. Activities produce
-or check those results. They take time and use resources such as people
-and equipment. Sharing one kit across two sites can make an otherwise
-plausible pair of dates impossible.
-
-**How do a deliverable, its scope of work and its dependencies relate?**
-The scope of work states the contribution, its purpose, boundaries and
-criteria for adequacy. A dependency says what the receiving deliverable
-needs, from whom, for which use, when and in what condition. A drawing
-may suffice for layout while its certified revision is needed for issue.
-The receiver can identify both needs before the supplier agrees to
-either. Establish separately what was promised, what was received and
-whether it can be used.
-
-The practitioner and agent decide together how to represent this team's
-execution philosophy in a calculation, what carries through an award
-and what counts as a change. The job's sources and circumstances matter
-to each answer.
+The practitioner and agent work out the execution philosophy, continuity
+at award and meaning of a change from the circumstances of the job.
 
 ## From the client's documents to a plan
 

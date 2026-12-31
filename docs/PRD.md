@@ -65,9 +65,11 @@ it addresses.
 ## What the first job needs
 
 P01–P12 form the proposed first scope. The
-[project ontology](ORGANISATION_AND_PROJECT.md#what-the-agent-brings)
-describes a project, its scope, the work and resources that serve its
-objectives and commitments, and each deliverable's scope and dependencies.
+[project ontology](PROJECT_ONTOLOGY.md) remains open for examination.
+Start with what constitutes a project and its scope, how objectives,
+commitments, packages, deliverables, activities and resources relate,
+and how each deliverable relates to its scope of work and dependencies.
+Test these ideas against the team's own terms, records and decisions.
 Teams can keep their own terms and file layouts.
 
 The practitioner and agent work out how the execution philosophy affects
@@ -105,6 +107,17 @@ and references selected and permitted for reuse. Recheck applicability
 and access. Appointments, approvals, job records and exceptions stay
 with their source.
 
+Use the [onboarding subjects](ONBOARDING.md#what-the-organisation-does-and-what-this-job-needs)
+as prompts, including the team's planning, control, quality and commercial
+records. The practitioner can introduce any other subject. Use a real
+entry or example to propose which practice, project, scope, result or
+need it concerns, who relies on it and why. Distinguish a reusable
+practice, a job-specific fact and evidence for a claim. Show several
+uses of one source where relevant. Let the practitioner correct the
+interpretation or add a relationship in their own terms. Revisit the
+affected uses after a correction. Keep uncertain uses open. No particular
+set of registers is required to begin.
+
 Then start from the brief or enter a job in progress. Identify the job
 root, sources and revisions, applicable practices, assumptions, exclusions,
 constraints, outstanding decisions and people responsible. Reconcile an
@@ -114,6 +127,14 @@ alongside the source revisions used. Preserve the basis for each result
 when the profile or a referenced source changes.
 Show missing or conflicting evidence and which uses depend on resolving
 it. Repeating setup must preserve local work and flag conflicts.
+
+For a new bid, show the work the sources support, where assumptions
+enter the first estimate and schedule, and which questions matter next.
+When joining a live job, start from the decision and date in question.
+Distinguish what has been issued, authorised, performed, forecast or
+proposed. Follow evidence back to its source. The first scope uses
+existing records for planning and assessment. Recurring controls and
+change administration remain under P13–P14.
 
 Let people and agents follow the work from sources through decomposition,
 scopes and dependencies to the estimate and schedule using the available
@@ -127,6 +148,11 @@ what the recipient needs, who is responsible and what will demonstrate
 adequacy. Let the team find unassigned scope, overlap and work with no
 agreed basis. A useful partial estimate can precede a complete plan.
 Show its coverage and the limits on its use.
+
+Where the team uses a work breakdown structure, control accounts or
+different groupings for engineering and procurement, show how each
+relates to the work. Preserve the team's identifiers and the basis for
+each match. Flag gaps before assigning a responsibility, charge or date.
 
 **P03 · Describe a need from the recipient's side.** Retain the input,
 supplier, particular use, condition and timing. Preliminary dimensions
@@ -314,6 +340,8 @@ progress, change or completion as useful.
 | --- | --- |
 | Start with no organisation. Save a profile, use it on a job, then copy it for a different organisation. Change a referenced procedure and require an external certifier on the second job. | The copy alters the original, imports private job material, confers authority or silently revises the first job's basis. The second job claims certification without evidence. |
 | After the offer, edit only the original profile to remove a review requirement. Leave the referenced procedures unchanged. Reopen the offer with a colleague. | The earlier review requirement disappears or the colleague mistakes the requirement for evidence that the review happened. |
+| Start a bid with a brief and a prior example. Add an unfamiliar record, then correct one interpretation. | The team must complete a fixed intake, an old appointment carries over, the correction misses an affected use or the record has to be duplicated. |
+| Join the [gauge job](ONBOARDING.md#joining-a-project-in-progress) with one order across two sites. Replace the Inlet accrual with its matching invoice. Compare a pending extension with a later partial grant. | The same charge counts twice, the forecast changes merely because an invoice arrived, or an action, request or partial grant changes the deadline beyond its authority. |
 | Check a handover against the test records, then try to use it to compare two elevations measured from different local zeros. | Correct transcription is taken as evidence that the operator can make the comparison. |
 | Pause while waiting for access information. Revise the source and resume, with and without a Workflow. | The old answer passes for a fresh calculation, an unrelated result is discarded or the team needs a running Workflow to recover the saved work. |
 | Develop the [two gauges](TWO_GAUGES.md) from the offer through a changed forecast. Reorganise the work at award. | Balanced totals conceal different obligations, double counting or an impossible booking. |
@@ -328,7 +356,9 @@ progress, change or completion as useful.
 For **fitness in use**, observe a team setting up its organisation
 profile and reusing it on a second job. See which questions it can
 skip, which references it can still follow and which practices it
-needs to reconsider. Observe a project manager and engineer preparing
+needs to reconsider. Ask the team to introduce something outside the
+prompts, correct the agent and explain where that correction matters.
+Observe a project manager and engineer preparing
 and defending a proposal, a planner revising the work after award and
 a colleague continuing it without the original agent. Compare their work
 with their usual tools given the same information and assistance. Ask
@@ -338,6 +368,11 @@ cut, change and handover before claiming fitness for those stages.
 
 ## Decisions still open
 
+- **Project ontology.** Examine which relationships a practitioner
+  needs the agent to recognise across different delivery arrangements.
+  In particular, test different meanings of a package and different
+  units of issue, responsibility and use. The current examples leave
+  those questions open.
 - **Profile handling.** The organisation profile describes the team and
   refers to materials maintained elsewhere. Where to save a profile,
   how to share it and how to resolve references across machines remain
