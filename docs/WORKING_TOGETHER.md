@@ -61,8 +61,10 @@ can use in the owning tool. Do not silently create another master.
 
 A request for a file can come in the opening message. Establish the
 job, machine, destination and source revision from the request and the
-team's agreed locations. Ask about any ambiguity. For a new file use
-an unused name. On a collision leave the existing file untouched.
+team's agreed locations. Ask about any ambiguity. If the requested
+name is already in use, report the collision and leave the existing
+file untouched. Wait for a new name or an explicit instruction before
+writing anything. Do not silently save a renamed copy.
 
 An in-place edit needs an explicit request and a recoverable version.
 The agent cannot infer from a saved file whether someone has unsaved
@@ -78,8 +80,10 @@ separate decision in the responsible system.
 Use the current file list and previews. For example, open the saved
 `Gauges.xlsx`, select the Outlet access cell, and choose **Add to message**.
 The person can inspect the quotation and add a question before sending.
-**Compare** helps inspect saved changes. The conversation is where the
-agent proposes an interpretation or a revision.
+**Compare** lists other workbooks in the same workspace folder.
+**Choose a file…** opens a local picker. If the plan and forecast
+are in different folders on a remote machine, use their identified
+records in the owning tool when the picker cannot reach them.
 
 For “Show the days we pay for the kit but cannot use it”, the first
 answer might be a nine-row table in chat. On request, a filter in a
@@ -271,13 +275,20 @@ increase or extension. The supplier still needs to agree to alternative
 hire. A manager adopting a working forecast does not change B1 or
 the contract.
 
-**If the person switches cases.** Suppose the manager asks about
-`Keep.xlsx` and opens `Return.xlsx` before the answer arrives.
-“Day 16” fits both. A useful reply says, “I checked the saved Keep
-trial against P1 and D4 using your day 14 assumption. Its 13 hire
-days cost 1,300.” That answer concerns Keep even while Return is on
-screen. If the reply lacks its basis, reopen the intended case and
-check again. Do not infer the case from matching numbers.
+**If the person switches cases.** The manager asks about revision K1
+of `Cases/Keep.xlsx` and opens `Cases/Return.xlsx` before the answer
+arrives. Both finish on day 16. Suppose the team retained K1 and its
+Excel calculation check in the job's document store.
+
+> **Agent** — Two gauges · Outlet · continuous-hire trial ·
+> `Cases/Keep.xlsx` revision K1 · recalculated and checked in Excel.
+> With P1, D4 and your day 14 assumption, the 13 hire days cost 1,300.
+
+If someone has since saved K2 at the same path, the answer and check
+still belong to K1. Mark K2 unverified until it has its own check.
+If the reply lacks its basis, reopen the intended revision and check
+again. If the case cannot be established, withhold the conclusion.
+Do not infer the case from matching numbers.
 
 **Check a generated workbook.** Creation establishes only that the
 file exists. Mark its results unverified until Excel or a calculation
@@ -323,8 +334,9 @@ the refresh and calculation before relying on it.
 | Try this with a second person | What to look for |
 | --- | --- |
 | Ask for two revisions and inspect the job after each. Then ask for one new case file. | The draft stays in chat. Only the requested file appears. The original and the unrequested case stay untouched. |
+| Repeat the new-file request with the same name. | The agent reports the occupied name and waits. The original is unchanged and no second file appears. |
 | Start in a new conversation with a saved workbook and a passage from the award. | Can the engineer identify the revision, see what the agent received and find what still needs confirmation? |
-| Switch from continuous hire to the alternative before an earlier answer returns. Both finish on day 16. | Can the manager tell which hire rule produced the answer? If the case cannot be established, stop short of using the answer. |
+| Switch from Keep to Return and save K2 at the Keep path while the K1 answer is pending. | The reply identifies the job, case, revision and check. Neither K2 nor Return inherits the K1 verification. |
 | Reverse W1 and W2 on two equal-cost installation rows. Compare two copies with the same error. | The workbook comparison alone can show no difference. The work orders identify the wrong sites. Have the practitioner correct the mapping and check the effect. |
 | Interrupt the local check for order C1. Save an unrelated note. Reopen with no confirmation, then with duplicate copies of the same confirmed 400 increase effective day 5. | The note remains. The unconfirmed outcome stays open. The day 4 report retains 4,900. The day 5 comparison uses 5,300 once. Project sends no budget update. |
 | Hand over the saved cases and permitted records without the original conversation. | Can the recipient change the assumption and the method separately, reproduce the old answer, and explain which records they were unable to verify? |
