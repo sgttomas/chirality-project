@@ -20,10 +20,11 @@ The manager can open the changed scope, the engineer can follow the hours
 into the plan, and either can challenge the answer. Next week a colleague
 should be able to repeat the calculation without the conversation.
 
-This is a walkthrough of the proposed first job under P01–P12. It
-describes what the team should experience. File names, sheet names
-and the panel arrangement are examples for discussion. The job keeps
-its own names and governing systems.
+**The first draft stays in conversation until the person asks for a
+file. The first job uses App's existing files and previews.** This
+walkthrough applies those decisions to the proposed first job under
+P01–P12. File names, sheet names and dialogue are examples. The job
+keeps its own names and governing systems.
 
 ## Where each participant works
 
@@ -31,7 +32,7 @@ its own names and governing systems.
 | --- | --- | --- |
 | Conversation in App | Point to a passage, cell range, file or saved case. Explain the decision and ask for an investigation or a draft. | The message and supplied context, plus whatever authorised operations can actually read. Answer with the case, consequence, grounds and a route back to the work. |
 | Project files in App | Find the relevant record. Inspect a saved version, compare workbook saves or quote a selection. | Refer to the exact record examined. A selected tab or moving cursor alone gives the agent no reliable target. |
-| The job workspace on the selected T3 Code machine | Keep the job's files, methods and decisions where the team can reopen them. | Through permitted tools, read named files, run an identified calculation or prepare an editable draft in an agreed location. Report what actually changed. |
+| The job workspace on the selected T3 Code machine | Keep the job's files, methods and decisions where the team can reopen them. | Through permitted tools, read named files or run a calculation without changing the job. Write only a requested file or edit, then report what actually changed. |
 | Word, Excel or the team's planning tool | Edit the document, formula, schedule or rule directly. Recalculate and save a distinct case. | Work from a retrievable saved version or a supplied extract. State what remains unverified. No access to unsaved edits is assumed. |
 | The organisation's systems | Issue the offer, confirm access, record the award, approve the budget or authorise a change. | Use permitted evidence of those acts in the assessment. The responsible people and systems retain each decision. |
 
@@ -43,37 +44,35 @@ can use in the owning tool. Do not silently create another master.
 
 ### What a request changes
 
-**Ask** for an explanation or a what-if and the agent answers in the
-conversation. **Draft** names work to prepare. In this proposal the agent
-uses the designated editable draft when authorised, identifies the saved
-version it started from and returns a link and a summary of the edits.
-The person can compare the result with that version and undo the draft
-change without losing intervening work. If the original has moved on or
-the tool cannot guarantee that recovery, prepare a separate revision or
-return a proposed edit. **Issue** and **approve** are distinct human
-actions in the responsible system. These verbs describe intent in plain
-conversation. They require no special command syntax.
+| Request in ordinary language | Where the result goes |
+| --- | --- |
+| “Revise the execution plan.” | Show the proposed replacement passage and its consequences in chat. |
+| “Change the sequence again.” | Revise that conversational draft. No job file has changed. |
+| “Save this as a new Word file called Field sequence.” | Create only the requested copy if supported and permitted. Return its location and identify the draft it contains. |
+| “Replace the sequence in my working plan with this one.” | Check the intended file, section and version. If a colleague has edited it, show the difference before proceeding. Preserve unrelated edits and a way to recover the prior version. |
 
-### What the right panel contributes
+A request for a file can come in the opening message. If the name
+already exists, a copy request gives no permission to overwrite it.
+If an edit would lose work or the tool cannot make it safely, leave
+the file alone. Offer the proposed text or formula in the conversation
+and explain how the person can apply it. Issuing or approving work is a
+separate decision in the responsible system.
 
-The first route uses the files and viewers already available in App.
-A proposed **Project** view would let the team arrange those same files,
-saved cases and their own tools by purpose. In this job, **Estimate**
-could open the engineer's workbook, **Schedule** the dated bookings,
-and **Cases** the comparison the manager saved. The same workbook may
-appear in more than one place. Each entry points to the same source.
+### What the right panel shows
 
-The team could ask, “Show the days we pay for the kit but cannot use it.”
-A filtered worksheet may do. If they build a separate dashboard, the
-entry should identify what it opens, the case it reads and how to
-refresh it. A missing tool leaves the underlying files accessible.
-The conversation can explore next steps. The panel need not prescribe
-a sequence or offer a catalogue of widgets.
+Use the current file list and previews. For example, open the saved
+`Gauges.xlsx`, select the Outlet access cell, and choose **Add to message**.
+The person can inspect the quotation and add a question before sending.
+**Compare** helps inspect saved changes. The conversation is where the
+agent proposes an interpretation or a revision.
 
-This proposal assumes neither an installed Project panel nor execution
-of job code inside App. Try the ordinary file route first. A dedicated
-view earns its place if, for instance, a second planner repeatedly
-opens the wrong case despite clear names and visible source revisions.
+For “Show the days we pay for the kit but cannot use it”, the first
+answer might be a nine-row table in chat. On request, a filter in a
+worksheet can keep that view useful next week. A team can also develop
+its own separate tools. No Project-specific tabs, dashboard catalogue
+or new editor are required. If a second planner repeatedly opens the
+wrong saved case, record which decision failed and try clearer references
+before proposing a panel change.
 
 ## Follow one job
 
@@ -89,14 +88,29 @@ review the context and send the request.
 **Agent, in the job workspace.** Identify the applicable sources and
 existing records. Start with the earliest missing contribution. Use
 the team's chosen methods for the design basis, scope and dependencies.
-Where drafting is authorised, prepare editable working material and
-identify its location. Report exclusions, assumptions and unanswered
-questions beside the work they affect. Preserve the incoming brief.
+Return draft wording and an estimate table in the conversation.
+Show exclusions, assumptions and unanswered questions beside the work
+they affect. Preserve the incoming brief.
+
+> **Agent** — I have allowed for installing and testing both gauges and
+> for one demonstration. The estimate is 56 internal hours at 75 USD
+> plus four days of kit hire at 100 USD, or 4,600 USD. I still need
+> the access dates to check the finish. The offer and execution plan
+> below are drafts. No files have changed.
 
 **Engineer, in the working files.** Confirm the proposed sequence,
 quantities and rates. Check separately what lets the team design a
 site and what permits entry. A drawing may answer the first question.
-The site authority's written permission answers the second.
+The site authority's written permission answers the second. The manager
+can iterate in the conversation, then request selected files.
+
+> **Manager** — Save the offer and execution plan as separate Word
+> drafts. Put the estimate and schedule in a new Gauges workbook.
+> Leave the client brief alone.
+
+These are candidate homes for work the team chooses to keep. The
+request above covers the two documents and workbook. Establishing
+registers and scopes would need its own request if they do not exist.
 
 | Contribution in this example | Editable home and review surface |
 | --- | --- |
@@ -117,8 +131,8 @@ the workbook. Revise dates in the plan and refresh the export.
 Keep a source link or permitted snapshot of
 the version used for each issued result.
 
-**Return to the manager.** Link the draft offer, the private cost basis
-and the assumptions needing a decision. The estimate is 4,600 USD.
+**Return to the manager.** Link the files actually saved and identify
+assumptions needing a decision. The estimate is 4,600 USD.
 The manager chooses the offered 6,000 USD price and day 8 commitment.
 The authorised issuer checks the outward material and issues R1
 through the team's usual procedure. Nothing in the request to draft
@@ -131,16 +145,20 @@ the new handover requirement. The agent compares that passage with
 R1 and checks the rest of the agreed scope where available. If only
 a passage is available, the reconciliation remains partial.
 
-On the **Award** sheet in `Gauges.xlsx` the team can follow a row in
-either direction. A useful row names the offer item, the applicable
-award clause or decision, the work taking it forward, the treatment
-and any unresolved difference.
+The agent first shows the comparison in the conversation. A useful row
+names the offer item, applicable award clause or decision, work taking
+it forward, treatment and unresolved differences.
 
 | What the manager sees | What the engineer checks |
 | --- | --- |
 | Both designs remain. One offer item now serves two site packages. | Eight hours for Inlet and eight for Outlet. Check each site against its work order. |
 | The client dropped the demonstration and added data handover. | Remove the former eight hours. Add eight hours after both tests. The total alone cannot distinguish the two obligations. |
 | Both tests remain. The team chose a specialist. | Remove 16 internal hours and count one 1,500 USD order covering two tests. Retain dates and access needs for both. |
+
+The manager asks for a working copy based on R1, with the comparison
+on **Award** and the revised schedule on **Bookings**. The engineer
+checks and saves it as plan P1. The exchange at the start of this
+walkthrough takes place against that saved revision.
 
 The planner checks the **Bookings** sheet. On day 4 the kit is in use
 at Inlet. Even if Outlet access is available that morning, installation
@@ -169,6 +187,8 @@ were only “explain this change” with an older quote, the agent should
 identify the saved value and ask for the changed value or a recalculated
 save. Preserve a colleague's concurrent edit. If the working file has
 changed since it was read, compare again before proposing an edit.
+If the engineer still has unsaved work, let them save or set it aside
+in Excel before any requested change to that file.
 
 **What the agent can return.** If the user supplies only the number
 14, the agent can explain the premise. A priced answer also requires
@@ -216,9 +236,10 @@ unsatisfied condition before a consequential change.
 | The person says | What changes and where |
 | --- | --- |
 | “Try day 14.” | Return a comparison in conversation. Leave saved working records untouched. A transient answer has no promise of replay. |
-| “Keep both cases.” | Save editable copies under `Cases/Keep.xlsx` and `Cases/Return.xlsx` with their inputs, rules, source revision and results. Leave the working forecast unchanged. |
-| “Use the site notice in the working forecast.” | Check the notice, case and reporting date. Prepare the continuous-hire forecast F1 in the working `Gauges.xlsx` against the identified P1 revision. Show the changed inputs and totals for review. The unconfirmed hire alternative stays separate. |
-| “Prepare a change assessment.” | Draft a separate `Access assessment.md` for the manager, with the affected work, forecast, alternatives, assumptions and outstanding decisions. No external submission follows. |
+| “Save both cases as separate Excel files.” | Save editable copies under `Cases/Keep.xlsx` and `Cases/Return.xlsx` with their inputs, rules, source revision and results. Leave the working forecast unchanged. |
+| “Revise the forecast using the notice.” | Check the notice, case and reporting date. Show the changed inputs, cost and finish in chat. Leave the workbook alone. |
+| “Save that continuous-hire forecast as F1 in my working Gauges workbook.” | Verify the target and starting revision, including any intervening save. Retain P1. Update only the requested working forecast if safe, then point to F1. Keep the unconfirmed hire alternative separate. |
+| “Prepare a change assessment.” | Draft the affected work, forecast, alternatives and outstanding decisions in chat. Only “Save the assessment in Access assessment.md” or an equivalent file request creates a document. No external submission follows. |
 | “Has the extra budget been approved?” | Check the permitted record in the responsible system or its supplied evidence. If unavailable, say so. Only a confirmed decision counts, once, from its effective date. |
 
 Here the manager receives site notice N1 before preparing the forecast.
@@ -261,6 +282,7 @@ the refresh and calculation before relying on it.
 
 | Try this with a second person | What to look for |
 | --- | --- |
+| Ask for two revisions and inspect the job after each. Then ask for one new case file. | The draft stays in chat. Only the requested file appears. The original and the unrequested case stay untouched. |
 | Start in a new conversation with a saved workbook and a passage from the award. | Can the engineer identify the revision, see what the agent received and find what still needs confirmation? |
 | Switch from continuous hire to the alternative before an earlier answer returns. Both finish on day 16. | Can the manager tell which hire rule produced the answer? If the case cannot be established, stop short of using the answer. |
 | Reverse W1 and W2 on two equal-cost installation rows. Compare two copies with the same error. | The workbook comparison alone can show no difference. The work orders identify the wrong sites. Have the practitioner correct the mapping and check the effect. |
@@ -283,7 +305,7 @@ inform the example. Existing jobs keep their own arrangements. The
 project-specific checks and the experiences above are design proposals.
 They have not been demonstrated in a deployed integration.
 
-Before decomposition, settle the ordinary drafting experience and the
-first panel behaviour with the product owner. Qualify the actual file
-formats, recalculation route, access and recovery on the selected host
-before relying on them in live work.
+The first draft and panel choices are settled. The examples leave open
+which native formats can be safely written on the selected host. Qualify
+each file operation, recalculation route, access boundary and recovery
+procedure before relying on it in live work.

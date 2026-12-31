@@ -20,8 +20,8 @@ dated forecast. Recurring controls, formal change administration and
 completion extend the same work later. The requirements below describe
 proposed outcomes. The worked example illustrates them using invented
 records. The [interaction walkthrough](WORKING_TOGETHER.md) illustrates
-where the person and agent would do the work. Its file names, proposed
-panel and sample exchanges remain design choices.
+P10 with example files and exchanges. Teams choose their own names and
+working formats.
 
 ## What Project adds to App
 
@@ -70,7 +70,7 @@ person follow each relationship and check where it came from.
 | Basis, decomposition, scopes and needs (P01–P03) | Library methods, project Skills and the team's registers and documents | Reuse register queries. Check identities, revisions, coverage and distinct uses even after rows move. Leave the adequacy of a technical input to its recipient. |
 | Estimate and plan (P04–P06) | Editable formulas, quotations, planning assumptions and existing calculation tools | Maintain checks from priced work to bookings and back. Reuse labour calculations and capacity scheduling where qualified. A worksheet can add a purchase or calculate hire on the verified span. |
 | Proposal, award and methods (P07–P08) | The issued documents, a correspondence table and separately saved cases | Check for missing or double allocations and replay the identified calculation. The team explains why an obligation survived, changed or ended. |
-| Working in App and ordinary tools (P09–P11) | Workbook and file selections, a project Skill and the job's existing revision and approval procedures | Provide a local check that identifies the subject and tested inputs, detects stale evidence and returns a result a person can reopen. Keep authoritative actions in the responsible system. |
+| Working in App and ordinary tools (P09–P11) | Conversation, existing file previews, a project Skill and the job's revision and approval procedures | Check the subject and inputs and expose stale evidence. Show drafts in conversation. On request, prepare a result the person can reopen. Keep authoritative actions in the responsible system. |
 | First assessment (P12) | A dated worksheet and the organisation's own records | Recalculate the affected plan, reconcile charges, identify exposed commitments and compare a proposed decision with the unchanged approved position. |
 
 The maintained calculations and checks can be small programs callable
@@ -159,15 +159,29 @@ is current. Flag changed meanings even when amounts agree, or identify the unver
 connection. Let people use the job's existing systems without maintaining
 the same fact by hand in two places.
 
-**P10 · Work directly and with an agent.** In the first job, Project
-should produce a readable result naming the job, subject, saved case,
-source revisions, selection and method. The person can open or quote it
-in App, identify what a reply concerns and compare it with the current
-work. If the context is missing or changed, obtain the intended record
-before relying on the answer. A late reply about an earlier case must
-stay distinguishable after a switch. An unsaved preview remains outside
-this route. Live selection and running a dashboard inside App would
-need separate agreement and examination.
+**P10 · Work directly and with an agent.** Show the first draft in the
+conversation. “Revise the estimate” or “update the execution plan” gives
+the person an answer to inspect and refine there. Leave the job files
+unchanged until the person explicitly asks for a file or an edit to one.
+An initial request can itself name that file operation. Creating a copy
+leaves the original intact. If the target or revision is uncertain,
+resolve it before writing. Identify what was saved, what stayed
+unchanged and any work the person must finish in the owning program.
+
+Use App's existing files and previews for the first job. Introduce a
+dedicated Project panel only if a demonstrated gap warrants a separate
+decision. No live selection, unsaved workbook view or embedded dashboard
+is assumed.
+
+Whether in conversation or a requested file, tie the result to the job,
+subject, source revisions, selection, method and any saved case used.
+Distinguish a premise supplied in the message from a saved input.
+If the case exists only in the conversation, describe it as a trial.
+A person can
+open or quote a saved result and compare it with the current work. If
+context is missing or changed, obtain the intended record before relying
+on the answer. A late reply about an earlier case must stay identifiable
+after a switch.
 
 A person with the requisite files and tools can inspect the basis,
 revise a premise, calculate and investigate the result
@@ -255,13 +269,14 @@ before relying on a replacement.
 The first exercise uses one currency, one calendar, a fixed crew
 arrangement and explicit hires. It need not implement a general
 purchasing system, a common server, a new workbook editor, a dedicated
-desktop or a catalogue of dashboard components. The project view,
-whether arranged by basis, scope, estimate, schedule, cases, progress,
-change or completion, should serve a decision the user is making.
+desktop or a catalogue of dashboard components. Teams can organise
+their existing files by basis, scope, estimate, schedule, cases,
+progress, change or completion as useful.
 
 | Examination | What would count against the design |
 | --- | --- |
 | Develop the [two gauges](TWO_GAUGES.md) from the offer through a changed forecast. Reorganise the work at award. | Balanced totals conceal different obligations, double counting or an impossible booking. |
+| Ask for two draft revisions in conversation. Then request just one case as a new file. Inspect the result with App's existing file views and reopen it in the owning tool. | A draft changed job files, an unrequested case was saved, the original changed, or the requested result can only be understood in the original conversation. |
 | Reorder a register and move workbook rows. Keep a stale result, withdraw one supporting input and then restore it. | A different use is silently selected, an unsupported value appears current or the remaining supported work is lost. |
 | Hold inputs fixed and change one rule, such as the hire terms in the example. Restore the old case. Change focus while an explanation is pending. | The two results cannot be reproduced or the explanation follows the wrong case. |
 | P11–P12. Interrupt a local check, edit an unrelated note and reopen the assessment. Withhold external confirmation, then supply two copies of the same confirmed order. Compare dates on either side of its effective date. | An unconfirmed decision appears settled, the order counts twice or too early, the baseline or earlier report changes, the note disappears or Project writes to the budget system. |
