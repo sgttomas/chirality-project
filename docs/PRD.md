@@ -1,6 +1,6 @@
 # Chirality Project
 
-**Proposed product requirements** · [Try the two gauges](TWO_GAUGES.md)
+**Proposed product requirements** · [Work with an agent](WORKING_TOGETHER.md) · [Try the two gauges](TWO_GAUGES.md)
 
 A project manager has priced two installations. The client accepts both,
 replaces a demonstration with a data handover and keeps the deadline.
@@ -19,7 +19,9 @@ assessment of a change. It includes the effect of that change on a
 dated forecast. Recurring controls, formal change administration and
 completion extend the same work later. The requirements below describe
 proposed outcomes. The worked example illustrates them using invented
-records.
+records. The [interaction walkthrough](WORKING_TOGETHER.md) illustrates
+where the person and agent would do the work. Its file names, proposed
+panel and sample exchanges remain design choices.
 
 ## What Project adds to App
 
