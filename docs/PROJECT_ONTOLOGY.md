@@ -1,6 +1,6 @@
 # Project ontology
 
-**Working definition for discussion** · [Onboarding](ONBOARDING.md) · [Product requirements](PRD.md)
+**[Working definition for discussion](PRD.md#decisions-still-open)** · [Onboarding](ONBOARDING.md) · [Product requirements](PRD.md)
 
 A planner maintains the schedule. An engineer reviews a drawing.
 Both contribute to the project. The schedule describes the engineer's
@@ -74,10 +74,11 @@ still required.
 
 ### A deliverable can continue throughout the project
 
-Consider the responsibility to maintain the project schedule. A planner
-may complete Friday's update and issue a forecast. Next week brings new
-information and another update under the same scope. Three questions
-can have different answers.
+Suppose the team includes schedule maintenance in the scope of its
+project management package. The schedule is a deliverable in that
+package. A planner may complete Friday's update and issue a forecast.
+Next week brings new information and another update under the same
+scope. Three questions can have different answers.
 
 - Was Friday's update completed?
 - Is that forecast still useful for today's decision?

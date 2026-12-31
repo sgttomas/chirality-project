@@ -168,9 +168,14 @@ can iterate in the conversation, then request selected files.
 This request covers two documents and a workbook during initial
 definition. It leaves registers and scopes alone. Suppose the team
 then accepts the decomposition and requests setup. It identifies the
-deliverables responsible for these drafts and asks to carry their
-working materials into the respective `Work/` folders. Keep the
-originals and the team's revision history intact.
+deliverable responsible for each draft and asks to copy the agreed
+revision into that deliverable's `Work/` folder for all further edits.
+
+For each file, check the copy against the agreed revision and identify
+the file in `Work/` to the team as the sole working source. Retain the
+original in `Drafts/` unchanged with its revision history. If the copy
+fails, cannot be verified or would overwrite an existing file, the
+original remains current. Report the problem and wait for direction.
 
 | Contribution in this example | Editable home and review surface |
 | --- | --- |

@@ -196,18 +196,29 @@ The [Library 5.4.0 entry convention](https://github.com/sgttomas/chirality-libra
 names `skills/` and `tools/`. It gives no standard home for `workflows/`.
 The [preparation helper](https://github.com/sgttomas/chirality-library/blob/f07ba047d05c061531b3fb4cf20a43d592a39fdc/skills/project-setup/resources/current-project.md#structural-preparation)
 creates the deliverable directory and initial declaration. It leaves
-`Work/` to the adopting project.
+out `Work/`. Chirality Project proposes to restore the [earlier
+`Work/` convention](https://github.com/sgttomas/chirality-library/blob/f07ba047d05c061531b3fb4cf20a43d592a39fdc/docs/alignment-manual/Chirality_in_Practice_Edition_3.md#a-production-contract)
+for engineering deliverables so that working materials can live beside
+the scope they serve.
+
+Git omits empty folders from a fresh checkout. When the team requests
+setup again, restore the missing folders. Flag any expected files
+that are missing. Creating an empty folder cannot recover those files.
 
 The project's entry instructions should lead a new participant to
 the methods the team has chosen. If a local Skill and a Library Skill
 share a name, identify the intended source and version before use.
 
-Queries for current deliverables should read only the project's live
-declarations. An example saved in `Work/` may include a historical
-`deliverable.yaml`. The [5.4.0 reader](https://github.com/sgttomas/chirality-library/blob/f07ba047d05c061531b3fb4cf20a43d592a39fdc/tools/deliverables/cli.py#L112-L150)
-searches recursively and can count the example as another deliverable
-or report a duplicate. This needs resolving before relying on such a
-query.
+Queries and checks of current work should use only the project's live
+declarations and scopes. An example saved in `Work/` may include a
+historical `deliverable.yaml`. The [5.4.0 reader](https://github.com/sgttomas/chirality-library/blob/f07ba047d05c061531b3fb4cf20a43d592a39fdc/tools/deliverables/cli.py#L112-L150)
+can count a different ID as another deliverable. With the same ID, it
+can keep the example, reject the live declaration as a duplicate and
+return a partial answer that omits a real dependency. When run across
+a project, the [boundary check](https://github.com/sgttomas/chirality-library/blob/f07ba047d05c061531b3fb4cf20a43d592a39fdc/tools/scope_of_work/check_boundary_owner_resolution.py#L242-L247)
+can also include an example's `ScopeOfWork.md`. Check which sources
+were used before relying on the result. Discard a partial answer
+returned with an error.
 
 Treat `workflows/` as a place for source. Keep unapproved drafts
 outside watched locations and loaders. A host can evaluate code on

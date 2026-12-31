@@ -153,8 +153,12 @@ Give each deliverable its own `Work/` folder beside `ScopeOfWork.md`
 and `deliverable.yaml`. Provide `skills/`, `tools/` and `workflows/`
 at the project root. The shared need for `workflows/` extends to
 software projects. The deliverable-level `Work/` requirement applies to
-the engineering projects served here. Keep examples and archived copies
-out of queries for current deliverables.
+the engineering projects served here.
+
+Where storage omits empty folders, repeating setup must restore them
+before work begins. Preserve existing files and flag missing work.
+Keep examples and archived copies out of queries and checks of current
+deliverables.
 
 **P02 · Define the contribution.** Relate each objective and scope item
 to the packages and deliverables that address it. A scope of work says
@@ -373,7 +377,9 @@ progress, change or completion as useful.
 
 | Examination | What would count against the design |
 | --- | --- |
-| Set up two engineering deliverables, save a working example with a historical declaration under one and repeat setup. | Existing work changes, either `Work/` folder is missing or a query counts the example as live work. |
+| Request a copy of each bid draft in its deliverable's `Work/` folder, one at a time. Leave the last destination occupied. | A file is overwritten, a successful copy leaves two working sources or the failed transfer displaces the original. |
+| Set up two engineering deliverables. Save work in one, leave the other empty, check out the project elsewhere and repeat setup. | Existing work changes or a required folder is missing after setup. |
+| Save an old scope and declaration under `Work/`. Try a different ID and then the same ID as the live deliverable. | A check treats the example as current, a query adds a deliverable or a live need disappears from the answer. |
 | Have a team save a local method, tool and workflow definition during delivery. Ask another participant to find the chosen versions. | The new participant must reconstruct the method from chat, a same-named method silently replaces it or saving starts a run. |
 | Have a planner issue one forecast, then revise remaining work under the same schedule deliverable. | The earlier issue changes, a second schedule owner is needed, the scope has to be rewritten merely to report progress or the first issue closes the responsibility. |
 | Start with no organisation. Save a profile, use it on a job, then copy it for a different organisation. Change a referenced procedure and require an external certifier on the second job. | The copy alters the original, imports private job material, confers authority or silently revises the first job's basis. The second job claims certification without evidence. |
