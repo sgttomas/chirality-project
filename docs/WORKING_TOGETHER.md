@@ -10,10 +10,12 @@ and checked plan available, this is the exchange we want to support.
 > **Manager** — They still want both gauges, but the demonstration has gone. What
 > changed, can we still make day 8, and where can I check the answer?
 
-> **Agent** — Yes, on the assumptions in plan P1. Award A1 replaces
+> **Agent** — Two gauges · saved plan P1 · Excel check using one kit.
+>
+> Yes, on P1's access assumptions. Award A1 replaces
 > the demonstration in offer R1 with a data handover. Testing is still
 > required at both sites. P1 finishes on day 7 if access arrives as
-> expected. In the P1 version of **Gauges.xlsx**, open **Award** for
+> expected. In **Plan/P1/Gauges.xlsx**, open **Award** for
 > the scope change and **Bookings** for the day we need the kit at Outlet.
 
 The manager can open the changed scope, the engineer can follow the hours
@@ -25,6 +27,12 @@ file. The first job uses App's existing files and previews.** This
 walkthrough applies those decisions to the proposed first job under
 P01–P12. File names, sheet names and dialogue are examples. The job
 keeps its own names and governing systems.
+
+Keep the identity of a result next to the answer, including in chat.
+Use the shortest wording that distinguishes the job, selection, saved
+sources, method, calculation route and any trial premise. These names
+refer to specific versions retained by the team. A filename or a
+matching finish date alone cannot establish which version was used.
 
 ## Where each participant works
 
@@ -51,11 +59,18 @@ can use in the owning tool. Do not silently create another master.
 | “Save this as a new Word file called Field sequence.” | Create only the requested copy if supported and permitted. Return its location and identify the draft it contains. |
 | “Replace the sequence in my working plan with this one.” | Check the intended file, section and version. If a colleague has edited it, show the difference before proceeding. Preserve unrelated edits and a way to recover the prior version. |
 
-A request for a file can come in the opening message. If the name
-already exists, a copy request gives no permission to overwrite it.
-If an edit would lose work or the tool cannot make it safely, leave
-the file alone. Offer the proposed text or formula in the conversation
-and explain how the person can apply it. Issuing or approving work is a
+A request for a file can come in the opening message. Establish the
+job, machine, destination and source revision from the request and the
+team's agreed locations. Ask about any ambiguity. For a new file use
+an unused name. On a collision leave the existing file untouched.
+
+An in-place edit needs an explicit request and a recoverable version.
+The agent cannot infer from a saved file whether someone has unsaved
+work. Establish that other edits have been saved or set aside and
+that the file is closed for the update, then recheck the starting
+revision. If a safe edit cannot be established, leave the file alone.
+Offer text the person can apply or suggest a new copy. Wait for a file
+request before creating that copy. Issuing or approving work remains a
 separate decision in the responsible system.
 
 ### What the right panel shows
@@ -92,11 +107,11 @@ Return draft wording and an estimate table in the conversation.
 Show exclusions, assumptions and unanswered questions beside the work
 they affect. Preserve the incoming brief.
 
-> **Agent** — I have allowed for installing and testing both gauges and
-> for one demonstration. The estimate is 56 internal hours at 75 USD
-> plus four days of kit hire at 100 USD, or 4,600 USD. I still need
-> the access dates to check the finish. The offer and execution plan
-> below are drafts. No files have changed.
+> **Agent** — Two gauges · offer draft in chat · calculated from the
+> brief and your allowances. I get 4,600 USD. Design, installation
+> and testing each take 16 hours across the two sites. The demonstration
+> adds eight. That's 56 hours at 75 USD plus four hire days at 100 USD.
+> I still need access dates to check the finish. No files have changed.
 
 **Engineer, in the working files.** Confirm the proposed sequence,
 quantities and rates. Check separately what lets the team design a
@@ -104,9 +119,10 @@ site and what permits entry. A drawing may answer the first question.
 The site authority's written permission answers the second. The manager
 can iterate in the conversation, then request selected files.
 
-> **Manager** — Save the offer and execution plan as separate Word
-> drafts. Put the estimate and schedule in a new Gauges workbook.
-> Leave the client brief alone.
+> **Manager** — In the job's Drafts folder on our project machine,
+> create Offer.docx, Execution plan.docx and Gauges.xlsx from this
+> draft. Put the estimate and schedule in the workbook. Leave the
+> client brief alone.
 
 These are candidate homes for work the team chooses to keep. The
 request above covers the two documents and workbook. Establishing
@@ -155,10 +171,12 @@ it forward, treatment and unresolved differences.
 | The client dropped the demonstration and added data handover. | Remove the former eight hours. Add eight hours after both tests. The total alone cannot distinguish the two obligations. |
 | Both tests remain. The team chose a specialist. | Remove 16 internal hours and count one 1,500 USD order covering two tests. Retain dates and access needs for both. |
 
-The manager asks for a working copy based on R1, with the comparison
+The manager requests a new working copy based on R1, with the comparison
 on **Award** and the revised schedule on **Bookings**. The engineer
-checks and saves it as plan P1. The exchange at the start of this
-walkthrough takes place against that saved revision.
+recalculates and checks it in Excel. The team retains the checked
+`Plan/P1/Gauges.xlsx` and its sources as the P1 revision in its
+document store. Subsequent forecasts get their own revisions.
+The opening exchange takes place against P1.
 
 The planner checks the **Bookings** sheet. On day 4 the kit is in use
 at Inlet. Even if Outlet access is available that morning, installation
@@ -175,8 +193,10 @@ in for any of those acts.
 
 ### 3. Ask about a change · P08–P12
 
-It is the end of day 4. Both designs and Inlet field work are complete.
-The engineer has typed 14 in Excel. The last saved workbook still says 4.
+It is the end of day 4. The team's saved progress return D4 records
+both designs and the Inlet field work complete at planned cost.
+The engineer has typed 14 in an open Excel copy. The saved P1 workbook
+still says 4.
 
 > **Engineer** — What if Outlet access moves to day 14? Compare keeping
 > the kit with returning it. Leave the plan alone.
@@ -216,8 +236,11 @@ Check the input revision and returned run before relying on its dates.
 
 **An answer in App might read**
 
-> **Agent** — I tried day 14 from your question against P1 and the
-> day 4 actuals. Both cases finish on day 16 if written access arrives
+> **Agent** — Two gauges · Outlet trial in chat · P1 and D4 · local
+> calculation of continuous hire and return with remobilisation.
+>
+> I used day 14 from your question. P1 still says day 4.
+> Both cases finish on day 16 if written access arrives
 > then. That's eight working days late. The job costs 5,800 with
 > continuous hire, or 5,050 if the supplier agrees to take the kit
 > back and return it immediately when needed. The 750 saving comes
@@ -236,9 +259,9 @@ unsatisfied condition before a consequential change.
 | The person says | What changes and where |
 | --- | --- |
 | “Try day 14.” | Return a comparison in conversation. Leave saved working records untouched. A transient answer has no promise of replay. |
-| “Save both cases as separate Excel files.” | Save editable copies under `Cases/Keep.xlsx` and `Cases/Return.xlsx` with their inputs, rules, source revision and results. Leave the working forecast unchanged. |
+| “Save both cases as separate Excel files in the job's Cases folder.” | Create `Cases/Keep.xlsx` and `Cases/Return.xlsx` as new trials. Retain P1 and D4 as sources, day 14 as a message assumption, each hire rule and the calculation status. Leave the working forecast unchanged. |
 | “Revise the forecast using the notice.” | Check the notice, case and reporting date. Show the changed inputs, cost and finish in chat. Leave the workbook alone. |
-| “Save that continuous-hire forecast as F1 in my working Gauges workbook.” | Verify the target and starting revision, including any intervening save. Retain P1. Update only the requested working forecast if safe, then point to F1. Keep the unconfirmed hire alternative separate. |
+| “Save the continuous-hire forecast as a new F1 workbook in Forecasts.” | Create `Forecasts/F1.xlsx` from the checked P1 and D4 records, citing notice N1 for the access expectation. Keep P1 and both trials intact. Identify the new file and what remains to be checked. |
 | “Prepare a change assessment.” | Draft the affected work, forecast, alternatives and outstanding decisions in chat. Only “Save the assessment in Access assessment.md” or an equivalent file request creates a document. No external submission follows. |
 | “Has the extra budget been approved?” | Check the permitted record in the responsible system or its supplied evidence. If unavailable, say so. Only a confirmed decision counts, once, from its effective date. |
 
@@ -248,9 +271,25 @@ increase or extension. The supplier still needs to agree to alternative
 hire. A manager adopting a working forecast does not change B1 or
 the contract.
 
+**If the person switches cases.** Suppose the manager asks about
+`Keep.xlsx` and opens `Return.xlsx` before the answer arrives.
+“Day 16” fits both. A useful reply says, “I checked the saved Keep
+trial against P1 and D4 using your day 14 assumption. Its 13 hire
+days cost 1,300.” That answer concerns Keep even while Return is on
+screen. If the reply lacks its basis, reopen the intended case and
+check again. Do not infer the case from matching numbers.
+
+**Check a generated workbook.** Creation establishes only that the
+file exists. Mark its results unverified until Excel or a calculation
+tool qualified for the method has refreshed the relevant inputs,
+recalculated and checked the results, and the checked revision has
+been saved. If this step needs the engineer, say exactly what to do
+and leave the calculation open. Apply this to the original estimate,
+both saved trials and the working forecast.
+
 ### 5. Reopen the work without the conversation · P08–P12
 
-A colleague opens the saved F1 revision of `Gauges.xlsx` in Excel. One
+A colleague opens the checked `Forecasts/F1.xlsx` in Excel. One
 **Result** sheet can provide the following information. These entries illustrate a
 checked working forecast following the notice. In a job, the references
 must resolve to the actual saved records.
@@ -258,7 +297,7 @@ must resolve to the actual saved records.
 | Field | What the colleague sees |
 | --- | --- |
 | Subject | Two gauges · Outlet access · end of day 4 · working forecast F1 |
-| Source and comparison | Site notice N1, expected access day 14. Actuals through day 4. Compare with the retained P1 schedule, B1 budget and A1 deadline. |
+| Source and comparison | Site notice N1, expected access day 14. Progress return D4 through day 4. Compare with the retained P1 schedule, B1 budget and A1 deadline. |
 | Selection | Outlet installation W2, specialist test, shared kit hire and final data handover. Inlet work W1 is complete. |
 | Method | Inlet first, one kit, consecutive working days. Continuous hire at 100 USD per day from day 3 through the last test, inclusive. |
 | Result | 2,750 incurred + 3,050 remaining = 5,800 USD. Day 16 finish. Nine days later than P1, eight later than A1. |
@@ -267,8 +306,9 @@ must resolve to the actual saved records.
 
 Keep links to the source rows, formulas, dated bookings and evidence
 with the result. Where the team cannot retain a source, say what can
-still be established. Returning from a Workflow or reopening a file
-does not repeat the calculation.
+still be established. A resumed Workflow may return a stored result.
+Opening a workbook may trigger calculation. Neither observation by
+itself proves that the intended calculation ran on current inputs.
 
 **Direct check.** In a copy of F1, change only expected access to
 day 15. Recalculate and inspect the bookings. Installation moves to
@@ -293,8 +333,15 @@ the refresh and calculation before relying on it.
 
 [App's workbook and document interactions](https://github.com/sgttomas/chirality-app/blob/43d2b9b5e4f375e594c3914a5d7bf4f2aebc6cac/README.md#ask-about-a-workbook)
 support quoting saved selections into a message for the person to send.
-A quote omits the job revision. App's **Compare** supports examining
-workbook changes. It does not establish which record governs the job.
+A quote omits the job revision. The viewer normally shows saved values.
+It may calculate when results were never saved or the workbook requests
+calculation on opening. Neither route establishes Excel recalculation.
+The previous save available in **Compare** lasts only until reload.
+For a workbook too large to display in full, quoting and comparison
+are unavailable. PDF quotation needs the desktop viewer and selectable
+text. If a selection cannot be shared, identify the gap and use an
+authorised passage or extract with its source.
+
 A Skill can help an agent ask the right questions. A calculation tool
 must supply the results it claims. A Workflow may coordinate repeated
 steps when enabled. No run status settles a project decision.

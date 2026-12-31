@@ -177,8 +177,8 @@ Whether in conversation or a requested file, tie the result to the job,
 subject, source revisions, selection, method and any saved case used.
 Distinguish a premise supplied in the message from a saved input.
 If the case exists only in the conversation, describe it as a trial.
-A person can
-open or quote a saved result and compare it with the current work. If
+A person can open or quote a saved result and compare it with the
+current work. If
 context is missing or changed, obtain the intended record before relying
 on the answer. A late reply about an earlier case must stay identifiable
 after a switch.
