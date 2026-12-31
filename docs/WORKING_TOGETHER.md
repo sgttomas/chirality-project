@@ -39,7 +39,6 @@ matching finish date alone cannot establish which version was used.
 | Surface | What the person does | What the agent gets or returns |
 | --- | --- | --- |
 | Conversation in App | Point to a passage, cell range, file or saved case. Explain the decision and ask for an investigation or a draft. | The message and supplied context, plus whatever authorised operations can actually read. Answer with the case, consequence, grounds and a route back to the work. |
-| Saved organisation profile | Describe the organisation and point to materials maintained elsewhere. Select, create or copy a profile. | Draft in conversation. Save only on request. Identify which sources can be examined and what the team still needs to establish for this job. |
 | Project files in App | Find the relevant record. Inspect a saved version, compare workbook saves or quote a selection. | Refer to the exact record examined. A selected tab or moving cursor alone gives the agent no reliable target. |
 | The job workspace on the selected T3 Code machine | Keep the job's files, methods and decisions where the team can reopen them. | Through permitted tools, read named files or run a calculation without changing the job. Write only a requested file or edit, then report what actually changed. |
 | Word, Excel or the team's planning tool | Edit the document, formula, schedule or rule directly. Recalculate and save a distinct case. | Work from a retrievable saved version or a supplied extract. State what remains unverified. No access to unsaved edits is assumed. |
@@ -98,19 +97,25 @@ before proposing a panel change.
 
 ### Start with the delivery organisation · P01
 
-**Manager, in App.** Choose the organisation that will do the work.
-If none is set up, [start with the agent's questions](ORGANISATION_AND_PROJECT.md).
-Enter a new profile or copy a suitable one, review the description and
-references, then ask to save it for reuse. A later job can start by
-selecting that profile.
+**Manager, in conversation.** Name the organisation and point to its
+saved profile if it has one. For example, “Use Field Team A's profile
+for this offer. Here's the file.” If the agent cannot read the file,
+provide a permitted extract and identify its source. For a new
+organisation, [start with the agent's questions](ORGANISATION_AND_PROJECT.md)
+or ask for a draft based on another profile. Review the description
+and references in conversation, then ask to save the profile for reuse.
 
 **Agent, in conversation.** Identify which methods the team normally
 uses and where it maintains them. For example, the profile may point
 to the estimating procedure. Establish which revision applies, then
 ask where the rates for this offer come from. A missing rate leaves
 the affected cost open. The team can still examine scope.
-Keep the client's request, rates for this bid and decisions about
-this job in the job's own records when the manager asks to save them.
+
+When the manager asks to save the job basis, include the profile
+revision the team can retrieve or describe the practices used for this
+offer. Keep the source revisions alongside them. A later edit to the
+profile must leave that basis intact. Keep the client's request,
+bid rates and job decisions with the job.
 
 ### 1. Prepare the offer · P01–P04
 
@@ -359,6 +364,11 @@ the refresh and calculation before relying on it.
 | Hand over the saved cases and permitted records without the original conversation. | Can the recipient change the assumption and the method separately, reproduce the old answer, and explain which records they were unable to verify? |
 
 ## Scope of the proposal
+
+The [App revision examined](https://github.com/sgttomas/chirality-app/tree/43d2b9b5e4f375e594c3914a5d7bf4f2aebc6cac/frontend)
+has no store or picker for delivery organisation profiles. This proposal
+uses conversation and existing file views. [Profile storage, sharing and
+references across machines](PRD.md#decisions-still-open) remain open.
 
 [App's workbook and document interactions](https://github.com/sgttomas/chirality-app/blob/43d2b9b5e4f375e594c3914a5d7bf4f2aebc6cac/README.md#ask-about-a-workbook)
 support quoting saved selections into a message for the person to send.

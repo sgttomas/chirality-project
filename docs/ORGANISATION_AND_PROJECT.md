@@ -130,10 +130,18 @@ to each answer.
 ## From the client's documents to a plan
 
 Open the **individual project's root folder**. Its decomposition, scopes,
-needs and records belong there. Identify the selected organisation,
-the practices that apply and the versions actually used. If E2 changes
-after the offer, keep the earlier basis recoverable. Compare the revisions
-with the team before applying the new one. If the old source is unavailable,
+needs and records belong there. When saving the basis, identify the
+organisation and the revisions of the sources used. Keep a retrievable
+profile revision or describe the practices applied in the job record.
+
+Suppose Field Team A later edits its profile so that small offers no
+longer need a discipline lead's check. The estimating guide E2 stays
+the same. A colleague reopening the gauge offer must still see that a
+lead's check was required. To find out whether it happened, look for
+the review evidence on that job.
+
+If E2 itself changes, compare the revisions with the team before using
+the new one. Preserve the earlier basis. If the old source is unavailable,
 identify the affected assumptions and limits on repeating the estimate.
 A job-specific exception stays on that job.
 
@@ -149,12 +157,20 @@ Here is how the proposed experience could build on that guide.
 | Establish what the recipient needs from each contribution. Identify the evidence and each distinct use of an input. | `scope-of-work` and `dependency-extract` guide the scopes and declarations of need. |
 | Estimate the work, including the checks. Relate hours and purchases to activities, book resources, test dates and reprice duration-dependent items. | Use the team's methods and instruments. Project should connect and check the estimate and schedule in both directions. [Try the gauges](TWO_GAUGES.md). |
 
-In this edition only the `WORKING_ITEMS` role can select
-[`project-decomp`](https://github.com/sgttomas/chirality-library/blob/f07ba047d05c061531b3fb4cf20a43d592a39fdc/skills/project-decomp/execution.json)
-and [`project-setup`](https://github.com/sgttomas/chirality-library/blob/f07ba047d05c061531b3fb4cf20a43d592a39fdc/skills/project-setup/execution.json).
-The agent can discuss a proposed breakdown in conversation. Creating
-files requires a request covering them and the necessary permissions.
-On an existing job, establish what is already usable and resume there.
+The manager can discuss the whole job in conversation. The agent
+coordinating that conversation as `HELP_HUMAN` can select the source
+preparation Skill and involve the appropriate roles for the other four.
+The links below give the role limits for Library 5.4.0.
+
+| Skill | Roles that can select it |
+| --- | --- |
+| [`prepare-sources-and-dbm`](https://github.com/sgttomas/chirality-library/blob/f07ba047d05c061531b3fb4cf20a43d592a39fdc/skills/prepare-sources-and-dbm/execution.json) | `HELP_HUMAN`, `HELPS_HUMANS`, `WORKING_ITEMS`, `TASK` |
+| [`project-decomp`](https://github.com/sgttomas/chirality-library/blob/f07ba047d05c061531b3fb4cf20a43d592a39fdc/skills/project-decomp/execution.json) and [`project-setup`](https://github.com/sgttomas/chirality-library/blob/f07ba047d05c061531b3fb4cf20a43d592a39fdc/skills/project-setup/execution.json) | `WORKING_ITEMS` |
+| [`scope-of-work`](https://github.com/sgttomas/chirality-library/blob/f07ba047d05c061531b3fb4cf20a43d592a39fdc/skills/scope-of-work/execution.json) and [`dependency-extract`](https://github.com/sgttomas/chirality-library/blob/f07ba047d05c061531b3fb4cf20a43d592a39fdc/skills/dependency-extract/execution.json) | `TASK`, `WORKING_ITEMS`, `HELPS_HUMANS` |
+
+Creating files requires a request covering them and the necessary
+permissions. On an existing job, establish what is already usable
+and resume there.
 
 ### Does the handover work for the operator?
 

@@ -108,8 +108,10 @@ with their source.
 Then start from the brief or enter a job in progress. Identify the job
 root, sources and revisions, applicable practices, assumptions, exclusions,
 constraints, outstanding decisions and people responsible. Reconcile an
-existing job's own identifiers and issued positions first. Preserve the
-basis used for each result when a profile or a referenced source changes.
+existing job's own identifiers and issued positions first. Retain a
+retrievable profile revision or the applicable practices with the job,
+alongside the source revisions used. Preserve the basis for each result
+when the profile or a referenced source changes.
 Show missing or conflicting evidence and which uses depend on resolving
 it. Repeating setup must preserve local work and flag conflicts.
 
@@ -311,6 +313,7 @@ progress, change or completion as useful.
 | Examination | What would count against the design |
 | --- | --- |
 | Start with no organisation. Save a profile, use it on a job, then copy it for a different organisation. Change a referenced procedure and require an external certifier on the second job. | The copy alters the original, imports private job material, confers authority or silently revises the first job's basis. The second job claims certification without evidence. |
+| After the offer, edit only the original profile to remove a review requirement. Leave the referenced procedures unchanged. Reopen the offer with a colleague. | The earlier review requirement disappears or the colleague mistakes the requirement for evidence that the review happened. |
 | Check a handover against the test records, then try to use it to compare two elevations measured from different local zeros. | Correct transcription is taken as evidence that the operator can make the comparison. |
 | Pause while waiting for access information. Revise the source and resume, with and without a Workflow. | The old answer passes for a fresh calculation, an unrelated result is discarded or the team needs a running Workflow to recover the saved work. |
 | Develop the [two gauges](TWO_GAUGES.md) from the offer through a changed forecast. Reorganise the work at award. | Balanced totals conceal different obligations, double counting or an impossible booking. |
@@ -322,9 +325,12 @@ progress, change or completion as useful.
 | For P13–P15, correct a return after issue, partially authorise already started work and try to close a package while a residual is disputed. | Yesterday's report changes, the same work is charged twice or responsibility disappears at handover. |
 | Hand a second team a job with a lump-sum subcontract and fixed weekly appointments. Let them use their own files. | They must invent labour, inherit the first team's rules or recover the author's conversation. |
 
-For **fitness in use**, observe a project manager and engineer preparing
-and defending a proposal, a planner revising the work after award and a
-colleague continuing it without the original agent. Compare their work
+For **fitness in use**, observe a team setting up its organisation
+profile and reusing it on a second job. See which questions it can
+skip, which references it can still follow and which practices it
+needs to reconsider. Observe a project manager and engineer preparing
+and defending a proposal, a planner revising the work after award and
+a colleague continuing it without the original agent. Compare their work
 with their usual tools given the same information and assistance. Ask
 what they had to re-enter, which disagreement they discovered in time
 and which decision they would stand behind. Observe an actual reporting
