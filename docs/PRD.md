@@ -25,6 +25,16 @@ of a change. The [two-gauge case](TWO_GAUGES.md) and
 
 ## What Project adds to App
 
+[Chirality App](https://github.com/sgttomas/chirality-app/blob/43d2b9b5e4f375e594c3914a5d7bf4f2aebc6cac/docs/PRD.md#1-purpose)
+is a dependency of Project. App gives people a place to develop
+instruments, methods and applications. Project extends that capability
+into [project delivery](https://github.com/sgttomas/chirality-library/blob/ad4569eaed37d59d079394154bd219e9420fd21d/docs/SYSTEM_ARCHITECTURE.md#developing-a-practice-through-its-use)
+through a Project-specific build of App's custom frontend for T3 Code.
+Project must retain App's general capabilities in full, including its
+standalone offline workspace for developing methods. People should be
+able to develop an instrument without setting up an organisation or a
+delivery job.
+
 At the [examined App revision](https://github.com/sgttomas/chirality-app/blob/43d2b9b5e4f375e594c3914a5d7bf4f2aebc6cac/README.md#ask-about-a-workbook)
 people can compare saved workbooks and quote cells into a draft message.
 The quote records what was shown. It omits the project revision and case.
@@ -43,7 +53,13 @@ decline that method on its own terms.
 
 This direction draws on the [Chirality Framework](https://github.com/sgttomas/chirality-library/blob/f07ba047d05c061531b3fb4cf20a43d592a39fdc/docs/thesis/CHIRALITY_FRAMEWORK.md#whose-capability-is-extended)
 and the thesis on [what a firm retains](https://github.com/sgttomas/chirality-library/blob/f07ba047d05c061531b3fb4cf20a43d592a39fdc/docs/thesis/09_discussion.md#938-what-the-firm-retains).
-It assumes no new App feature.
+
+The first job uses existing App interactions and requires no change
+to App itself. Where a delivery task warrants a new interaction,
+extend the Project build. For instance,
+if planners repeatedly apply a comparison to the wrong forecast, showing
+the job, case and revision beside that comparison may help. Test that
+with the planners before committing to a new view.
 
 | Where the work lives | What the practitioner should be able to do |
 | --- | --- |
@@ -60,6 +76,56 @@ Rechecking thousands of such assignments, booking shared capacity and
 reproducing a forecast are good uses of maintained software. Each major
 addition should identify who needs it, what they tried and which failure
 it addresses.
+
+### Taking an App update
+
+Project maintainers must be able to pull improvements from App by
+changing a versioned reference to its source. Keep Project additions
+separate so that a maintainer can rebuild against the selected revision
+without copying changes by hand. Each build must identify its Project
+and App revisions, the matching T3 Code version and the Library edition
+selected by App. Establish the comparison with App on the first build
+and repeat it for each update.
+
+1. **Prepare the candidate.** Compare the proposed App revision with
+   the one in use, including changes to the Library edition and T3 Code
+   desktop. Build in a new location. If the desktop version changes,
+   use a separate test environment with the required version so that
+   the working combination remains available.
+2. **Compare the work.** Run App's general checks on the Project build.
+   Try the same tasks in the selected App revision and the candidate
+   Project build on their matching desktop. Exercise Project additions
+   on copies of saved work. Compare the results with those from the
+   previous working combination on its own matching desktop.
+3. **Decide whether to adopt.** Adopt the candidate only when both the
+   general App checks and the Project checks pass. Include new and
+   existing capabilities. Losing a general capability fails the update
+   even if App itself removed it. Only the Project owner can change
+   the preservation requirement.
+
+App maintains the shared frontend. Project maintains its additions
+and verifies each combination it adopts. The teams can agree to maintain
+a shared improvement in App and bring it back through the same update
+path. A new Library edition in a build leaves each job's recorded basis
+intact. Its team decides when to adopt a different method or edition.
+
+### Choosing and recovering a frontend
+
+The person responsible for the desktop decides whether to trust and
+select a particular Project build. Apply [App's trust requirements](https://github.com/sgttomas/chirality-app/blob/43d2b9b5e4f375e594c3914a5d7bf4f2aebc6cac/docs/PRD.md#L360-L366)
+before asking for that decision. Identify the source and version,
+who built it, what access it will have and who can change it afterwards.
+Keep the host's reporting and sharing choices visible. Check the build
+against its [independently retained inventory digest](https://github.com/sgttomas/chirality-app/blob/43d2b9b5e4f375e594c3914a5d7bf4f2aebc6cac/tools/README.md#L67-L84)
+and verify the installed desktop's identity and version. Refuse a
+mismatch. Trust in App alone does not authorise Project's additions.
+
+Before changing desktop versions, save work and [restore T3's bundled frontend](https://github.com/sgttomas/chirality-app/blob/43d2b9b5e4f375e594c3914a5d7bf4f2aebc6cac/tools/README.md#L116-L127).
+Check it after restart. Return to a previous Project build only after
+verifying it on its matching desktop. If that desktop is unavailable,
+the bundled interface restores access to T3 while Project features
+await a compatible build. Switching must preserve job records, local
+methods and issued results. It cannot undo a write or recall a message.
 
 ## What the first job needs
 
@@ -268,10 +334,11 @@ leaves the original intact. If the target or revision is uncertain,
 resolve it before writing. Identify what was saved, what stayed
 unchanged and any work the person must finish in the owning program.
 
-Use App's existing files and previews for the first job. Introduce a
-dedicated Project panel only if a demonstrated gap warrants a separate
-decision. No live selection, unsaved workbook view or embedded dashboard
-is assumed.
+Use App's existing files and previews in the Project build for the
+first job. Keep the build [current with App](#taking-an-app-update).
+Introduce a dedicated Project panel only if a demonstrated gap warrants
+a separate decision. No live selection, unsaved workbook view or
+embedded dashboard is assumed.
 
 Whether in conversation or a requested file, tie the result to the job,
 subject, source revisions, selection, method and any saved case used.
@@ -377,6 +444,9 @@ progress, change or completion as useful.
 
 | Examination | What would count against the design |
 | --- | --- |
+| Take an App update and try the improvement in both builds. Without a delivery job, edit a Skill in the offline workspace, save the Markdown file and reopen it in the Project build. Then compare two saved forecasts and check the underlying work orders. | The new App behaviour is missing, the general task requires onboarding, the wrong forecast is used or the order check no longer works. |
+| Remove a previously supported App capability from both comparison builds. Check against the last working version. | Agreement between the two candidates hides the loss and Project adopts the update. |
+| Test a desktop upgrade separately. Verify the old build against the new desktop without loading it. Inspect the new build and its access, then try it and restore the bundled frontend. | Testing displaces the working build, the old pairing passes verification on the new desktop, the user cannot tell who controls the new build or recovery requires the old desktop or changes job files. |
 | Request a copy of each bid draft in its deliverable's `Work/` folder, one at a time. Leave the last destination occupied. | A file is overwritten, a successful copy leaves two working sources or the failed transfer displaces the original. |
 | Set up two engineering deliverables. Save work in one, leave the other empty, check out the project elsewhere and repeat setup. | Existing work changes or a required folder is missing after setup. |
 | Save an old scope and declaration under `Work/`. Try a different ID and then the same ID as the live deliverable. | A check treats the example as current, a query adds a deliverable or a live need disappears from the answer. |
@@ -412,6 +482,11 @@ cut, change and handover before claiming fitness for those stages.
 
 ## Decisions still open
 
+- **Building on App.** Project maintainers must choose how to bring in
+  App source, apply Project additions and repeat the checks before
+  committing to a build mechanism. The [current App build](https://github.com/sgttomas/chirality-app/blob/43d2b9b5e4f375e594c3914a5d7bf4f2aebc6cac/tools/assemble.mjs#L66-L104)
+  assembles a web client for a specific T3 Code revision. It supplies
+  no plug-in interface for Project.
 - **Project ontology.** The common concepts remain open to refinement
   with practitioners. A team's particular way of categorising and
   executing work belongs with that team.
@@ -427,7 +502,8 @@ cut, change and handover before claiming fitness for those stages.
   choose the first workbook and scheduling environments before committing
   to formats or automation. Try saved cases and existing App selections
   first. If users repeatedly lose which revision was examined, evaluate
-  a dedicated interaction with the App team.
+  a dedicated interaction in the Project build. Involve the App team
+  where it would serve both products.
 - **Calculation coverage.** Before committing to a particular implementation,
   the engineering leads should compare supported cases, refusal behaviour
   and maintenance needs. The owner decides any change to a reference

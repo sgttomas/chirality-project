@@ -13,10 +13,12 @@ identify what changed, which parts of the proposal still apply and which
 commitments it can make. Later, the same work should explain a forecast
 or the consequences of a change.
 
-The planned working environment is
-[Chirality App](https://github.com/sgttomas/chirality-app).
-Practitioners should be able to adapt their own estimating and scheduling
-methods and continue working in their usual tools after closing App.
+Project will build on [Chirality App](https://github.com/sgttomas/chirality-app),
+a custom frontend for T3 Code. The Project build will keep App's general
+capabilities in full and add interactions where project delivery calls
+for them. A practitioner should be able to develop an instrument, use
+it on a bid and keep working in their usual tools after closing Project.
+See [how Project will take App updates](docs/PRD.md#taking-an-app-update).
 
 This repository is for developing the application. Each delivery project
 has its own root folder for its decomposition, work and decisions.

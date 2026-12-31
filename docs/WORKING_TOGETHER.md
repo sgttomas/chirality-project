@@ -2,10 +2,11 @@
 
 **Proposed interaction design** · [Product requirements](PRD.md) · [Two water-level gauges](TWO_GAUGES.md)
 
-A project manager opens the job in Chirality App. An engineer has
-priced and scheduled the work in Excel. The manager brings the award
-passage and the saved plan into the conversation. With the offer, award
-and checked plan available, this is the exchange we want to support.
+A project manager opens the job in the Project build of Chirality App.
+An engineer has priced and scheduled the work in Excel. The manager
+brings the award passage and the saved plan into the conversation.
+With the offer, award and checked plan available, this is the exchange
+we want to support.
 
 > **Manager** — They still want both gauges, but the demonstration has gone. What
 > changed, can we still make day 8, and where can I check the answer?
@@ -25,8 +26,9 @@ should be able to repeat the calculation without the conversation.
 **The first draft stays in conversation until the person asks for a
 file. The first job uses App's existing files and previews.** This
 walkthrough applies those decisions to the proposed first job under
-P01–P12. File names, sheet names and dialogue are examples. The job
-keeps its own names and governing systems.
+P01–P12. Throughout the example, “App” refers to the general capabilities
+available in that build. File names, sheet names and dialogue are examples.
+The job keeps its own names and governing systems.
 
 In this example the team maintains a combined estimate and schedule
 under one deliverable. After setup, workbook paths such as
@@ -387,6 +389,9 @@ the refresh and calculation before relying on it.
 | Hand over the saved cases and permitted records without the original conversation. | Can the recipient change the assumption and the method separately, reproduce the old answer, and explain which records they were unable to verify? |
 
 ## Scope of the proposal
+
+The walkthrough assumes a [Project build that keeps pace with App](PRD.md#taking-an-app-update).
+It illustrates the intended experience. No such build has been qualified yet.
 
 The [App revision examined](https://github.com/sgttomas/chirality-app/tree/43d2b9b5e4f375e594c3914a5d7bf4f2aebc6cac/frontend)
 has no store or picker for delivery organisation profiles. This proposal
