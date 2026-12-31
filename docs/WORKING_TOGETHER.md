@@ -39,6 +39,7 @@ matching finish date alone cannot establish which version was used.
 | Surface | What the person does | What the agent gets or returns |
 | --- | --- | --- |
 | Conversation in App | Point to a passage, cell range, file or saved case. Explain the decision and ask for an investigation or a draft. | The message and supplied context, plus whatever authorised operations can actually read. Answer with the case, consequence, grounds and a route back to the work. |
+| Saved organisation profile | Describe the organisation and point to materials maintained elsewhere. Select, create or copy a profile. | Draft in conversation. Save only on request. Identify which sources can be examined and what the team still needs to establish for this job. |
 | Project files in App | Find the relevant record. Inspect a saved version, compare workbook saves or quote a selection. | Refer to the exact record examined. A selected tab or moving cursor alone gives the agent no reliable target. |
 | The job workspace on the selected T3 Code machine | Keep the job's files, methods and decisions where the team can reopen them. | Through permitted tools, read named files or run a calculation without changing the job. Write only a requested file or edit, then report what actually changed. |
 | Word, Excel or the team's planning tool | Edit the document, formula, schedule or rule directly. Recalculate and save a distinct case. | Work from a retrievable saved version or a supplied extract. State what remains unverified. No access to unsaved edits is assumed. |
@@ -94,6 +95,22 @@ wrong saved case, record which decision failed and try clearer references
 before proposing a panel change.
 
 ## Follow one job
+
+### Start with the delivery organisation · P01
+
+**Manager, in App.** Choose the organisation that will do the work.
+If none is set up, [start with the agent's questions](ORGANISATION_AND_PROJECT.md).
+Enter a new profile or copy a suitable one, review the description and
+references, then ask to save it for reuse. A later job can start by
+selecting that profile.
+
+**Agent, in conversation.** Identify which methods the team normally
+uses and where it maintains them. For example, the profile may point
+to the estimating procedure. Establish which revision applies, then
+ask where the rates for this offer come from. A missing rate leaves
+the affected cost open. The team can still examine scope.
+Keep the client's request, rates for this bid and decisions about
+this job in the job's own records when the manager asks to save them.
 
 ### 1. Prepare the offer · P01–P04
 

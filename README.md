@@ -4,7 +4,10 @@ Chirality Project is being designed for project managers and engineers who
 develop a proposal and an execution plan, then carry the work through award,
 project controls, change and completion.
 
-The starting question is whether the team can deliver the proposed scope
+First establish who will deliver the work and how they work together.
+A saved organisation profile describes the team and points to the
+materials it maintains elsewhere. The team can reuse it on later jobs.
+On each job the question is whether the team can deliver the proposed scope
 with the people, money and time available. At award, the team needs to
 identify what changed, which parts of the proposal still apply and which
 commitments it can make. Later, the same work should explain a forecast
@@ -15,10 +18,12 @@ The planned working environment is
 Practitioners should be able to adapt their own estimating and scheduling
 methods and continue working in their usual tools after closing App.
 
-This repository is for developing the product. Each delivery project keeps
-its own records, methods and decisions. There is no product release yet.
+This repository is for developing the application. Each delivery project
+has its own root folder for its decomposition, work and decisions.
+There is no product release yet.
 
-Start with [working on a job with an agent](docs/WORKING_TOGETHER.md)
-to see what the manager and engineer would do in App and their own files.
+Start with [the delivery organisation and its first project](docs/ORGANISATION_AND_PROJECT.md).
+Then [follow the manager and engineer](docs/WORKING_TOGETHER.md)
+in App and their own files.
 Read the [proposed product requirements](docs/PRD.md) or check the
 [two-gauge calculations](docs/TWO_GAUGES.md) from offer to changed forecast.
