@@ -66,6 +66,33 @@ appointment and its dates before relying on it. A completed checklist
 can support the check. The transmittal shows which revision went out.
 Neither alone establishes the delegate's authority.
 
+### How does the team run the project?
+
+> **Agent** — What do your leads bring to the planning meeting? What
+> do you need to decide there?
+
+> **Manager** — We look at the next two weeks. I want to see who is
+> overloaded and which promises to other teams are at risk. A single
+> percentage against a deliverable tells me very little.
+
+> **Agent** — Can we use an example from the last meeting? I'd like to
+> see how a lead shows the work remaining, including checks and open
+> actions, and which dates another team is counting on.
+
+Learn how this organisation measures progress, records costs, updates
+the schedule and projects the workload of its discipline teams. Ask how
+it manages interfaces, forecasts and changes. People may communicate
+through any channel. Find out how they structure a report, which
+figures and dates they use, how they show the status of actions and
+smaller parts of the work, and who acts on that information. Where they
+have yet to decide, leave room to develop the practice during the job.
+
+A saved profile might point to the firm's usual reporting method.
+On a job, maintaining the schedule and preparing the report can each
+be a deliverable in the decomposition. The project manager may direct
+the agent in conversation or use a workflow the team develops. The
+two-week view is this manager's choice. Another team might never need it.
+
 ## Where does an additional input belong?
 
 > **Manager** — Both. We have a blank card in our quality manual. The
@@ -191,6 +218,7 @@ remains open in the request against the amendment. Keep the day 4 report
 intact. Establish any change to the internal budget or approved schedule
 separately. The agent leaves the contract and accounting systems untouched.
 
-This exercise examines entry to a job and a first assessment. Running
-procurement, accounting, recurring controls and contract administration
-in the application would require separate decisions.
+This example uses the team's records for a first assessment. The team
+can carry out recurring controls and reporting through its own
+deliverables from the outset. Any further automation of those practices
+needs a demonstrated use and a separate decision.

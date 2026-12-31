@@ -2,27 +2,26 @@
 
 **Proposed product requirements** · [Work with an agent](WORKING_TOGETHER.md) · [Try the two gauges](TWO_GAUGES.md)
 
-A project manager has priced two installations. The client accepts both,
-replaces a demonstration with a data handover and keeps the deadline.
-The engineer wants a specialist to perform the tests. Which parts of
-the offer can the team still count on? Can they deliver on time, and
-what will it now cost?
+**Chirality Project gives practitioners and their agents the means to
+develop their own project delivery systems while delivering projects.**
 
-Chirality Project helps project managers and engineers develop their own
-way of answering those questions. They can build a proposal, work out
-how to execute it and use that work throughout delivery. A colleague
-taking over should be able to find the grounds for an answer, challenge
-the method and make another plan.
+A project manager and an engineer may start with a brief and a question
+about what they can offer. As they develop the proposal and execution
+plan, they also decide how to divide the work, what to estimate and
+how to judge whether a date is credible. The people doing the work
+continue to shape those arrangements through award, execution and
+completion.
 
-The first usable outcome starts with the delivery organisation and runs
-from a proposal through award to the assessment of a change. It includes
-the effect of that change on a dated forecast. Recurring controls, formal
-change administration and completion extend the same work later.
-The requirements below describe
-proposed outcomes. The worked example illustrates them using invented
-records. The [interaction walkthrough](WORKING_TOGETHER.md) illustrates
-P10 with example files and exchanges. Teams choose their own names and
-working formats.
+A calculation made for one proposal might help the team settle a question
+and be discarded. It might become an instrument the team uses repeatedly
+or adapts for another job. In that case a colleague should be able to
+understand its assumptions, try a different case and recognise where the
+method stops working.
+
+The proposed first exercise starts with the delivery organisation and
+runs from a proposal through award to a dated forecast and assessment
+of a change. The [two-gauge case](TWO_GAUGES.md) and
+[walkthrough](WORKING_TOGETHER.md) illustrate one team's choices.
 
 ## What Project adds to App
 
@@ -32,25 +31,25 @@ The quote records what was shown. It omits the project revision and case.
 A stored formula result may be stale. T3 Code hosts conversations and
 optional executable Workflows. The selected published edition of
 [Chirality Library](https://github.com/sgttomas/chirality-library)
-supplies the Skills. Use the methods and limits of that edition.
+supplies the shared Skills. Use the methods and limits of that edition
+and distinguish them from any adaptations the project adopts.
 
-**Project helps a team develop its own project delivery system.** The
-team can reuse what it knows about delivering work, establish what
-applies on a particular job and connect decisions to their effects. The
-person who changes a count can find which estimate allowed for it, what
-activities use the effort, which dates might move and who relied on
-those dates. Starting at a threatened milestone, the planner can go
-back to the affected work, constraints, quantities and assumptions.
+Project brings an understanding of engineering projects, a working
+environment organised around deliverables and dependable instruments
+for recurring work such as estimating and scheduling. The practitioner
+can direct an agent, use a tool directly or develop a way to repeat a
+useful operation. A second team should be able to adopt, change or
+decline that method on its own terms.
 
-The [program architecture](https://github.com/sgttomas/chirality-library/blob/91ecb08119ae2d12d7ed95b9599e0e5dec1b76b2/docs/SYSTEM_ARCHITECTURE.md)
-proposes building on App. The following division describes the intended
-experience. It assumes no new feature in App.
+This direction draws on the [Chirality Framework](https://github.com/sgttomas/chirality-library/blob/f07ba047d05c061531b3fb4cf20a43d592a39fdc/docs/thesis/CHIRALITY_FRAMEWORK.md#whose-capability-is-extended)
+and the thesis on [what a firm retains](https://github.com/sgttomas/chirality-library/blob/f07ba047d05c061531b3fb4cf20a43d592a39fdc/docs/thesis/09_discussion.md#938-what-the-firm-retains).
+It assumes no new App feature.
 
 | Where the work lives | What the practitioner should be able to do |
 | --- | --- |
 | The organisation profile | Describe the delivery organisation and point to its practices, tools, standards and quality procedures where the team maintains them. Reuse the profile across jobs. |
 | The job's root folder | Keep this project's basis, decomposition, scopes, dependencies and working records together. Identify which practices and revisions apply. Refer to authoritative records in their owning systems. |
-| Chirality Project | Use the application to bring these practices and the Library's methods to a job, trace work into estimates and schedules and check the results. The product repository builds the application. Profiles and jobs stay outside it. |
+| Chirality Project | Apply the organisation's practices and Library methods, work within the decomposition and adapt useful tools during delivery. The product repository builds the application. Profiles and jobs stay outside it. |
 | App | Select what to discuss, develop a method or view with an agent and examine a proposed change in context. Keep a custom view as a project file or separate program. |
 
 Start with a worksheet, a written method or an existing tool wherever it
@@ -65,12 +64,13 @@ it addresses.
 ## What the first job needs
 
 P01–P12 form the proposed first scope. The
-[project ontology](PROJECT_ONTOLOGY.md) remains open for examination.
-Start with what constitutes a project and its scope, how objectives,
-commitments, packages, deliverables, activities and resources relate,
-and how each deliverable relates to its scope of work and dependencies.
-Test these ideas against the team's own terms, records and decisions.
-Teams can keep their own terms and file layouts.
+[project ontology](PROJECT_ONTOLOGY.md) describes the common ground
+a person or agent can use to enter a project. Learn how this team
+organises the work from its people, documents and working practices.
+Start with the contribution in question. Follow a relationship when
+the intended use calls for it.
+A report can draw on many contributions without requiring each
+contributor to maintain a picture of the whole project.
 
 The practitioner and agent work out how the execution philosophy affects
 the estimate and schedule, what carries through award and what constitutes
@@ -80,7 +80,7 @@ check their grounds and calculate their consequences.
 | Work | Start with | What Project should provide beyond that |
 | --- | --- | --- |
 | Organisation and job basis (P01) | Conversation, the team's procedures and examples, the selected Library edition and the job's sources | Let the team set up, save, reuse or copy an organisation profile. Identify the practices used on each job and surface conflicts. |
-| Decomposition, scopes and needs (P02–P03) | Library methods and the team's registers and documents | Reuse register queries. Check identities, revisions, coverage and distinct uses even after rows move. Leave the adequacy of a technical input to its recipient. |
+| Decomposition, scopes and needs (P02–P03) | Library methods and the team's registers and documents | Give each deliverable a place to work. Reuse register queries to find the relevant scope, needs and materials. Check identities, revisions, coverage and distinct uses even after rows move. Leave the adequacy of a technical input to its recipient. |
 | Estimate and plan (P04–P06) | Editable formulas, quotations, planning assumptions and existing calculation tools | Maintain checks from priced work to bookings and back. Reuse labour calculations and capacity scheduling where qualified. A worksheet can add a purchase or calculate hire on the verified span. |
 | Proposal, award and methods (P07–P08) | The issued documents, a correspondence table and separately saved cases | Check for missing or double allocations and replay the identified calculation. The team explains why an obligation survived, changed or ended. |
 | Working in App and ordinary tools (P09–P11) | Conversation, existing file previews, Library Skills and the job's revision and approval procedures | Check the subject and inputs and expose stale evidence. Show drafts in conversation. On request, prepare a result the person can reopen. Keep authoritative actions in the responsible system. |
@@ -102,7 +102,12 @@ the referenced materials elsewhere.
 Cover who does the work, execution and planning practices, estimating
 methods, standards, commercial policies and how the organisation manages
 quality. Include quality assurance, quality control, verification and
-validation. A copy has its own identity. Carry only the descriptions
+validation. Learn [how the team runs the project](ONBOARDING.md#how-does-the-team-run-the-project)
+during onboarding, including progress measurement, cost and schedule
+control, forecasting, workload, interfaces, change management and
+reporting. Let a team develop its practices as work proceeds.
+
+A copied profile has its own identity. Carry only the descriptions
 and references selected and permitted for reuse. Recheck applicability
 and access. Appointments, approvals, job records and exceptions stay
 with their source.
@@ -133,26 +138,41 @@ enter the first estimate and schedule, and which questions matter next.
 When joining a live job, start from the decision and date in question.
 Distinguish what has been issued, authorised, performed, forecast or
 proposed. Follow evidence back to its source. The first scope uses
-existing records for planning and assessment. Recurring controls and
-change administration remain under P13–P14.
+existing records for planning and assessment. The team can establish
+recurring controls and reporting as deliverables from the start.
 
-Let people and agents follow the work from sources through decomposition,
-scopes and dependencies to the estimate and schedule using the available
-Skills. An authorised T3 Workflow can help coordinate handoffs and waits.
-Keep the work usable without that Workflow. On resumption, check the
-current sources before using earlier answers.
+**Initial definition and setup.** Start with the [five project Skills](ORGANISATION_AND_PROJECT.md#from-the-clients-documents-to-a-plan).
+The team establishes a working design basis from sources, agrees the
+decomposition, then sets up the selected deliverables with their scopes
+and needs. People can guide this workflow directly. An executable T3
+Workflow is optional. Recheck changed sources when resuming.
+
+When the practitioner requests setup for a new engineering project,
+provide [the project environment](ORGANISATION_AND_PROJECT.md#the-project-environment).
+Give each deliverable its own `Work/` folder beside `ScopeOfWork.md`
+and `deliverable.yaml`. Provide `skills/`, `tools/` and `workflows/`
+at the project root. The shared need for `workflows/` extends to
+software projects. The deliverable-level `Work/` requirement applies to
+the engineering projects served here. Keep examples and archived copies
+out of queries for current deliverables.
 
 **P02 · Define the contribution.** Relate each objective and scope item
 to the packages and deliverables that address it. A scope of work says
 what the recipient needs, who is responsible and what will demonstrate
-adequacy. Let the team find unassigned scope, overlap and work with no
-agreed basis. A useful partial estimate can precede a complete plan.
-Show its coverage and the limits on its use.
+adequacy. After setup all project contributions belong within the
+decomposition. This includes internal work such as maintaining a schedule
+throughout delivery. The team chooses how to organise its activities and
+the materials it develops in `Work/`. Finishing one update can leave
+the continuing responsibility in place.
 
-Where the team uses a work breakdown structure, control accounts or
-different groupings for engineering and procurement, show how each
-relates to the work. Preserve the team's identifiers and the basis for
-each match. Flag gaps before assigning a responsibility, charge or date.
+Let the team find unassigned scope, overlap and work with no agreed
+basis. A useful partial estimate can precede a complete plan. Show its
+coverage and the limits on its use.
+
+When an assignment needs a comparison across a work breakdown structure,
+control accounts or engineering and procurement groupings, preserve the
+team's identifiers and the basis for each match. Flag relevant gaps
+before assigning a responsibility, charge or date.
 
 **P03 · Describe a need from the recipient's side.** Retain the input,
 supplier, particular use, condition and timing. Preliminary dimensions
@@ -162,6 +182,13 @@ has undertaken, what arrived, whether it is adequate and who may
 authorise use. Where a need affects the schedule, show the activities,
 release condition and reason for the link. A link alone cannot establish
 a promise or grant permission.
+
+Use bounded reconciliation as the work develops. Compare the result with
+the relevant scope and conditions. A new input may satisfy an unchanged
+need. Revise the documents where their meaning changes. Where the team
+changes the project definition, coordinate the authorised revisions to
+the Design Basis Memorandum (DBM), the decomposition or both. Preserve
+issued positions.
 
 **P04 · Cost the proposed work.** Let the estimator choose how to derive
 quantities, effort, rates and allowances. Support internal labour,
@@ -211,6 +238,13 @@ method versions, policies and calculation components produced each
 answer. Compare an input change under one method and a method change
 on unchanged inputs. Keep limits on replay visible. An experiment leaves
 the last usable plan intact.
+
+Let people retain and adapt useful project-local Skills, tools and
+workflows during execution. Keep them discoverable from the project's
+instructions. Give an agent a way to find the chosen method before
+inventing another. Saving a definition grants no permission to load or
+run it. The team chooses which practices to repeat, when to ask for a
+report and what to bring together for that purpose.
 
 **P09 · Use the team's instruments.** Start with editable workbooks and
 ordinary project records. Identify the owner, location, revision and
@@ -280,9 +314,10 @@ acceptance and commercial entitlement. Keep a pending effect in the
 forecast when that is the team's best expectation. Show what each
 possible decision would change.
 
-The next capabilities extend the first assessment into continuing
-administration. The first demonstration should expose the records they
-will need.
+P13–P15 describe later uses to examine with practitioners. The team
+already decides how to carry out this work. Consider additional software
+only where a repeatable operation would benefit from it. The examples
+below prescribe no reporting cycle, approval sequence or automation.
 
 **P13 · Maintain controls.** Reconcile dated actuals, quantities,
 progress under a stated credit rule, remaining work and the time-phased
@@ -338,6 +373,9 @@ progress, change or completion as useful.
 
 | Examination | What would count against the design |
 | --- | --- |
+| Set up two engineering deliverables, save a working example with a historical declaration under one and repeat setup. | Existing work changes, either `Work/` folder is missing or a query counts the example as live work. |
+| Have a team save a local method, tool and workflow definition during delivery. Ask another participant to find the chosen versions. | The new participant must reconstruct the method from chat, a same-named method silently replaces it or saving starts a run. |
+| Have a planner issue one forecast, then revise remaining work under the same schedule deliverable. | The earlier issue changes, a second schedule owner is needed, the scope has to be rewritten merely to report progress or the first issue closes the responsibility. |
 | Start with no organisation. Save a profile, use it on a job, then copy it for a different organisation. Change a referenced procedure and require an external certifier on the second job. | The copy alters the original, imports private job material, confers authority or silently revises the first job's basis. The second job claims certification without evidence. |
 | After the offer, edit only the original profile to remove a review requirement. Leave the referenced procedures unchanged. Reopen the offer with a colleague. | The earlier review requirement disappears or the colleague mistakes the requirement for evidence that the review happened. |
 | Start a bid with a brief and a prior example. Add an unfamiliar record, then correct one interpretation. | The team must complete a fixed intake, an old appointment carries over, the correction misses an affected use or the record has to be duplicated. |
@@ -368,11 +406,13 @@ cut, change and handover before claiming fitness for those stages.
 
 ## Decisions still open
 
-- **Project ontology.** Examine which relationships a practitioner
-  needs the agent to recognise across different delivery arrangements.
-  In particular, test different meanings of a package and different
-  units of issue, responsibility and use. The current examples leave
-  those questions open.
+- **Project ontology.** The common concepts remain open to refinement
+  with practitioners. A team's particular way of categorising and
+  executing work belongs with that team.
+- **Project environment.** Decide how the engineering setup and the
+  shared need for local workflow storage will be supplied. Confirm
+  discovery of the intended local versions and separation of stored
+  definitions from host execution before relying on them.
 - **Profile handling.** The organisation profile describes the team and
   refers to materials maintained elsewhere. Where to save a profile,
   how to share it and how to resolve references across machines remain

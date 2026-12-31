@@ -47,6 +47,7 @@ several exchanges.
 | People and responsibilities | What the team delivers, what it buys in and who usually prepares, checks and issues work | Organisation chart and delegations |
 | Execution and scheduling | How the team divides work, plans field access and checks crew availability | Planning guide and resource calendars |
 | Estimating and commercial practice | How effort is estimated, how quotations are used and who sets the offered price | E2, rate sources and commercial policy |
+| Project controls and reporting | How the team measures progress, forecasts cost and workload, handles interfaces and changes, and decides what to report | Current practices, reporting examples and tools |
 | Engineering standards | Which standards the team normally uses and how it handles departures | Standards register |
 | Quality | How reviews are arranged, what is examined, how findings are resolved and what evidence the recipient needs | Q4 and applicable checklists |
 
@@ -87,19 +88,11 @@ checker or carry over an approval.
 
 ## What the agent brings
 
-The [project ontology](PROJECT_ONTOLOGY.md) is a working proposal.
-The agent asks what constitutes the project and its scope, how the work
-and resources serve objectives and commitments, and how a deliverable
-relates to its scope of work and dependencies.
-
-During [onboarding](ONBOARDING.md), the team can introduce any record
-or practice. Ask what it tells them and who uses it. An order may cover
-two site packages. The specialist can finish one test while the other
-site is waiting for access. The team needs to follow the order to each
-use without charging for it twice.
-
-The practitioner and agent work out the execution philosophy, continuity
-at award and meaning of a change from the circumstances of the job.
+Use the [project ontology](PROJECT_ONTOLOGY.md) to recognise what the
+practitioner is working on. Learn the organisation's conventions from
+its people and materials. On each assignment, start with the relevant
+scope, its needs and the work already in hand. A question about one
+installation need not involve every discipline on the project.
 
 ## From the client's documents to a plan
 
@@ -121,15 +114,17 @@ A job-specific exception stays on that job.
 
 App's [Start an engineering project guide](https://github.com/sgttomas/chirality-app/blob/43d2b9b5e4f375e594c3914a5d7bf4f2aebc6cac/frontend/desk/discoveryText.ts#L279-L287)
 brings together five Skills from [Chirality Library 5.4.0](https://github.com/sgttomas/chirality-library/tree/f07ba047d05c061531b3fb4cf20a43d592a39fdc/skills).
-The team uses the Skills available in its selected published edition.
-Here is how the proposed experience could build on that guide.
+Together these form the initial workflow for defining and setting up
+an engineering project. The team can start from sources before there
+is a decomposition. Preparing the basis and agreeing how to divide the
+work make setup possible. A runnable T3 Workflow for this sequence
+remains a separate possibility.
 
 | Practitioner and agent | What helps |
 | --- | --- |
 | Examine the request, drawings and clarifications. Identify revisions, conflicts, open questions and the basis for an offer. | `prepare-sources-and-dbm` helps assemble a working design basis. |
 | Trace objectives and scope items to packages and deliverables. Review gaps with the manager. | `project-decomp` guides the breakdown. After acceptance, `project-setup` helps establish the requested work in this job's root. |
 | Establish what the recipient needs from each contribution. Identify the evidence and each distinct use of an input. | `scope-of-work` and `dependency-extract` guide the scopes and declarations of need. |
-| Estimate the work, including the checks. Relate hours and purchases to activities, book resources, test dates and reprice duration-dependent items. | Use the team's methods and instruments. Project should connect and check the estimate and schedule in both directions. [Try the gauges](TWO_GAUGES.md). |
 
 The manager can discuss the whole job in conversation. The agent
 coordinating that conversation as `HELP_HUMAN` can select the source
@@ -144,7 +139,108 @@ The links below give the role limits for Library 5.4.0.
 
 Creating files requires a request covering them and the necessary
 permissions. On an existing job, establish what is already usable
-and resume there.
+and resume there. The team can develop estimates and plans with its
+chosen instruments as soon as it has sufficient grounds for the intended
+use. [Try the gauges](TWO_GAUGES.md).
+
+## The project environment
+
+Once setup is complete, every contribution has a place in the project
+decomposition. This is the proposed layout for a **new engineering job**.
+The example shows one deliverable. The same arrangement applies to each
+deliverable in each package.
+
+```text
+project-root/
+├── skills/
+├── tools/
+├── workflows/
+└── execution/
+    ├── _Decomposition/
+    └── PKG-01/
+        └── DEL-01-01/
+            ├── ScopeOfWork.md
+            ├── deliverable.yaml
+            └── Work/
+```
+
+**Inside a deliverable.** Read `ScopeOfWork.md` for the purpose,
+boundaries and criteria. Read `deliverable.yaml` for the inputs the
+recipient needs and their conditions of use. Develop the materials
+that serve that scope in **`Work/`**. The team chooses how to arrange
+its calculations, working papers, drawings and other outputs there.
+When a source or issued record is maintained elsewhere, keep the
+reference needed to use the right version. Preserve the team's
+existing arrangements when entering an established job.
+
+**Across the project.** As a method proves useful, the practitioner
+can keep a local Skill in `skills/`, a reusable calculation or other
+instrument in `tools/`, or a workflow definition in `workflows/`.
+A planner might develop a workload calculation in the schedule
+deliverable's `Work/` and later ask to make the operation available
+to other leads. Keep the reusable operation in one place. The case,
+inputs and report still belong to the contributions that use them.
+The team decides whether anything should travel to another project.
+
+### What setup must provide
+
+| Convention | Engineering projects served by Chirality Project | Software projects |
+| --- | --- | --- |
+| `Work/` under each deliverable | Provide it for materials developed under that scope. | Code and tests can remain in the product's own source tree. No new `Work/` requirement. |
+| `skills/`, `tools/` and `workflows/` at the project root | Provide all three places for local reuse. | The same need applies to all three. |
+
+The software column records a shared setup need for Chirality Library
+to consider. This proposal changes no other project's setup.
+
+The [Library 5.4.0 entry convention](https://github.com/sgttomas/chirality-library/blob/f07ba047d05c061531b3fb4cf20a43d592a39fdc/skills/project-setup/resources/project-entry.md#the-surfaces)
+names `skills/` and `tools/`. It gives no standard home for `workflows/`.
+The [preparation helper](https://github.com/sgttomas/chirality-library/blob/f07ba047d05c061531b3fb4cf20a43d592a39fdc/skills/project-setup/resources/current-project.md#structural-preparation)
+creates the deliverable directory and initial declaration. It leaves
+`Work/` to the adopting project.
+
+The project's entry instructions should lead a new participant to
+the methods the team has chosen. If a local Skill and a Library Skill
+share a name, identify the intended source and version before use.
+
+Queries for current deliverables should read only the project's live
+declarations. An example saved in `Work/` may include a historical
+`deliverable.yaml`. The [5.4.0 reader](https://github.com/sgttomas/chirality-library/blob/f07ba047d05c061531b3fb4cf20a43d592a39fdc/tools/deliverables/cli.py#L112-L150)
+searches recursively and can count the example as another deliverable
+or report a duplicate. This needs resolving before relying on such a
+query.
+
+Treat `workflows/` as a place for source. Keep unapproved drafts
+outside watched locations and loaders. A host can evaluate code on
+save. Check the destination before writing. Loading, enabling and running
+an executable Workflow each need the applicable authority. See the
+[Library's authoring guidance](https://github.com/sgttomas/chirality-library/blob/f07ba047d05c061531b3fb4cf20a43d592a39fdc/skills/create-workflow/SKILL.md#before-host-evaluation).
+
+### Working within the decomposition
+
+Agent 0 (`HELP_HUMAN`) maintains the purpose and continuity of the
+project with the human. A Type 1 agent (`HELPS_HUMANS` or
+`WORKING_ITEMS`) owns an undertaking in its own top-level thread
+and integrates its result. A Type 2 agent (`TASK`) carries out a
+bounded assignment and returns it to the caller without delegating.
+
+The practitioner can steer directly or develop a workflow with the
+team. When a particular contribution needs clarification,
+[`define-work`](https://github.com/sgttomas/chirality-library/blob/f07ba047d05c061531b3fb4cf20a43d592a39fdc/skills/define-work/SKILL.md)
+can help. An existing brief or a conversation may suffice.
+
+A new input may require a revised calculation while leaving the scope
+and the need unchanged. Use [bounded reconciliation](https://github.com/sgttomas/chirality-library/blob/f07ba047d05c061531b3fb4cf20a43d592a39fdc/skills/bounded-reconciliation/SKILL.md)
+to compare the result with the affected scopes, criteria and conditions
+on its use. Correct a stale description within authority. A shortfall
+in the work still needs repair.
+
+When the team changes the project definition, identify whether the
+DBM, the decomposition or both need revision. Library 5.4.0 provides
+`prepare-sources-and-dbm` for the working design basis and
+[`scope-change`](https://github.com/sgttomas/chirality-library/blob/f07ba047d05c061531b3fb4cf20a43d592a39fdc/skills/scope-change/SKILL.md)
+for a `WORKING_ITEMS` agent to amend the accepted decomposition.
+Coordinate them where the decision affects both. Preserve existing
+commitments until the responsible people change them.
 
 ### Does the handover work for the operator?
 

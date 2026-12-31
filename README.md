@@ -1,8 +1,8 @@
 # Chirality Project
 
-Chirality Project is being designed for project managers and engineers who
-develop a proposal and an execution plan, then carry the work through award,
-project controls, change and completion.
+Chirality Project is being designed to help project managers, engineers
+and their agents develop their own project delivery systems as they
+take work from proposal through completion.
 
 First establish who will deliver the work and how they work together.
 A saved organisation profile describes the team and points to the
@@ -24,8 +24,10 @@ There is no product release yet.
 
 Start with [the delivery organisation and its first project](docs/ORGANISATION_AND_PROJECT.md).
 Explore [what to bring to a new bid or a job in progress](docs/ONBOARDING.md).
-The [project ontology](docs/PROJECT_ONTOLOGY.md) remains open for
-discussion. Try its distinctions on the records your team uses.
+The [project ontology](docs/PROJECT_ONTOLOGY.md) describes the common
+ground. The [project environment](docs/ORGANISATION_AND_PROJECT.md#the-project-environment)
+gives each deliverable a place to work and the team a place to keep
+Skills, tools and workflows it develops along the way.
 
 [Follow the manager and engineer](docs/WORKING_TOGETHER.md) in App and
 their own files, read the [proposed product requirements](docs/PRD.md)

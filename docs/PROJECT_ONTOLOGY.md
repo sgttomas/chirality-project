@@ -1,150 +1,132 @@
 # Project ontology
 
-**Open for discussion** · [Onboarding](ONBOARDING.md) · [Product requirements](PRD.md)
+**Working definition for discussion** · [Onboarding](ONBOARDING.md) · [Product requirements](PRD.md)
 
-> “We have one testing package. Why are there two tests on the schedule?
-> Where does the cost go?”
+A planner maintains the schedule. An engineer reviews a drawing.
+Both contribute to the project. The schedule describes the engineer's
+review. Preparing the schedule is also work, with its own purpose,
+responsibility and demands on the team.
 
-On the [two-gauge job](TWO_GAUGES.md), procurement placed one order.
-The specialist owes a test at each of two sites. One test can be complete
-while the other is waiting for access. Counting the orders gives the
-wrong answer to a question about progress. Counting the whole order
-against each site gives the wrong cost.
-
-These four questions are a starting point for what an agent should
-understand before meeting a team. Test the proposed relationships against
-the team's own work. Keep its terms and identify where they mean different
-things to different people.
+Chirality Project should give an agent enough understanding to recognise
+both contributions. How this team organises either one is something the
+agent learns from the people doing the work and the project they develop.
 
 ## What constitutes a project?
 
-People undertake a bounded effort for a purpose under particular
-conditions. Identify the intended results, who needs them, who is
-undertaking the work and the constraints on delivery. A project can be
-under consideration before anyone has committed to deliver it.
+A project is a bounded undertaking for a purpose. An **objective** says
+what would count as success. A **commitment** says what a party has
+undertaken to do, for whom and on what terms. A project can be under
+consideration before anyone has committed to deliver it.
 
-An organisation may work on several projects. Several organisations
-can work on the same project. Establish whose undertaking the person
-is describing. The operator may be putting a monitoring system into
-service. The engineering firm's part may end with tested gauges and a
-data handover. The specialist may answer for tests alone. Each needs
-to know what the others will provide at their interfaces.
+The following concepts give a practitioner and an agent a common starting
+point. The team chooses its language and representations. Several of these
+questions may be answered in one document. Some answers will still be open
+when a proposal takes shape.
+
+| What the team needs to understand | Where to start |
+| --- | --- |
+| Why undertake the project, for whom and with what authority? | Project charter |
+| What requirements, assumptions and conditions inform the design? | Design Basis Memorandum (DBM) |
+| What does the work consist of? | Work breakdown structure (WBS) |
+| How is the scope divided and who looks after each part? | Package list |
+| What contributions are needed, including those that serve the project itself? | Deliverables list |
+| What funds are allocated and on what basis? | Budget |
+| What work is planned, when and with which resources? | Schedule |
+| How does the team recognise, consider and authorise a change? | Change management |
+| Who is responsible, accountable, consulted and informed for a given matter? | Project RACI |
+
+The [onboarding guide](ONBOARDING.md) invites the team to bring its own
+materials, including subjects the agent has never encountered. A new job
+can begin with the brief and the human's intentions.
 
 ## What constitutes scope?
 
-Scope sets the bounds of the work and results under consideration.
-Identify inclusions, exclusions, interfaces and unresolved boundaries.
-Trace each to a source, decision or stated assumption. Keep the party
-and the purpose of the statement in view.
+Scope bounds the results and work under consideration. Identify whose
+scope is being discussed, what it includes, what it excludes, where it
+meets another party's work and what remains undecided. A client may need
+an operating facility while the engineer undertakes only the design.
 
-“Supply two gauges” leaves open who installs them and who provides
-access. Work outside the firm's scope may still be essential to its
-plan. If the client will arrange access, identify what the installer
-needs, where the client undertook to provide it and what permits entry.
-An unanswered question about responsibility is still open even if a
-planner has put in a date.
+On the [two-gauge job](TWO_GAUGES.md), access may be for the client to
+arrange. The installer still needs permission to enter. The team's
+assumed date, the client's undertaking and actual permission answer
+different questions.
 
 ## How do objectives, commitments, packages, deliverables, activities and resources relate?
 
-| Concept | What to establish | Example from the awarded job |
-| --- | --- | --- |
-| Objective | What result would count as success, and for whom? | The client needs working gauges at both sites. |
-| Commitment | Who has undertaken what, for whom, on what terms? | The firm agreed to both installations, tests and handover by day 8. |
-| Package | Which scope has the team grouped for a purpose, and who looks after it? | The execution plan groups work by site. Procurement buys both tests together. |
-| Deliverable | Which contribution has a responsible party and a result someone can use? | The handover combines data from both sites for the client. |
-| Activity | What work produces, checks or releases a result? | Test Inlet, test Outlet and assemble the handover are distinct activities. |
-| Resource | What people, equipment or other capacity does the work require, in what quantity and when? | One shared kit serves both installations and both tests. |
+The project decomposition divides scope into **packages**. Each package
+has **deliverables**. A deliverable is a contribution for which someone
+is responsible, with a purpose, a scope of work and dependencies. It can
+serve a client, another participant or the project as a whole.
 
-An objective can depend on several contributions. One deliverable can
-serve several commitments. A review activity can cover more than one
-deliverable. A second use of an existing result may require an additional
-check without repeating its production. Trace each use before adding
-hours, cost or a scheduling constraint.
+On the gauge job, the client wants working gauges at both sites.
+The firm has committed to installation, tests and a data handover
+by day 8. The team groups the site work into two packages. The
+handover needs results from both sites. The team works one site at
+a time with a shared kit. On day 4 the specialist needs the kit to
+test Inlet. The installer has to wait to use it at Outlet.
 
-### What does the team mean by a package?
+People accomplish the work one **activity** at a time, often in parallel.
+Activities draw on **resources** such as staff, equipment and available
+time. A team decides how to organise the activities within its work.
+A check can cover several outputs. Several activities can produce one
+output. A list of drawings alone tells a planner little about the effort
+still required.
 
-Try this arrangement on the gauge job. The WBS and control accounts
-are illustrative. Check them against the team's actual assignments.
+### A deliverable can continue throughout the project
 
-- A **work breakdown structure (WBS)** organises the scope into successively
-  more specific parts. Here the team distinguishes Inlet, Outlet and
-  shared work. A WBS entry identifies work to follow through the plan.
-- A **control account** brings defined scope, schedule and budget under
-  an identified manager for measuring performance. Suppose each site has
-  one, with shared hire and handover managed separately. Establish which
-  work and charges each covers from the team's assignments.
-- The **site packages** each contain design, installation and a test.
-  The **procurement package** for specialist testing crosses both.
-  Follow each test to its site, order line, booking and charge. A shared
-  order does not establish how to allocate a lump sum.
-- The **package and deliverable registers** identify the contributions
-  the team tracks. The same name in two registers might refer to the
-  work being bought, the result due or a document that describes it.
-  Ask what each entry represents before matching identifiers.
+Consider the responsibility to maintain the project schedule. A planner
+may complete Friday's update and issue a forecast. Next week brings new
+information and another update under the same scope. Three questions
+can have different answers.
 
-For example, follow the Outlet test in either direction. The installer
-needs written access and the shared kit. The specialist needs the completed
-installation, the kit and permission to be on site for testing. Check
-whom the access arrangement covers. The handover team needs the result.
-The order allocates 750 USD to the test. The approved plan books the
-specialist for day 6. If entry is granted on day 14 and covers both
-activities, installation moves to day 14 and testing to day 15. Handover
-moves even though the specialist's price stays the same.
+- Was Friday's update completed?
+- Is that forecast still useful for today's decision?
+- Has the team finished its responsibility for maintaining the schedule?
 
-The [Library 5.4.0 project method](https://github.com/sgttomas/chirality-library/blob/f07ba047d05c061531b3fb4cf20a43d592a39fdc/skills/project-decomp/resources/contract.md#non-negotiable-invariants)
-uses one flat set of packages. Each scope item, whether included,
-excluded or undecided, has exactly one `PKG-XX` home. Each deliverable
-belongs to one package. A home for an excluded item records responsibility
-for its treatment without bringing it into scope. Any package that
-includes design work must correspond to exactly one discipline. Within
-a design package a drawing set can be one deliverable with individual
-sheets as artifacts.
+The same reasoning applies to cost control, interface coordination,
+change management and reporting. A project-wide result can have one
+responsible deliverable. The people using it can refer to that work
+without keeping another copy or counting its production again.
 
-When using that method, identify any accepted package assignments or
-propose them for the team's consideration. Map the team's WBS, control
-accounts, site and procurement groupings to those assignments. For
-example, link the single Outlet test scope item to the relevant entries
-in both the Outlet plan and the specialist order. A site grouping that
-spans design disciplines needs links to the separate discipline packages.
-Preserve the team's own
-identifiers. Show missing or disputed matches before assigning a cost,
-date or responsibility.
+### Different ways of grouping the same work
+
+On the gauge job the site leads each plan a test. Procurement buys both
+tests under one order. The WBS might group the work by site and show
+shared work separately. If the team uses control accounts, each brings defined
+scope, schedule and budget under a manager for measuring performance.
+When asked to explain a charge, establish which test it covers and where
+the team accounts for it. An undivided quotation supplies no site split.
+
+Under the [Library 5.4.0 project method](https://github.com/sgttomas/chirality-library/blob/f07ba047d05c061531b3fb4cf20a43d592a39fdc/skills/project-decomp/resources/contract.md#non-negotiable-invariants)
+each scope item, including excluded and undecided items, has one home
+in a flat set of packages. Recording an exclusion there leaves the work
+excluded. Each deliverable belongs to one package.
+Any package containing design work corresponds to one discipline. A design
+drawing set can be a deliverable with individual sheets as artifacts.
+A client's site grouping can span several such packages. Preserve the
+team's terms and resolve the correspondence needed for the question
+at hand.
 
 ## How does a deliverable relate to its scope of work and dependencies?
 
-The scope of work states the contribution, its purpose, boundaries and
-criteria for adequacy. A dependency describes what the receiver needs,
-from whom, for which use, when and in what condition. Establish separately
-what the supplier has promised, what arrived and whether it suffices.
+The **scope of work** states the intended contribution, its boundaries
+and how someone can judge its adequacy. A **dependency** states what
+the receiver needs, from whom, for which use, when and under what conditions.
+The receiver can recognise a need before a supplier has undertaken to
+meet it.
 
-Suppose the handover team can prepare the table with preliminary readings.
-For issue it needs checked readings, site identifiers and units. For an
-operator comparing elevations it also needs the relationship between the
-two gauges' zeros. [Try the comparison](ORGANISATION_AND_PROJECT.md#does-the-handover-work-for-the-operator).
-One test record might support the first use and leave the others open.
-Follow the need back to the supplier's scope. If nobody undertook to
-supply the reference elevations, show that gap to both parties.
+For example, the specialist needs the installation complete, the kit
+available and permission to be on site for testing. The handover team
+needs the test results. Preliminary readings may be enough to lay out
+a table. Issue may require checked readings. An operator comparing the
+two elevations also needs a common reference. [Try the comparison](ORGANISATION_AND_PROJECT.md#does-the-handover-work-for-the-operator).
 
-In the other direction, suppose the specialist corrects one site record.
-Find the uses of that record and which checks, releases or calculations
-need reconsideration. A revised document can describe the same physical
-test. Establish what happened before booking a repeat test or charging
-for it.
+When the checked readings arrive, the handover team can update the
+table. The scope and the need for checked readings can both remain
+exactly as written. If the operator now needs a comparison outside
+the agreed scope, the team has a different question to resolve.
 
-## Questions still open
-
-Try these with a second team's records before treating the relationships
-above as settled.
-
-- If a client calls each sheet a deliverable while the design lead issues
-  a set, which identities must the team follow independently for review,
-  payment and use?
-- When two disciplines contribute to one client submission, which results
-  can each stand behind and who is responsible for the assembled result?
-- If procurement replaces two orders with one while the work stays the
-  same, how can the team recognise the same scope, tests and costs across
-  both arrangements?
-
-The practitioner and agent work out how the execution philosophy affects
-an estimate and schedule, what carries through award and what constitutes
-a change in the circumstances of the job.
+The practitioner and agent work out the execution philosophy, what
+carries through award and what counts as a change in the circumstances
+of the job. The [project environment](ORGANISATION_AND_PROJECT.md#the-project-environment)
+gives them somewhere to develop their answers.

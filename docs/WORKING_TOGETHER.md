@@ -28,6 +28,12 @@ walkthrough applies those decisions to the proposed first job under
 P01–P12. File names, sheet names and dialogue are examples. The job
 keeps its own names and governing systems.
 
+In this example the team maintains a combined estimate and schedule
+under one deliverable. After setup, workbook paths such as
+`Plan/P1/Gauges.xlsx`, `Cases/` and `Forecasts/` are relative to that
+deliverable's [`Work/` folder](ORGANISATION_AND_PROJECT.md#the-project-environment).
+The document store preserves the identified revisions.
+
 Keep the identity of a result next to the answer, including in chat.
 Use the shortest wording that distinguishes the job, selection, saved
 sources, method, calculation route and any trial premise. These names
@@ -159,15 +165,18 @@ can iterate in the conversation, then request selected files.
 > draft. Put the estimate and schedule in the workbook. Leave the
 > client brief alone.
 
-These are candidate homes for work the team chooses to keep. The
-request above covers the two documents and workbook. Establishing
-registers and scopes would need its own request if they do not exist.
+This request covers two documents and a workbook during initial
+definition. It leaves registers and scopes alone. Suppose the team
+then accepts the decomposition and requests setup. It identifies the
+deliverables responsible for these drafts and asks to carry their
+working materials into the respective `Work/` folders. Keep the
+originals and the team's revision history intact.
 
 | Contribution in this example | Editable home and review surface |
 | --- | --- |
 | Basis, offer and execution plan | `Basis.md`, `Offer.docx` and `Execution plan.docx`. Review text in App or the document editor. Edit Word documents in Word. Keep one working source for each document. |
 | Packages, deliverables and scope coverage | A Markdown decomposition with `Deliverables.csv` and `ScopeLedger.csv` where tabular registers help. Inspect in a table viewer or spreadsheet. Preserve identifiers as text. |
-| A particular deliverable | In a Library-style `PKG-nn/DEL-nn-nn/` folder, `ScopeOfWork.md` describes the result and `deliverable.yaml` records what the receiver needs and when. The person can inspect both as text. |
+| A particular deliverable | In `PKG-nn/DEL-nn-nn/`, `ScopeOfWork.md` describes the intended result and `deliverable.yaml` records what the receiver needs and when. `Work/` holds the materials developed for that result. |
 | Quantities, rates, cost and resource bookings | `Gauges.xlsx` in Excel. The engineer owns the inputs and formulas. In this small job a dated table in the workbook is the working schedule. |
 
 The agent can draft wording or formulas in the conversation if it
