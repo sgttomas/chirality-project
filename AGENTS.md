@@ -11,7 +11,7 @@ The SHA-256 of `chirality-library-5.4.0-source.tar.gz` is
 `5e194fdf87cebe3a8b6cd4181b1f2d4bc2f03116fe5862b1930c8d0fb421a286`.
 Read the assigned role and select methods from that release's index.
 For the current relationship between App and project delivery, consult the
-[program architecture](https://github.com/sgttomas/chirality-library/blob/91ecb08119ae2d12d7ed95b9599e0e5dec1b76b2/docs/SYSTEM_ARCHITECTURE.md).
+[program architecture](https://github.com/sgttomas/chirality-library/blob/ad4569eaed37d59d079394154bd219e9420fd21d/docs/SYSTEM_ARCHITECTURE.md#developing-a-practice-through-its-use).
 
 Agent 0 integrates the work with the owner. Design leads own their subjects
 in separate top-level threads. Keep concurrent writes disjoint. Honour the
