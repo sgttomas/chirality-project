@@ -87,27 +87,45 @@ and App revisions, the matching T3 Code version and the Library edition
 selected by App. Establish the comparison with App on the first build
 and repeat it for each update.
 
-1. Select a specific App revision. Compare it with the one in use,
-   including changes to its capabilities, build inputs and desktop
-   compatibility. Build the candidate in a new location so an update
-   cannot replace a frontend someone is using.
-2. Run App's general checks on the combined build and compare it with
-   that revision of App on the same host. Check new capabilities as well
-   as existing ones. Exercise Project's additions on copies of saved
-   work. Compare with the last working version too, so a capability
-   lost in App itself is visible.
-3. Adopt the update in Project only when both sets of capabilities
-   work together. If a check fails or the desktop version does not
-   match, identify the incompatibility and keep the working combination.
-   Support a return to the previous build on its matching desktop.
-   Changing builds must leave project records, local methods and issued
-   results intact.
+1. **Prepare the candidate.** Compare the proposed App revision with
+   the one in use, including changes to the Library edition and T3 Code
+   desktop. Build in a new location. If the desktop version changes,
+   use a separate test environment with the required version so that
+   the working combination remains available.
+2. **Compare the work.** Run App's general checks on the Project build.
+   Try the same tasks in the selected App revision and the candidate
+   Project build on their matching desktop. Exercise Project additions
+   on copies of saved work. Compare the results with those from the
+   previous working combination on its own matching desktop.
+3. **Decide whether to adopt.** Adopt the candidate only when both the
+   general App checks and the Project checks pass. Include new and
+   existing capabilities. Losing a general capability fails the update
+   even if App itself removed it. Only the Project owner can change
+   the preservation requirement.
 
 App maintains the shared frontend. Project maintains its additions
-and verifies each combination it adopts. Where an improvement would
-benefit both products, the teams can agree to maintain it in App and
-bring it back through the same update path. Choosing a new build for
-use on a machine remains a separate decision.
+and verifies each combination it adopts. The teams can agree to maintain
+a shared improvement in App and bring it back through the same update
+path. A new Library edition in a build leaves each job's recorded basis
+intact. Its team decides when to adopt a different method or edition.
+
+### Choosing and recovering a frontend
+
+The person responsible for the desktop decides whether to trust and
+select a particular Project build. Apply [App's trust requirements](https://github.com/sgttomas/chirality-app/blob/43d2b9b5e4f375e594c3914a5d7bf4f2aebc6cac/docs/PRD.md#L360-L366)
+before asking for that decision. Identify the source and version,
+who built it, what access it will have and who can change it afterwards.
+Keep the host's reporting and sharing choices visible. Check the build
+against its [independently retained inventory digest](https://github.com/sgttomas/chirality-app/blob/43d2b9b5e4f375e594c3914a5d7bf4f2aebc6cac/tools/README.md#L67-L84)
+and verify the installed desktop's identity and version. Refuse a
+mismatch. Trust in App alone does not authorise Project's additions.
+
+Before changing desktop versions, save work and [restore T3's bundled frontend](https://github.com/sgttomas/chirality-app/blob/43d2b9b5e4f375e594c3914a5d7bf4f2aebc6cac/tools/README.md#L116-L127).
+Check it after restart. Return to a previous Project build only after
+verifying it on its matching desktop. If that desktop is unavailable,
+the bundled interface restores access to T3 while Project features
+await a compatible build. Switching must preserve job records, local
+methods and issued results. It cannot undo a write or recall a message.
 
 ## What the first job needs
 
@@ -427,7 +445,8 @@ progress, change or completion as useful.
 | Examination | What would count against the design |
 | --- | --- |
 | Take an App update and try the improvement in both builds. Without a delivery job, edit a Skill in the offline workspace, save the Markdown file and reopen it in the Project build. Then compare two saved forecasts and check the underlying work orders. | The new App behaviour is missing, the general task requires onboarding, the wrong forecast is used or the order check no longer works. |
-| Try an update that needs a different T3 desktop or conflicts with a Project addition. Return to the last working combination. | A mismatch goes unnoticed, the only working build is replaced or recovery changes job files or local methods. |
+| Remove a previously supported App capability from both comparison builds. Check against the last working version. | Agreement between the two candidates hides the loss and Project adopts the update. |
+| Test a desktop upgrade separately. Verify the old build against the new desktop without loading it. Inspect the new build and its access, then try it and restore the bundled frontend. | Testing displaces the working build, the old pairing passes verification on the new desktop, the user cannot tell who controls the new build or recovery requires the old desktop or changes job files. |
 | Request a copy of each bid draft in its deliverable's `Work/` folder, one at a time. Leave the last destination occupied. | A file is overwritten, a successful copy leaves two working sources or the failed transfer displaces the original. |
 | Set up two engineering deliverables. Save work in one, leave the other empty, check out the project elsewhere and repeat setup. | Existing work changes or a required folder is missing after setup. |
 | Save an old scope and declaration under `Work/`. Try a different ID and then the same ID as the live deliverable. | A check treats the example as current, a query adds a deliverable or a live need disappears from the answer. |
@@ -483,7 +502,8 @@ cut, change and handover before claiming fitness for those stages.
   choose the first workbook and scheduling environments before committing
   to formats or automation. Try saved cases and existing App selections
   first. If users repeatedly lose which revision was examined, evaluate
-  a dedicated interaction with the App team.
+  a dedicated interaction in the Project build. Involve the App team
+  where it would serve both products.
 - **Calculation coverage.** Before committing to a particular implementation,
   the engineering leads should compare supported cases, refusal behaviour
   and maintenance needs. The owner decides any change to a reference
