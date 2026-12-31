@@ -82,24 +82,33 @@ are illustrative. Check them against the team's actual assignments.
   work being bought, the result due or a document that describes it.
   Ask what each entry represents before matching identifiers.
 
-For example, follow the Outlet test in either direction. The Outlet
-manager expects a test result for the handover. The field team needs
-the installation complete and the kit available. The order allocates
-750 USD to that test. The planner books the specialist for day 6 in
-the approved plan. From the order, find both sites and their bookings.
-From the handover, find both results and the checks on each. Changing
-the expected date for one test can move the shared handover even when
-the price of the order stays the same.
+For example, follow the Outlet test in either direction. The installer
+needs written access and the shared kit. The specialist needs the completed
+installation, the kit and permission to be on site for testing. Check
+whom the access arrangement covers. The handover team needs the result.
+The order allocates 750 USD to the test. The approved plan books the
+specialist for day 6. If entry is granted on day 14 and covers both
+activities, installation moves to day 14 and testing to day 15. Handover
+moves even though the specialist's price stays the same.
 
 The [Library 5.4.0 project method](https://github.com/sgttomas/chirality-library/blob/f07ba047d05c061531b3fb4cf20a43d592a39fdc/skills/project-decomp/resources/contract.md#non-negotiable-invariants)
-uses a flat set of packages. Each scope item and each deliverable has
-one package home. Design packages have one discipline each. Within a
-design package, a drawing set can be one deliverable with several sheets
-as individual artifacts. These conventions apply when using that method.
-Keep the team's WBS, procurement groupings and control accounts traceable
-alongside it. A hierarchy, a commercial grouping and a Library package
-can describe the same work in different ways. Show missing or disputed
-matches before using them to assign cost or responsibility.
+uses one flat set of packages. Each scope item, whether included,
+excluded or undecided, has exactly one `PKG-XX` home. Each deliverable
+belongs to one package. A home for an excluded item records responsibility
+for its treatment without bringing it into scope. Any package that
+includes design work must correspond to exactly one discipline. Within
+a design package a drawing set can be one deliverable with individual
+sheets as artifacts.
+
+When using that method, identify any accepted package assignments or
+propose them for the team's consideration. Map the team's WBS, control
+accounts, site and procurement groupings to those assignments. For
+example, link the single Outlet test scope item to the relevant entries
+in both the Outlet plan and the specialist order. A site grouping that
+spans design disciplines needs links to the separate discipline packages.
+Preserve the team's own
+identifiers. Show missing or disputed matches before assigning a cost,
+date or responsibility.
 
 ## How does a deliverable relate to its scope of work and dependencies?
 

@@ -42,7 +42,7 @@ to get started.
 | Deliverable register | How results are identified, checked and issued | Which result is due to whom, who owns it, which package it serves and where its scope, needs, artifacts and current issue are recorded |
 | Procurement register | How the team seeks offers, places orders and tracks supply | Which requisition, quotation, order or receipt covers which items, supplier, required dates and affected activities |
 | Cost commitments and actuals | Cost codes, booking and accrual practices, accounting sources | Which amounts are ordered, incurred, invoiced or paid, their periods and currency, what is outstanding and what overlaps |
-| Change management | How the team raises, assesses and authorises changes | For each pending or approved contract change, the affected obligation, proposed or authorised extent, evidence, effective date if any and treatment in the forecast |
+| Change management | How the team raises, assesses and authorises changes | For pending and approved contract changes, technical changes and internal decisions, identify affected work, authority, extent, evidence, effective date and forecast treatment. Check each effect separately |
 | Revisions and issue status | Numbering, issue purposes, transmittals and document control | Which revision was sent to whom for which use, what supersedes it and what remains valid for the decision |
 | Decisions | Who can decide what and where decisions are kept | Who decided what, on which grounds, for which work, from when and under what conditions |
 | Action items | How the team assigns, follows up and closes actions | The task, owner, due date, dependency and evidence of completion. Check separately whether the underlying issue was resolved |
@@ -86,17 +86,24 @@ to correct the interpretation. Leave the source intact.
 > **Manager** — The operator authorises the outage. Standby is an option.
 > The sequence was for the existing generator. The new one is different.
 
-> **Agent** — I'll leave Sunday conditional and show standby separately
-> in the draft. The client's note could mean they expect it in the base
-> price. I'll flag that for clarification. I'll set aside the old sequence
-> and mark the test hours, cost and duration as unresolved until we have
-> a basis for the new generator. We can still price the other work.
+> **Agent** — I'll revise the draft test scope and plan. We need a
+> sequence for the new generator before we can support the test hours,
+> cost or duration, tell whether the test fits on Sunday or price the
+> standby period. Sunday also needs the operator's permission.
+>
+> I'll show standby separately as you proposed. The client's note might
+> require it in the base price, so I'll flag that for clarification.
+> We can still price the other work.
 
-Here the subject is a generator test, the scope question is standby,
-the affected contributions include the test plan and estimate, and
-the test team needs a suitable sequence and permission for the outage.
-The team can find all three uses by returning to the marked card. It
-can also start from the open cost and find the passage to clarify.
+Keep the correction beside the source reference in the conversation
+and in any requested draft that relies on it. For example, “Rehearsal
+card, client markup, sequence box — manager confirms this describes
+the existing unit. Exclude it from the replacement generator test.
+The Sunday and standby notes still need answers.” Identify the actual
+card revision or flag it as unknown. Preserve the marked card intact.
+Once a suitable sequence arrives, revisit the test plan, estimate,
+outage window and standby allowance. A change of sequence alone cannot
+resolve the operator's or client's decisions.
 
 If no existing term fits, keep the user's name. Ask who uses the input
 and what would be different without it. Offer a new subject or relationship
@@ -121,14 +128,17 @@ This bid needs its own scope, appointments and basis for pricing.
    reviews and checks. Reconcile any existing registers before adding entries.
 3. **Make a first plan.** Estimate supported quantities, effort, purchases
    and allowances. Relate them to activities, resources, conditions and
-   dates. Mark the optional standby separately. Show which dates depend
-   on an outage decision or an unverified duration. A bid can be useful
-   before control accounts, actual costs or an approved baseline exist.
+   dates. Show the proposed standby option and the open client question.
+   Identify dates that depend on an outage decision or an unverified
+   duration. A bid can be useful before control accounts, actual costs
+   or an approved baseline exist.
 4. **Return a draft.** Show the proposed scope, cost coverage, possible
    dates, sources and the few answers that would change the proposal.
-   Ask which uncertainty to resolve first. If the person requests a
-   file, save only the agreed work in the individual project's root
-   or the designated system under the applicable permissions.
+   Ask which uncertainty to resolve first. If the person asks for a
+   bid file, save only the requested draft or edit in the job's root
+   under the file rules above. Keep open questions visible in the draft.
+   The responsible people issue the bid and update external systems
+   separately.
 
 The [Library route and role limits](ORGANISATION_AND_PROJECT.md#from-the-clients-documents-to-a-plan)
 apply when using those Skills. Establish which breakdown the team accepted
@@ -142,20 +152,29 @@ the team's records when Workflows are unavailable.
 > **Incoming manager** — Can I stand behind the day 4 forecast? Our
 > procurement register still shows the full 1,500 USD testing order open.
 
-Use the [two-gauge job](TWO_GAUGES.md) with one extra circumstance. The
-register shows the amount still to be invoiced. The cost return accrues
-750 for the completed Inlet test under that same order. The order prices
-the two tests separately. Match the job, order lines, sites, test evidence,
-cost entries and reporting date before adding anything.
+Start with the [two-gauge job](TWO_GAUGES.md) and the checked working
+forecast F1 in the [walkthrough](WORKING_TOGETHER.md). Suppose the
+engineer refreshed the inputs, recalculated and checked F1 in Excel
+and saved that revision. The manager supplies three more records.
+In procurement extract
+E1, “open” means uninvoiced. Order T1 prices the two tests separately.
+Test report I1 identifies the completed Inlet test and its order line.
+The day 4 return D4 includes the corresponding accrual. Each label here
+identifies the specific revision used in this example.
 
-> **Agent** — At the end of day 4, the 1,500 includes both sites.
-> Inlet's 750 is already in the 2,750 incurred. Only Outlet's 750 belongs
-> in the 3,050 remaining. The forecast is **5,800 USD**. Using the
-> entire uninvoiced order as future work would give 6,550.
+> **Agent** — Two gauges · Outlet access · end of day 4 · saved forecast
+> F1 checked in Excel · plan P1, return D4, notice N1 · continuous hire.
 >
-> The forecast finishes on day 16 if access comes through on day 14.
-> The approved plan finishes on day 7 and the contract still requires
-> day 8. The notice supports the forecast. Written permission is outstanding.
+> I matched Inlet report I1 to the Inlet line of T1 and the 750 USD
+> accrual in D4. It is already in the 2,750 incurred. E1 still shows
+> 1,500 uninvoiced. Only Outlet's 750 belongs in the 3,050 remaining.
+> That gives **5,800 USD**, including 13 days of hire at 100 per day,
+> from day 3 through day 15. Using the full 1,500 in place of the
+> remaining 750 would overstate the forecast at 6,550.
+>
+> N1 puts expected access on day 14, so the test falls on day 15 and
+> handover on day 16. B1 approved a day 7 finish and a 4,900 budget.
+> Award A1 still requires day 8. Written permission is outstanding.
 
 Try replacing the Inlet accrual with a matching invoice for the same
 amount and period. Holding performance and other inputs fixed, the
