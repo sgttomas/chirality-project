@@ -35,7 +35,9 @@ without install hooks. A temporary copy of App’s frontend driver runs
 uses the archive selection in place of checkout HEAD and inspects the
 pair before App’s final verification. It compares the staged HTML with
 the direct build byte for byte and points the browser test’s `dist`
-directory at the staged pair. Both outputs are disposable.
+directory at the staged pair. Both outputs are disposable. The temporary
+inventory identifies the upstream App input. It cannot establish the
+Project revision or serve as the binding for a retained build.
 
 Inspect the selected revisions, test counts, skips, web sample and notice
 checks, HTML digest, second browser result and final inventory check.

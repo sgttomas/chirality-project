@@ -30,11 +30,11 @@ jobs:
           node-version: '26.15.1'
           package-manager-cache: false
 
-      # Setup: The selected Library validators require Python, PyYAML and zsh.
+      # Setup: Install the Library prerequisites and local Excel file generator and calculator.
       - name: Install development tools
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends python3-yaml zsh
+          sudo apt-get install -y --no-install-recommends python3-yaml zsh python3-openpyxl libreoffice-calc-nogui
 
       # Warrant: Verify the selected release before extracting or loading its tools.
       - name: Prepare the Library
@@ -65,7 +65,13 @@ jobs:
           APP_SOURCE: ${{ runner.temp }}/app.git
         run: |
           test "$(git rev-parse HEAD)" = "$HEAD_COMMIT"
-          /usr/bin/python3 -B tools/check_setup.py --base "${BASE_COMMIT:-HEAD^1}"
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
+            BASE_COMMIT=$(git rev-parse HEAD^1)
+          elif [[ -z "$BASE_COMMIT" || "$BASE_COMMIT" =~ ^0+$ ]]; then
+            echo "No previous revision supplied. Check the incoming range against a known base."
+            exit 1
+          fi
+          /usr/bin/python3 -B tools/check_setup.py --base "$BASE_COMMIT"
           /usr/bin/python3 -B tools/test_setup.py
           if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]] ||
              ! git diff --quiet "$BASE_COMMIT...HEAD" -- edition tests/edition tools/check_edition.mjs .github/workflows/checks.yml; then

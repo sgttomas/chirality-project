@@ -8,7 +8,8 @@ independent audit and the owner's decision to use that division for setup.
 
 ## Verify the Library
 
-Use Git, Python 3.10 or later with PyYAML, zsh and Node 26.15.1. The
+Use Git, Python 3.10 or later with PyYAML and openpyxl 3.1, zsh, Node
+26.15.1 and LibreOffice Calc with `libreoffice` on the command path. The
 [Library edition selected by the project](../AGENTS.md) is available
 from [the 5.4.0 release](https://github.com/sgttomas/chirality-library/releases/tag/library-v5.4.0).
 Keep its original
@@ -66,6 +67,65 @@ inputs](../execution/PKG-05/DEL-05-01/deliverable.yaml) for the check and
 the [integration lead's inputs](../execution/PKG-06/DEL-06-06/deliverable.yaml)
 for assembling the workbook.
 
+## Try the two-site workbook
+
+From the repository root, supply a new file path in an existing folder
+outside the application. For example, on a machine with a Downloads folder
+run
+
+```sh
+python3 -B -m instruments.work.orders "$HOME/Downloads/Two gauges.xlsx"
+```
+
+The generator creates an editable Excel workbook with synthetic inputs.
+It refuses to replace a file. Open the workbook and recalculate. The
+formulas live in the workbook, so a colleague can try the following
+changes without Python or a running Project instance.
+
+1. On **Check**, compare the estimate with the two independent orders.
+   Inlet needs W1 and Outlet needs W2. Both totals are 1,200 USD.
+   The swapped orders give zero matches for each row.
+2. Set C10 to `W1` and C11 to `W2`. Expect four counts of one.
+   Change W1 to `w1` or `W*` to check that order keys are literal.
+   Restore W1.
+3. Copy B10:F10 into B11:F11. Each estimate row still finds an order.
+   The reverse check finds two Inlet assignments and no Outlet assignment.
+   Undo the copy.
+4. On **Basis**, change order support in C9 to `stale`. Both lists
+   lose their match counts. The estimate still totals 1,200 USD. Restore
+   `current`, then try clearing F10 on Check. The estimate total stays
+   open until you supply an amount. Enter `0` and the total becomes
+   600 USD. Enter `=300*2` and it returns to 1,200 USD.
+5. Keep the blue quantity and amount cells in General format. Paste
+   values only. Logical values such as `TRUE` or `FALSE` can otherwise
+   look like one or zero in Calc. The sheet checks the result even if
+   a paste bypasses input validation.
+
+This [first-use trial](../execution/_Decomposition/DECOMPOSITION.md#first-use)
+covers two complete installation rows per list. Keep edits within the
+blue cells. P1 identifies the plan and O2 is the synthetic order revision.
+The visible source descriptions and support choices qualify the example.
+They cannot refresh outside records or prove that an external source is
+current. A different job, a split order or a new row needs its own check.
+
+Both lists need complete keys and the independent orders must be
+distinct before the sheet can count matches in both directions.
+A missing key leaves those counts open. Each supported list can still
+show its own total. Once the keys are ready, a missing amount leaves
+only that total and the affected pair open. Each row shows the first
+discrepancy it finds. Correct it and recalculate to see any others.
+
+To repeat the comparison on disposable copies, run
+
+```sh
+python3 -B tests/assignments/test_recalculate.py -v
+```
+
+The check creates fresh workbooks, recalculates them with a separate
+LibreOffice profile and reads the saved values and formulas. This tests
+Excel file compatibility in LibreOffice. Native Excel and transfer to a
+second machine remain separate trials.
+
 ## Verify a change
 
 Run the fast checks together. A revision to a shared source can affect
@@ -85,7 +145,7 @@ base. To check a merge on main, supply the previous main commit. Omit
 `--base` to exercise the working files while editing.
 
 - `test_setup.py` challenges the checks with disposable examples, including
-  a missing deliverable and a forbidden import.
+  a missing deliverable, an undeclared source and a forbidden import.
 - `check_setup.py` compares all 27 contracts with the register, the
   structure and the planned examinations. It checks file ownership,
   source and test declarations, Python syntax and comments, the boundary
@@ -104,9 +164,10 @@ base. To check a merge on main, supply the previous main commit. Omit
 keep the same total even when a site is counted twice. Two Inlet rows
 each match one order. Looking back from the orders gives two rows for
 Inlet and none for Outlet. Check the [expected observations](../tests/assignments/test_two_sites.py)
-independently of the worksheet. An unsupported order list leaves counts
-open. These are reference cases for later recalculation in the chosen
-instrument.
+independently of the worksheet. The [workbook test](../tests/assignments/test_recalculate.py)
+uses the same 11 cases and varies the support, context and amounts
+separately. It requires saved formula results even for the open cases.
+The generator does not read the expected answers.
 
 **App composition.** The [edition check](../tools/check_edition.mjs)
 uses Node's module parser to examine static imports. The trial uses
@@ -170,13 +231,18 @@ and no path exclusions. It obtains the public Library archive and App
 revision on a fresh runner with read-only repository access.
 
 Changes to `edition/`, its tests, its import check or the workflow also
-run the disposable build. Manual dispatch always includes it. Allow up to
-35 minutes for that step within the 45-minute job. A failed fetch or a
-skipped test leaves the affected comparison open. The workflow makes no
-branch protection changes.
+run the disposable build. Manual dispatch always includes it. The job's
+45-minute limit includes setup and both comparisons. The build step can
+use up to 35 minutes of the remaining time. A push without a usable base
+requires a separate comparison against a known revision. A failed fetch
+or skipped test leaves the affected comparison open. The workflow makes
+no branch protection changes.
 
 Entry files, guides, tests, development checks and the execution documents
-sit outside the application. The first product sources are in `edition/`.
+sit outside the application. The [evidence sheet](../instruments/basis/labels.py)
+provides named cells for the [order comparison](../instruments/work/orders.py).
+The check examines their static Python imports against the module order.
+The [App trial](../edition/README.md) uses a separate source tree.
 When another module gains product files, extend the coverage with its
 actual instrument or build system. Preserve the
 [interface conditions](../execution/PRODUCT_STRUCTURE.md#interface-register).

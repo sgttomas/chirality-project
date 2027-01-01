@@ -5,6 +5,7 @@ import subprocess
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 import check_setup as setup
 
@@ -53,6 +54,21 @@ class SetupChecks(unittest.TestCase):
             setup.check_paths([Path("tools/new.py")], roots)
         with self.assertRaisesRegex(ValueError, "native product checks"):
             setup.check_paths([Path("tools/verify/new.py")], roots)
+
+    def test_basis_cannot_depend_on_its_assignment_consumer(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.object(setup, "ROOT", Path(tmp)):
+            basis = Path("instruments/basis/labels.py")
+            caller = Path("instruments/work/orders.py")
+            modules = {basis: "MOD-04", caller: "MOD-05"}
+            edges = {"MOD-04": set(), "MOD-05": {"MOD-04"}}
+            for path in modules:
+                (setup.ROOT / path.parent).mkdir(parents=True)
+            (setup.ROOT / caller).write_text("from instruments.basis.labels import add_basis")
+            (setup.ROOT / basis).write_text("import openpyxl")
+            setup.check_instrument_imports(modules, edges)
+            (setup.ROOT / basis).write_text("import instruments.work.orders")
+            with self.assertRaisesRegex(ValueError, "Unallocated import"):
+                setup.check_instrument_imports(modules, edges)
 
     def test_product_source_needs_an_allocated_consumer_and_a_real_check(self):
         key = "DEL-06-01"

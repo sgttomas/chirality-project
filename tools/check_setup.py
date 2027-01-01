@@ -1,12 +1,14 @@
 """Check the development environment and run its fast trials, or query the selected Library."""
 
 import argparse
+import ast
 import csv
 from fnmatch import fnmatchcase
 import hashlib
 import os
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import sys
 import tarfile
@@ -108,15 +110,15 @@ def structure_check(design, structure):
             "Initial product structure differs from the accepted handoff")
 
 
-def module_roots(document, reader):
+def module_layout(document, reader):
     rows, _ = reader.read_blocks(reader.read_section(document, "Product Structure"))
-    seen, roots = set(), {}
+    dependencies, roots = {}, {}
     for entry in rows:
         row = dict(zip(entry["header"], entry["cells"]))
         key = row["ModuleID"]
         deps = set(re.findall(r"MOD-\d+", row["DependsOn"]))
-        require(key not in seen and deps <= seen, f"Invalid module order at {key}")
-        seen.add(key)
+        require(key not in dependencies and deps <= dependencies.keys(), f"Invalid module order at {key}")
+        dependencies[key] = deps
         if row["Standing"] == "external":
             continue
         root = Path(row["Locations"])
@@ -127,7 +129,7 @@ def module_roots(document, reader):
                     f"Overlapping product roots: {previous} and {root}")
         roots[root] = key
     require(roots, "No product module roots")
-    return roots
+    return roots, dependencies
 
 
 def check_paths(paths, roots):
@@ -141,7 +143,8 @@ def check_paths(paths, roots):
         owners = [key for folder, key in roots.items() if path.is_relative_to(folder)]
         require(int(shared) + len(owners) == 1, f"Ambiguous or unallocated path: {path}")
         if owners:
-            require(owners[0] in {"MOD-12"}, f"{path} enters {owners[0]}: add native product checks")
+            require(owners[0] in {"MOD-04", "MOD-05", "MOD-12"},
+                    f"{path} enters {owners[0]}: add native product checks")
             product[path] = owners[0]
     return product
 
@@ -164,6 +167,28 @@ def check_bindings(files, product, docs, allocation):
     require(not missing, f"Source or test missing from a declaration: {sorted(missing)}")
 
 
+def check_instrument_imports(product, dependencies):
+    for path, owner in product.items():
+        if path.parts[0] != "instruments" or path.suffix == ".md":
+            continue
+        require(path.suffix == ".py", f"No source check for instrument input {path}")
+        tree = ast.parse((ROOT / path).read_text(encoding="utf8"), filename=str(path))
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Import):
+                names = [alias.name for alias in node.names]
+            elif isinstance(node, ast.ImportFrom):
+                require(not node.level, f"Use absolute instrument imports at {path}:{node.lineno}")
+                names = [node.module]
+            else:
+                continue
+            for name in names:
+                if name.split(".")[0] in sys.stdlib_module_names or name.split(".")[0] == "openpyxl":
+                    continue
+                provider = product.get(Path(*name.split(".")).with_suffix(".py"))
+                require(provider == owner or provider in dependencies[owner],
+                        f"Unallocated import of {name} at {path}:{node.lineno}")
+
+
 def check_trials(product, files):
     inputs = sorted(path for path, owner in product.items() if owner == "MOD-12")
     print(run("node", "--experimental-vm-modules", "tools/check_edition.mjs", *inputs).strip())
@@ -171,6 +196,7 @@ def check_trials(product, files):
     python = sorted(p for p in tests if p.match("test_*.py"))
     node = sorted(p for p in tests if p.match("*.test.mjs"))
     require(Path("tests/assignments/test_two_sites.py") in python, "Missing assignment check")
+    require(Path("tests/assignments/test_recalculate.py") in python, "Missing workbook recalculation")
     require(Path("tests/edition/trial.test.mjs") in node, "Missing composition check")
     print("Fast checks on every change:", *python, *node, flush=True)
     for test in python:
@@ -247,6 +273,8 @@ def check_findings(report, staged):
 
 
 def check_setup(library):
+    for tool, label in (("node", "Node 26.15.1"), ("libreoffice", "LibreOffice Calc"), ("zsh", "zsh")):
+        require(shutil.which(tool), f"Install {label} for the development checks ({tool} missing from PATH)")
     from tools.validation import validate_decomposition_registers as registers
     from tools.validation import validate_setup_crosschecks as setup
     from tools.deliverables import cli
@@ -260,7 +288,9 @@ def check_setup(library):
     structure = STRUCTURE.read_text(encoding="utf8")
     design = DESIGN.read_text(encoding="utf8")
     structure_check(design, structure)
-    product = check_paths(files, module_roots(structure, registers))
+    roots, dependencies = module_layout(structure, registers)
+    product = check_paths(files, roots)
+    check_instrument_imports(product, dependencies)
     validation = library / "tools" / "validation"
     run(sys.executable, "-B", validation / "validate_ci_warrants.py", "--repo", ROOT,
         ".github/workflows/checks.yml")
@@ -331,7 +361,8 @@ def main():
     if args.base is not None:
         commit_check(args.base, library)
     check_setup(library)
-    print(f"Project setup checks passed in {time.monotonic() - start:.1f}s")
+    limit = "" if os.environ.get("APP_SOURCE") else " (App source comparison skipped)"
+    print(f"Project setup checks passed in {time.monotonic() - start:.1f}s{limit}")
 
 
 if __name__ == "__main__":

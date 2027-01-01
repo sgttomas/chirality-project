@@ -22,8 +22,10 @@ It can run on supplied records before setup, scheduling or pricing.
 - **OUT-002** — Allocation checks for priced work, activities, bookings and orders across the team's groupings.
 
 The team judges the grounds for a match. Pricing, scheduling and charge
-accounting use the findings. The instrument choice (Q-01) and qualification
-of any reused method (Q-04) remain open.
+accounting use the findings. The [first trial](../../../docs/DEVELOPMENT.md#try-the-two-site-workbook)
+targets Excel .xlsx with LibreOffice for local recalculation. Native
+Excel and portability (Q-01) and qualification of any reused method
+(Q-04) remain open.
 
 ## Completion and Reliance Basis — Epistemology
 

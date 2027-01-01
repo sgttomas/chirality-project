@@ -1,11 +1,15 @@
 id: DEL-01-01
 name: Ground a result
+code_paths:
+  - instruments/basis/labels.py
+checks:
+  - tests/assignments/test_recalculate.py
 needs:
   - from: doc:docs/PROJECT_ONTOLOGY.md#who-checks-that-the-engine-can-come-out
     condition: Use the room model revision and its two recipients to check reuse of one source after a lift envelope change. The example supplies the uses without waiting for the combined scope check.
     when: Phase 1 labelled worksheet exercise.
   - from: external:worksheet
-    condition: Practitioners and owner choose a compatible worksheet and check trial authority under Q-01. Exercise labelled states, literal keys, actual recalculation and portability before relying on the convention.
+    condition: For this synthetic trial use Excel .xlsx and recalculate locally in LibreOffice Calc. Under Q-01 check the labelled states, literal keys, actual recalculation and portability in the intended environment before reliance. Native Excel remains unverified.
     when: Before the phase 1 worksheet trial.
   - from: external:organisation
     condition: Establish the permitted sources, uses and recipients for retained evidence under Q-02. Leave access and risk decisions with the owner.
