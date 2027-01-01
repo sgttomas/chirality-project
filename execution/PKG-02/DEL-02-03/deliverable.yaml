@@ -1,0 +1,15 @@
+id: DEL-02-03
+name: Prepare and select current work
+needs:
+  - from: DEL-02-02
+    condition: Take the earlier MOD-10 edit defining IF-18. Use its authority, destination and revision checks, preservation, refusals and actual effect reports for every requested folder change.
+    when: Before extending MOD-10 and whenever preparing or restoring folders. Read-only selection requires no write.
+  - from: external:chirality-library
+    condition: Check the adopted edition and IF-02 layout against the agreed breakdown. Identify accepted parents, IDs, names, live scope and declaration paths before reading, keeping separate recipient uses.
+    when: For current selection and checkout comparisons. The 5.4.0 recursive reader alone cannot establish membership.
+  - from: external:project-team
+    condition: The owner and maintainers settle provision under Q-03. Verify the selected tooling, complete current selection and safe unwatched destination before the affected operation.
+    when: When preparing the selected job.
+  - from: doc:docs/PRD.md#what-to-preserve-and-how-to-examine-it
+    condition: Use the two engineering deliverables, saved and empty work areas and historical scope and declaration in Work/ with distinct and matching IDs to check restoration and reader inputs.
+    when: For the phase 2 checkout and archive cases.

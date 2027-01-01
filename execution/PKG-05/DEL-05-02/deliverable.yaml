@@ -1,0 +1,23 @@
+id: DEL-05-02
+name: Read a decision at a date
+needs:
+  - from: DEL-05-01
+    condition: Start from the positions worksheet with the offer and award comparison in place. Preserve IF-14 when adding the dated comparison.
+    when: Taking the next shared edit to MOD-08.
+  - from: DEL-05-01
+    condition: IF-14 supplies the original position and dated approval evidence against which to compare a later decision.
+    when: Establishing the baseline for the selected date.
+  - from: DEL-02-01
+    condition: IF-09 returns literal key matches and gaps between the supplied copies and the independent decision record. Use those findings to distinguish repeated evidence from distinct decisions.
+  - from: DEL-02-02
+    condition: IF-18 protects the chosen local revision and intervening edits and reports the effects of a requested local file operation.
+    when: Examining the interruption and recovery of the local assessment, without a budget operation.
+  - from: external:budget-owner
+    condition: Under Q-02 use only permitted evidence from the responsible system for the selected job, decision, extent and effective date. Without confirmation leave the proposal open.
+    when: Checking the position for a date, including after an interruption.
+  - from: external:worksheet
+    condition: Use the instrument agreed under Q-01 with recoverable local copies to verify the selected revision and effects of reopening without connecting to a budget service.
+    when: Examining the interrupted local inquiry.
+  - from: doc:docs/TWO_GAUGES.md#try-to-break-the-answer
+    condition: Exercise 4 supplies B1, a proposal, the intervening note and duplicate copies of C1 for the check before and after day 5.
+    when: Testing recovery in phase 5 with supplied evidence.

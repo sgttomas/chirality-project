@@ -1,0 +1,21 @@
+id: DEL-06-03
+name: Check a candidate before selection
+needs:
+  - from: DEL-06-01
+    condition: The IF-23 inventory covers the web and offline outputs. Its independently retained digest and separate Project binding identify the build to verify.
+  - from: DEL-06-02
+    condition: IF-24 identifies the supplied standalone file and its two source revisions and Library edition for comparison with the same inventory.
+  - from: external:chirality-app
+    condition: The verifier and pins for the selected App support checking both outputs, their inventory and the installed desktop. Other platforms need equivalent evidence under Q-06.
+  - from: external:project-maintainers
+    condition: The intended Project and App revisions, Library and T3 selections and builder are identifiable independently of the candidate's own claims.
+    when: Before presenting a retained candidate for trust.
+  - from: external:t3-code
+    condition: The installed desktop supplies actual application identity, version and reporting and sharing controls. Sample values support refusal tests alone.
+    when: For an installed check before asking for trust.
+  - from: external:desktop-operator
+    condition: The operator can inspect the candidate's resolved location, access and who can replace it and can decline selection.
+    when: For the trust presentation and refusal trial.
+  - from: external:desktop-operator
+    condition: An isolated upgraded desktop and the previous build allow verification of the wrong pairing without loading it.
+    when: For the OBJ-010 upgrade comparison after the sample checks.

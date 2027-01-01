@@ -1,0 +1,26 @@
+id: DEL-06-05
+name: Compare general capabilities
+needs:
+  - from: external:chirality-app
+    condition: The selected App's responsibilities, active PRD requirements and actual supplied capabilities establish the tasks and expected outcomes independently of the candidate test list.
+  - from: DEL-06-01
+    condition: The identified Project pair and actual direct and full check coverage, including skips and any command changes, establish which build and results to compare.
+  - from: DEL-06-02
+    condition: The IF-24 standalone file and saved Markdown with the intended edit support offline comparison and reopening in the matching Project frontend.
+  - from: DEL-06-03
+    condition: A verified Project build and operator information identify what can be offered for selection on the installed desktop.
+    when: Before each hosted comparison.
+  - from: DEL-06-04
+    condition: Bundled recovery has been exercised on the candidate's host and access checked after restart.
+    when: Before the hosted comparison. The later saved-job and two-version trials are separate.
+  - from: external:desktop-operator
+    condition: The operator has selected the identified builds for permitted trials on matching isolated desktops, with approved copies and the chosen destination observable.
+    when: When comparing hosted tasks.
+  - from: external:chirality-app
+    condition: The selected App supplies the reference builds for running the same offline and hosted tasks with the same inputs.
+  - from: external:t3-code
+    condition: The selected environment supports the authorised Workflow cases on their intended server. Missing authority or availability leaves the affected run comparison open.
+    when: When exercising executable Workflows.
+  - from: external:last-adopted-combination
+    condition: The previous working build on its own matching desktop and independently retained tasks and results support replay, including tasks removed from new checks.
+    when: For updates only, including the common-loss challenge.

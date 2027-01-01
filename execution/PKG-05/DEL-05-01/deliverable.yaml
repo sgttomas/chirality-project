@@ -1,0 +1,19 @@
+id: DEL-05-01
+name: Reconcile offer and award
+needs:
+  - from: DEL-01-01
+    condition: IF-07 identifies the job, case, revision, units and support for each supplied or calculated value. Use the checked labels for the offer and its trials.
+  - from: DEL-02-04
+    condition: Checked scope carries IF-09 findings in both directions, including unmatched work and the grounds for regrouping items, for the team's award comparison.
+  - from: DEL-03-01
+    condition: The IF-12 design line follows the eight hours and rate, including loss of the rate, so the offer can reference the result without re-entry.
+    when: Testing the separate design trial in phase 4.
+  - from: doc:docs/TWO_GAUGES.md#what-survived-award
+    condition: Use R1, A1, P1 and B1 as supplied positions to check obligations, prices, the later specialist choice and separate approvals. Withhold approval evidence independently.
+    when: Examining the phase 4 comparison before full bookings and costs are available.
+  - from: external:worksheet
+    condition: Use the compatible instrument and trial authority agreed under Q-01 to check that the offer follows the actual labelled ranges after recalculation.
+    when: Testing references to calculated results.
+  - from: doc:execution/_Decomposition/DECOMPOSITION.md#who-checks-the-combined-result
+    condition: Compare P1 and the day 6 access case with the independent OBJ-005 expectations. Use DEL-04-02 bookings then DEL-03-03 costs in the assembled case. Retain R1 and B1.
+    when: The commercial lead examines the integrated result on the same offer sheet.

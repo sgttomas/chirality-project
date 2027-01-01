@@ -1,0 +1,39 @@
+id: DEL-04-03
+name: Compare staffing choices
+needs:
+  - from: DEL-04-02
+    condition: Follow the MOD-06 capacity edit. Use IF-11 logic dates, actual resource demand, dated bookings, waits, conflicts and unserved work for each supplied alternative to identify the limiting condition.
+    when: Before adding the comparison and when replaying the alternatives.
+  - from: DEL-01-04
+    condition: IF-08 keeps the original and varied cases editable with their IF-07 basis, release assumptions, versions, policies, results and replay limits. Restore the earlier plan after changing one premise.
+    when: Comparing sequence, priority and capacity separately.
+  - from: doc:docs/TWO_GAUGES.md#can-the-team-finish-on-time
+    condition: Keep P1's work, calendar, access and one-site sequence fixed while changing the kit count alone. Use the stated bookings to check the limiting rule.
+    when: Phase 7 local kit comparison.
+  - from: doc:execution/_Decomposition/DECOMPOSITION.md#inputs-and-checks
+    condition: Use the two independent one-day tasks ready together under one or two crews. Change only priority, then compare staffing and an imposed sequence in separate cases.
+    when: Phase 7 local staffing comparison.
+  - from: DEL-02-01
+    condition: IF-09 supplies both directions of the literal site and order check with quantities, units and findings for the selected installation rows. Compare swapped and restored assignments against the independent orders.
+    when: Combined OBJ-004 assignment check. The local alternatives need no matching results.
+  - from: doc:docs/TWO_GAUGES.md#try-to-break-the-answer
+    condition: Exercise 1 gives the independent site assignments W1 at Inlet and W2 at Outlet. Compare the recalculated findings with these orders even when the two installation amounts agree.
+    when: Checking assignments for OBJ-004.
+  - from: doc:docs/TWO_GAUGES.md#what-survived-award
+    condition: Use the P1 hours, labour rate, specialist terms, kit allowance and day 8 deadline to check the original plan's contributions and finish independently.
+    when: Checking the combined OBJ-004 plan.
+  - from: DEL-03-03
+    condition: Follow IF-13 from P1's checked kit span to a single hire contribution and the reconciled IF-12 labour, testing and cost total for that case.
+    when: Combined OBJ-004 plan check, independently of the local staffing trials.
+  - from: DEL-03-03
+    condition: Reprice continuous hire on the respective checked spans for day 6 and day 7 access. Retain the other contributions so the difference in totals can be checked against the extra day.
+    when: Combined OBJ-004 access comparison.
+  - from: doc:docs/TWO_GAUGES.md#try-to-break-the-answer
+    condition: Exercise 2 sets out the access variations and last test rule. Use those dates to check the two finishes and continuous hire day counts independently.
+    when: The planning and estimating integration lead compares access on days 6 and 7 for OBJ-004.
+  - from: external:worksheet
+    condition: Use the compatible tool and trial authority under Q-01 to recalculate the cases and inspect the selected ranges. Use identified sheet revisions for the combined examination.
+    when: Exercising the local alternatives or the combined comparison.
+  - from: external:engineering-leads
+    condition: Under Q-04 compare the existing staffing method and checks against independent answers or permitted results for identical cases and policies. Resolve differences before reliance. Method changes and distribution remain owner decisions subject to rights.
+    when: Before adapting or replacing the staffing comparison.

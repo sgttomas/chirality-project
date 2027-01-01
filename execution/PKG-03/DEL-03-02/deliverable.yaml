@@ -1,0 +1,21 @@
+id: DEL-03-02
+name: Count a purchase once
+needs:
+  - from: DEL-03-01
+    condition: Extend the preceding MOD-07 edit using IF-12 contributions and totals with IF-07 support and coverage intact. Reuse the labour lines for the combined estimate. A purchase alone needs no labour profile.
+    when: Before changing MOD-07 and when reconciling the purchase to the estimate.
+  - from: DEL-02-04
+    condition: Use checked scope and assignments with IF-09 findings on keys, units, portions and gaps in both directions. Carry unsupported, repeated and missing portions into the affected price explanation.
+    when: Attributing the quotation to work and examining the split and unsplit cases.
+  - from: doc:docs/TWO_GAUGES.md#what-survived-award
+    condition: P1 supplies the two 750 USD test prices under one order and identifies the replaced effort. Check the site amounts and subtotal by hand. Reverse, duplicate and omit portions against these terms.
+    when: Checking the separately priced tests before hire.
+  - from: doc:docs/TWO_GAUGES.md#try-to-break-the-answer
+    condition: Exercise 6 retains one 1,500 USD price for both tests and removes the split and Inlet charge evidence. Check total coverage without assigning site shares or specialist hours.
+    when: Checking the lump sum against the split case.
+  - from: external:worksheet
+    condition: Use the compatible tool and trial authority agreed under Q-01 to inspect and recalculate the purchase and its contribution to IF-12.
+    when: Before the worksheet trial.
+  - from: external:engineering-leads
+    condition: Under Q-04 compare affected calculations and checks with independent answers or a permitted reference under identical inputs and policies. Resolve discrepancies before reliance. The owner decides method changes and distribution subject to rights.
+    when: Before adapting or replacing existing costing behaviour.

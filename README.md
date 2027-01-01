@@ -1,6 +1,6 @@
 # Chirality Project
 
-Chirality Project is being designed to help project managers, engineers
+Chirality Project is being developed to help project managers, engineers
 and their agents develop their own project delivery systems as they
 take work from proposal through completion.
 
@@ -32,5 +32,14 @@ gives each deliverable a place to work and the team a place to keep
 Skills, tools and workflows it develops along the way.
 
 [Follow the manager and engineer](docs/WORKING_TOGETHER.md) in App and
-their own files, read the [proposed product requirements](docs/PRD.md)
+their own files, read the [product requirements](docs/PRD.md)
 or check the [two-gauge calculations](docs/TWO_GAUGES.md).
+
+## Developing the application
+
+Start with the [accepted software decomposition](execution/_Decomposition/DECOMPOSITION.md)
+and the [software structure](execution/PRODUCT_STRUCTURE.md). The
+[development guide](docs/DEVELOPMENT.md) shows how to find a contribution,
+check its inputs and verify setup. The [first planned demonstration](execution/_Decomposition/DECOMPOSITION.md#first-use)
+asks whether two installation orders are assigned to the right sites
+even when the cost totals agree.

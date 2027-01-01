@@ -1,0 +1,12 @@
+id: DEL-01-01
+name: Ground a result
+needs:
+  - from: doc:docs/PROJECT_ONTOLOGY.md#who-checks-that-the-engine-can-come-out
+    condition: Use the room model revision and its two recipients to check reuse of one source after a lift envelope change. The example supplies the uses without waiting for the combined scope check.
+    when: Phase 1 labelled worksheet exercise.
+  - from: external:worksheet
+    condition: Practitioners and owner choose a compatible worksheet and check trial authority under Q-01. Exercise labelled states, literal keys, actual recalculation and portability before relying on the convention.
+    when: Before the phase 1 worksheet trial.
+  - from: external:organisation
+    condition: Establish the permitted sources, uses and recipients for retained evidence under Q-02. Leave access and risk decisions with the owner.
+    when: Before relying on organisation records.

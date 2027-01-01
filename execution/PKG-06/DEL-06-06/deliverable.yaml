@@ -1,0 +1,79 @@
+id: DEL-06-06
+name: Check delivery work on an update
+needs:
+  - from: DEL-06-05
+    condition: The general comparison instructions are available for the integration lead's next edit to the shared instructions.
+    when: Before editing the same instructions. This is edit order only.
+  - from: DEL-06-05
+    condition: The hosted results identify the Project build, working workbook preview and destination used for the first hosted comparison.
+    when: After the initial paired comparison, before the dated forecast trial.
+  - from: DEL-02-01
+    condition: The checked copies link literal site and order keys to independent W1 and W2 assignments and expose both swaps at equal cost.
+    when: For the first hosted quote and the saved forecast assignment comparison.
+  - from: DEL-02-01
+    condition: The split example shows that equal design hours can survive withdrawal of the evidence for assigning them to sites.
+    when: When a changed assignment rule or source affects the comparison across groupings.
+  - from: DEL-02-04
+    condition: The generator room example identifies the missing or duplicated coordination check and the two uses of one revised model, retaining the earlier issue.
+    when: When a scope or source change affects the combined responsibility check.
+  - from: DEL-05-01
+    condition: The same offer sheet accepts P1 as a new case using labelled references while preserving R1 and B1. Use this revision for both stages of the commercial lead's OBJ-005 comparison.
+    when: Assembling the comparison after the supplied-record trial, before any desktop build is required.
+  - from: DEL-04-02
+    condition: IF-11 supplies finite bookings and dates for P1 and the day 6 access variation in the same offer sheet.
+    when: The commercial lead repeats OBJ-005 with actual bookings after phase 4.
+    gating: false
+  - from: DEL-03-03
+    condition: Full IF-12 costs include the IF-13 charge on each checked span. Follow the references through the access variation without entering totals again.
+    when: Completing the integrated OBJ-005 comparison once bookings and priced spans are available.
+    gating: false
+  - from: DEL-01-04
+    condition: The editable cases retain IF-08 inputs, calculation versions, hire terms, results and replay limits for the evidence lead's handover to a colleague.
+    when: For OBJ-006 with both DEL-05-04 forecast cases on a second machine.
+  - from: DEL-02-06
+    condition: Supply the job instructions and IF-20 selection for the local Skill, tool and workflow with their versions and companions. Check discovery against a namesake without starting a run.
+    when: Combined OBJ-006 after DEL-05-04.
+  - from: DEL-06-01
+    condition: The actual selected App and composed Project builds identify the improvement, separate addition, output inventory and matching versions for comparison.
+    when: For OBJ-008 on an identified update.
+  - from: DEL-06-02
+    condition: The inventoried offline file and independently inspected Markdown edit identify the exact content to recover in Project.
+    when: For the OBJ-008 round trip.
+  - from: DEL-06-03
+    condition: The check identifies each verified build and compatible installed desktop before the operator chooses it.
+    when: For each hosted pair used in the delivery trials.
+  - from: DEL-06-04
+    condition: The operator's bundled and previous-pair recovery trials identify actual switches, verified selections and recovered access to compare with the saved job.
+    when: For the later OBJ-010 comparison, after the sample recovery checks.
+  - from: DEL-05-04
+    condition: Dated forecast copies retain the original and corrected N1 readings, separate hire alternatives, charge evidence and issued positions for recalculation and stale-case comparisons.
+    when: When the dated cases are ready for the full trial.
+  - from: DEL-05-04
+    condition: The day 4 comparison distinguishes the Inlet test report, order and accrual and exposes the missing match when the order reference is withdrawn.
+    when: When a change affects the basis for joining the job at the reporting date.
+  - from: DEL-04-03
+    condition: The supplied alternatives distinguish staffing, kit availability and sequence on unchanged scope, with bookings and expected limiting conditions for replay.
+    when: For the delivery comparison across combinations.
+  - from: DEL-06-01
+    condition: A separate candidate selects a different published Library edition while identifying its paired outputs.
+    when: For the OBJ-009 edition-change trial.
+  - from: DEL-02-06
+    condition: Job instructions and lookup recover the recorded edition and local methods with their companions despite a namesake, without silently running or replacing them.
+    when: When testing preservation across an edition change and after switches.
+  - from: DEL-06-05
+    condition: Complete general results identify new and retained tasks, gaps and any common loss, including the removed offline editor and missing upstream check in the refusal case.
+    when: When combining general and delivery evidence for the first candidate or an update.
+  - from: external:last-adopted-combination
+    condition: The last adopted builds, matching desktop, supported delivery tasks and reference results are available independently of the candidate for replay.
+    when: Only for an update.
+  - from: external:desktop-operator
+    condition: Authorised selections, isolated matching installations and permitted work copies allow the actual caller to compare each combination and inspect recovery.
+    when: For hosted comparisons and switches.
+  - from: external:t3-code
+    condition: The intended server and authorised Workflow allow a pause, changed input and fresh read on resumption. Without them the direct trial proceeds and the Workflow comparison stays open.
+    when: For the optional Workflow replay.
+  - from: doc:docs/TWO_GAUGES.md#try-to-break-the-answer
+    condition: The independent orders, access dates, hire rules and correction establish expected assignment, finish and cost effects.
+  - from: doc:execution/_Decomposition/DECOMPOSITION.md#who-checks-the-combined-result
+    condition: The objective checks identify each carrier and the real caller, examples and controls to repeat with that carrier.
+    when: When a source, rule, default, shared file or build changes.

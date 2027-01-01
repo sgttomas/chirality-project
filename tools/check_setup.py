@@ -1,0 +1,223 @@
+"""Check Chirality Project's software setup against its selected Library."""
+
+import argparse
+import csv
+import hashlib
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+import tarfile
+import time
+
+ROOT = Path(__file__).resolve().parents[1]
+EXECUTION = ROOT / "execution"
+DESIGN = EXECUTION / "_Decomposition" / "DECOMPOSITION.md"
+STRUCTURE = EXECUTION / "PRODUCT_STRUCTURE.md"
+ARCHIVE = "chirality-library-5.4.0-source.tar.gz"
+DIGEST = "5e194fdf87cebe3a8b6cd4181b1f2d4bc2f03116fe5862b1930c8d0fb421a286"
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def verify_library(folder):
+    require(folder.is_dir(), "Provide the extracted Library directory")
+    archive = folder.parent / ARCHIVE
+    require(hashlib.sha256(archive.read_bytes()).hexdigest() == DIGEST,
+            "Unexpected Library archive digest")
+    expected = set()
+    with tarfile.open(archive) as release:
+        for member in release:
+            if member.isfile():
+                path = folder / member.name.split("/", 1)[1]
+                require(path.is_file() and not path.is_symlink()
+                        and path.read_bytes() == release.extractfile(member).read(),
+                        f"Missing or changed Library file: {member.name}")
+                expected.add(path)
+    found = {p for p in folder.rglob("*") if p.is_file() or p.is_symlink()}
+    require(found == expected, "Use a clean extraction of Library 5.4.0")
+    print(f"Library 5.4.0 verified ({len(found)} files)", file=sys.stderr)
+
+
+def run(*args):
+    p = subprocess.run(args, cwd=ROOT, capture_output=True, text=True,
+                       env={**os.environ, "PYTHONDONTWRITEBYTECODE": "1", "PYTHON": sys.executable})
+    if p.returncode:
+        raise ValueError(f"{p.stderr.strip()}\n{p.stdout.strip()}")
+    return p.stdout
+
+
+def check_identities(commits):
+    for line in commits.splitlines():
+        sha, author, email, committer, address = line.split("\t")
+        require((author, email) == ("sgttomas", "15331132+sgttomas@users.noreply.github.com")
+                and (committer, address) in {(author, email), ("GitHub", "noreply@github.com")},
+                f"Review author or committer metadata at {sha} before sharing")
+
+
+def commit_check(base, library):
+    start = run("git", "rev-parse", "--verify", "--end-of-options", base + "^{commit}").strip()
+    commits = run("git", "log", "--no-show-signature",
+                  "--format=%h%x09%an%x09%ae%x09%cn%x09%ce", start + "..HEAD")
+    check_identities(commits)
+    common = run("git", "merge-base", start, "HEAD").strip()
+    run("git", "diff", "--check", common, "HEAD")
+    scan = library / "tools" / "validation" / "validate_run_record_leaks.py"
+    report = run(sys.executable, "-B", scan, "--base", common)
+    print(report.strip())
+    require(not run("git", "status", "--porcelain", "--untracked-files=all"),
+            "Use a clean tree with --base. Omit --base to check working files.")
+    print(f"Checked {len(commits.splitlines())} incoming commits against {start[:12]}")
+
+
+def inventory(rows, directory):
+    expected = {}
+    for row in rows:
+        key = row["DeliverableID"]
+        package = row["PackageID"]
+        require(re.fullmatch(r"DEL-\d\d-\d\d", key) and package == "PKG-" + key[4:6]
+                and key not in expected, f"Invalid register identity: {key}")
+        expected[key] = directory / package / key
+    require(expected, "Empty deliverable register")
+    for name in ("ScopeOfWork.md", "deliverable.yaml"):
+        wanted = {p / name for p in expected.values()}
+        actual = set(directory.rglob(name))
+        require(wanted == actual, f"Missing or unexpected {name}: {sorted(wanted ^ actual)}")
+    return expected
+
+
+def check_files(paths, root):
+    for path in paths:
+        file = root / path
+        require(file.is_file() and file.resolve() == file,
+                f"Missing file or indirect path: {path}")
+
+
+def structure_check(design, structure):
+    start = "## Product Structure\n"
+    end = "## Examination and Integrated Path\n"
+    require(start in design and end in design and start in structure,
+            "Missing software structure or examination section")
+    accepted = design.split(start, 1)[1].split(end, 1)[0].strip()
+    require(accepted and structure.split(start, 1)[1].strip() == accepted,
+            "Initial product structure differs from the accepted handoff")
+
+
+def module_roots(document, reader):
+    rows, _ = reader.read_blocks(reader.read_section(document, "Product Structure"))
+    seen, roots = set(), {}
+    for entry in rows:
+        row = dict(zip(entry["header"], entry["cells"]))
+        key = row["ModuleID"]
+        deps = set(re.findall(r"MOD-\d+", row["DependsOn"]))
+        require(key not in seen and deps <= seen, f"Invalid module order at {key}")
+        seen.add(key)
+        if row["Standing"] == "external":
+            continue
+        root = Path(row["Locations"])
+        require(root.parts and not root.is_absolute() and ".." not in root.parts,
+                f"Invalid product root for {key}")
+        for previous in roots:
+            require(not root.is_relative_to(previous) and not previous.is_relative_to(root),
+                    f"Overlapping product roots: {previous} and {root}")
+        roots[root] = key
+    require(roots, "No product module roots")
+    return roots
+
+
+def check_paths(paths, roots):
+    outside = {"AGENTS.md", "CLAUDE.md", "README.md", "init-prompt.md",
+               "tools/check_setup.py", "tools/test_setup.py",
+               "skills/README.md", "workflows/README.md"}
+    for path in paths:
+        shared = path.as_posix() in outside or path.parts[0] in {"docs", "execution"}
+        owners = [key for folder, key in roots.items() if path.is_relative_to(folder)]
+        require(int(shared) + len(owners) == 1, f"Ambiguous or unallocated path: {path}")
+        if owners:
+            raise ValueError(f"{path} enters {owners[0]}: add native product checks before relying on setup")
+
+
+def check_setup(library):
+    from tools.validation import validate_decomposition_registers as registers
+    from tools.validation import validate_setup_crosschecks as setup
+    from tools.deliverables import cli
+
+    with DESIGN.with_name("Deliverables.csv").open(encoding="utf8", newline="") as src:
+        rows = list(csv.DictReader(src))
+    paths = inventory(rows, EXECUTION)
+    tracked = run("git", "ls-files", "-z", "--cached", "--others", "--exclude-standard")
+    files = [Path(name) for name in tracked.split("\0") if name]
+    check_files(files, ROOT)
+    structure = STRUCTURE.read_text(encoding="utf8")
+    structure_check(DESIGN.read_text(encoding="utf8"), structure)
+    check_paths(files, module_roots(structure, registers))
+    validation = library / "tools" / "validation"
+    run(sys.executable, "-B", validation / "check_execution_boundary.py", "--root", ROOT)
+    run(sys.executable, "-B", validation / "validate_python_comments.py", "--paths",
+        *(p for p in files if p.suffix == ".py"))
+    crosscheck = setup.run(EXECUTION, main_document=DESIGN)
+    for report in (registers.run(EXECUTION, ("XRG", "STR"), main_document=DESIGN), crosscheck):
+        require(not report["findings"] and not report["skipped"],
+                str(report["findings"] + report["skipped"]))
+    summary = crosscheck["summary"]
+    require(summary["scopes_read"] == summary["deliverable_yaml_read"] == len(paths)
+            and not summary["order_pairs_without_deliverable_yaml"]
+            and not summary["deliverable_needs_not_compared"], f"Incomplete comparisons: {summary}")
+    scope_tools = library / "tools" / "scope_of_work"
+    for row in rows:
+        key = row["DeliverableID"]
+        folder = paths[key]
+        run("zsh", validation / "check_min_viable_fileset.sh", "--current", folder, key)
+        run(sys.executable, "-B", scope_tools / "validate_scope_of_work.py",
+            folder, "--require-verification-kind")
+        raw = (folder / "deliverable.yaml").read_text(encoding="utf8")
+        declaration = cli.parse(raw, str(folder), expected_id=key)
+        require(declaration["name"] == row["Name"], f"Unrecognised name at {key}")
+        require(declaration["needs"], f"No inputs declared for {key} in the initial setup")
+    run(sys.executable, "-B", scope_tools / "check_boundary_owner_resolution.py", EXECUTION)
+    docs, errors = cli.load(ROOT, ROOT)
+    require(not errors and docs.keys() == paths.keys(), f"Incomplete query: {errors}")
+    needs = cli.needs(docs, ROOT)
+    for need in needs:
+        if need["from"].startswith(("DEL-", "doc:")):
+            require(need["supplier"]["state"] == "observed", f"Unresolved input at {need['source']}")
+    print(f"{len(paths)} scopes and declarations, {len(needs)} inputs, "
+          f"{summary['order_pairs_checked']} order pairs. Inspect conditional writes separately.")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--library", type=Path, default=os.environ.get("CHIRALITY_LIBRARY"))
+    parser.add_argument("--base", help="Check a clean revision and scan its changes from this base")
+    parser.add_argument("--verify-library", action="store_true")
+    parser.add_argument("query", nargs=argparse.REMAINDER, help="Library query and arguments")
+    args = parser.parse_args()
+    if not args.library:
+        parser.error("Set CHIRALITY_LIBRARY to the extracted release directory")
+    if sum((args.verify_library, args.base is not None, bool(args.query))) > 1:
+        parser.error("Use --verify-library, --base or a query separately")
+    library = args.library.resolve()
+    start = time.monotonic()
+    verify_library(library)
+    if args.verify_library:
+        return
+    sys.path.insert(0, str(library))
+    if args.query:
+        from tools.deliverables import cli
+        os.chdir(ROOT)
+        sys.exit(cli.main(["--project", ".", *args.query]))
+    if args.base is not None:
+        commit_check(args.base, library)
+    check_setup(library)
+    print(f"Setup checks passed in {time.monotonic() - start:.1f}s")
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (OSError, ValueError, KeyError, ImportError, tarfile.TarError) as exc:
+        sys.exit(f"Setup check failed: {exc}")
