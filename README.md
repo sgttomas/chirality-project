@@ -33,6 +33,7 @@ Skills, tools and workflows it develops along the way.
 
 [Follow the manager and engineer](docs/WORKING_TOGETHER.md) in App and
 their own files, read the [product requirements](docs/PRD.md)
+with the [accepted scope and limits](execution/_Decomposition/DECOMPOSITION.md#basis-and-limits)
 or check the [two-gauge calculations](docs/TWO_GAUGES.md).
 
 ## Developing the application

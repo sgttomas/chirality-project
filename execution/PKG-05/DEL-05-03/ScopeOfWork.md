@@ -42,7 +42,7 @@ repeats the split check through the saved forecast. Q-04 governs reliance
 on the calculations.
 
 - **VER-001** — Comparison with a named reference — compare Gauges day 4 labour, specialist and kit against D4, T1 and completed work. Expect 1,800 + 750 + 200 incurred and 1,200 + 750 + 1,100 remaining. Reject a split moving Outlet's 750 into incurred even if the total stays 5,800 USD.
-- **VER-002** — Comparison with a named reference — use the onboarding example I1, T1 and D4. Replace the Inlet accrual with its matching invoice. Verify one charge, 2,750 incurred, 3,050 remaining and 5,800 total. Remove the match evidence and check that the unsupported reconciliation is withheld.
+- **VER-002** — Comparison with a named reference — use the onboarding example I1, T1 and D4. Replace the 750 USD Inlet accrual with its matching invoice. Verify one charge, 2,750 incurred, 3,050 remaining and 5,800 total. Keep the T1 line key but vary only the work, only the amount to 700, then only the service period to the following period. Separately remove the match evidence. In each case flag the discrepancy, leave the match unresolved and withhold the unsupported split. Neither replace the accrual nor count the invoice again. Restore the match and check one charge.
 - **VER-003** — Comparison with a named reference — in Gauges exercise 6 remove the site prices and Inlet accrual evidence. Check that the 1,500 order and 5,800 total stand while site, incurred and remaining shares show UNKNOWN. Check unaffected labour and hire separately. With only payment evidence leave physical completion open.
 
 ## Governing Values and Decisions — Axiology

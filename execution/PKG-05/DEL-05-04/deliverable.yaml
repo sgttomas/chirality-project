@@ -10,9 +10,9 @@ needs:
     condition: IF-14 identifies the issued offer, award, plan and separately approved baselines for comparing the forecast with the original positions.
     when: Joining the job and distinguishing what was issued from what was approved.
   - from: DEL-05-02
-    condition: IF-15 distinguishes confirmed decisions from proposals and counts each decision once from its effective date for the comparison.
+    condition: IF-15 distinguishes confirmed decisions from proposals and counts only the confirmed extent once from its effective date. Retain any pending balance in the partial approval trial.
   - from: DEL-05-03
-    condition: IF-16 reconciles the dated actuals, outstanding commitments and remaining estimate. Preserve supported totals and any unknown shares in the forecast.
+    condition: IF-16 reconciles the dated actuals, outstanding commitments and remaining estimate. Keep mismatched invoice work, amounts or service periods unresolved. Preserve supported totals and any unknown shares in the forecast.
     when: Calculating or reopening the dated amounts.
   - from: DEL-04-02
     condition: IF-11 provides the recalculated dates, bookings, waits, capacity limits and hire span for the remaining work under each access assumption.

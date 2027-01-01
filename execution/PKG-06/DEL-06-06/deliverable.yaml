@@ -20,19 +20,19 @@ needs:
     condition: The same offer sheet accepts P1 as a new case using labelled references while preserving R1 and B1. Use this revision for both stages of the commercial lead's OBJ-005 comparison.
     when: Assembling the comparison after the supplied-record trial, before any desktop build is required.
   - from: DEL-04-02
-    condition: IF-11 supplies finite bookings and dates for P1 and the day 6 access variation in the same offer sheet.
-    when: The commercial lead repeats OBJ-005 with actual bookings after phase 4.
+    condition: Assemble the identified IF-11 ranges for both P1 and the day 6 access variation. Check that the offer refers to the selected booking revisions.
+    when: Preparing the commercial lead's OBJ-005 comparison after phase 4 and repeating it after booking changes.
     gating: false
   - from: DEL-03-03
-    condition: Full IF-12 costs include the IF-13 charge on each checked span. Follow the references through the access variation without entering totals again.
-    when: Completing the integrated OBJ-005 comparison once bookings and priced spans are available.
+    condition: Include the IF-12 costs and IF-13 hire ranges from the identified estimate revision. Recheck the same offer references after the span changes.
+    when: Assembling the full OBJ-005 comparison once the spans are priced.
     gating: false
   - from: DEL-01-04
     condition: The editable cases retain IF-08 inputs, calculation versions, hire terms, results and replay limits for the evidence lead's handover to a colleague.
     when: For OBJ-006 with both DEL-05-04 forecast cases on a second machine.
   - from: DEL-02-06
-    condition: Supply the job instructions and IF-20 selection for the local Skill, tool and workflow with their versions and companions. Check discovery against a namesake without starting a run.
-    when: Combined OBJ-006 after DEL-05-04.
+    condition: Pair each forecast copy with its original job instructions and IF-20 selection, including the selected versions and companions, for the evidence lead's handover.
+    when: Preparing the combined OBJ-006 cases after DEL-05-04.
   - from: DEL-06-01
     condition: The actual selected App and composed Project builds identify the improvement, separate addition, output inventory and matching versions for comparison.
     when: For OBJ-008 on an identified update.

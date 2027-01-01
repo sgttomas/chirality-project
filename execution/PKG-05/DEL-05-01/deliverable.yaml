@@ -14,6 +14,14 @@ needs:
   - from: external:worksheet
     condition: Use the compatible instrument and trial authority agreed under Q-01 to check that the offer follows the actual labelled ranges after recalculation.
     when: Testing references to calculated results.
+  - from: DEL-04-02
+    condition: Reference the actual IF-11 bookings and dates for P1 and the day 6 access variation from the new case in the same offer sheet. Preserve R1 and B1.
+    when: Combined OBJ-005 once bookings are available. Phase 4 uses supplied dates.
+    gating: false
+  - from: DEL-03-03
+    condition: Follow recalculated IF-12 costs including a single IF-13 hire charge on each verified span through the offer references without re-entry.
+    when: Combined OBJ-005 after booking and hire calculations are ready. The phase 4 design line needs no hire.
+    gating: false
   - from: doc:execution/_Decomposition/DECOMPOSITION.md#who-checks-the-combined-result
-    condition: Compare P1 and the day 6 access case with the independent OBJ-005 expectations. Use DEL-04-02 bookings then DEL-03-03 costs in the assembled case. Retain R1 and B1.
+    condition: Compare P1 and the day 6 access case against the independent OBJ-005 dates, hire and totals. Retain R1 and B1.
     when: The commercial lead examines the integrated result on the same offer sheet.

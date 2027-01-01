@@ -13,7 +13,7 @@ needs:
     condition: IF-18 protects the chosen local revision and intervening edits and reports the effects of a requested local file operation.
     when: Examining the interruption and recovery of the local assessment, without a budget operation.
   - from: external:budget-owner
-    condition: Under Q-02 use only permitted evidence from the responsible system for the selected job, decision, extent and effective date. Without confirmation leave the proposal open.
+    condition: Under Q-02 use only permitted evidence from the responsible system for the selected job, decision, approved extent and effective date. Compare full and partial approval separately. Leave any unconfirmed balance open.
     when: Checking the position for a date, including after an interruption.
   - from: external:worksheet
     condition: Use the instrument agreed under Q-01 with recoverable local copies to verify the selected revision and effects of reopening without connecting to a budget service.
@@ -21,3 +21,6 @@ needs:
   - from: doc:docs/TWO_GAUGES.md#try-to-break-the-answer
     condition: Exercise 4 supplies B1, a proposal, the intervening note and duplicate copies of C1 for the check before and after day 5.
     when: Testing recovery in phase 5 with supplied evidence.
+  - from: external:engineering-leads
+    condition: Under Q-04 compare applicable behaviour and checks against independent answers or permitted results on the same decisions and dates. Resolve differences before reliance.
+    when: Before adapting or replacing an existing calculation or explanation for this comparison.

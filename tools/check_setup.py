@@ -141,6 +141,74 @@ def check_paths(paths, roots):
             raise ValueError(f"{path} enters {owners[0]}: add native product checks before relying on setup")
 
 
+def examination_plan(design, reader, phases):
+    def section(title):
+        lines = reader.read_section(design, title)
+        require(lines, f"Missing examination basis: {title}")
+        return lines
+
+    local = set()
+    inputs, _ = reader.read_blocks(section("Inputs and checks"))
+    require({row["cells"][0] for row in inputs} == phases.keys() and len(inputs) == len(phases),
+            "Examination list differs from the register")
+    for row in inputs:
+        consumer, phase, sources = row["cells"][:3]
+        require(int(phase) == phases[consumer], f"Examination phase mismatch at {consumer}")
+        for supplier in re.findall(r"\bDEL-\d\d-\d\d\b", sources):
+            require(phases[supplier] <= int(phase), f"Late local input at {consumer}: {supplier}")
+            local.add((consumer, supplier))
+
+    handoff = "\n".join(line for _, line in section("Handoff for future software setup"))
+    roles = re.findall(r"(DEL-\d\d-\d\d)\s+for\s+(OBJ-\d{3})", handoff)
+    homes = {objective: key for key, objective in roles}
+    combined, _ = reader.read_blocks(section("Who checks the combined result?"))
+    require(homes.keys() == {row["cells"][0] for row in combined if not row["cells"][1].startswith("DEL-")},
+            "Objective roles differ from the setup handoff")
+    later = {}
+    for row in combined:
+        objective, carrier, comparison = row["cells"]
+        consumer = homes.get(objective, carrier)
+        require(consumer in phases, f"Missing carrier for {objective}")
+        for supplier in re.findall(r"\bDEL-\d\d-\d\d\b", comparison):
+            if phases[supplier] > phases[consumer]:
+                later[consumer, supplier] = objective
+    require(local and later, "Incomplete local or combined examination plan")
+    return local, later
+
+
+def check_examinations(needs, phases, local, later, scopes):
+    direct = set()
+    staged = {}
+    for need in needs:
+        consumer, supplier = need["consumer"], need["from"]
+        if not supplier.startswith("DEL-"):
+            continue
+        pair = consumer, supplier
+        if phases[supplier] <= phases[consumer]:
+            direct.add(pair)
+            continue
+        objective = later.get(pair)
+        require(objective and pair not in staged and need.get("gating") is False
+                and need.get("when", "").startswith(f"Combined {objective} "),
+                f"Unexplained or gating later input: {need['source']}")
+        require(any(line.startswith("- **VER-") and objective in line and supplier in line
+                    for line in scopes[consumer].splitlines()),
+                f"Missing {objective} verification with {supplier} at {consumer}")
+        staged[pair] = need["source"].removeprefix("execution/")
+    require(local <= direct, f"Missing direct local inputs: {sorted(local - direct)}")
+    require(later.keys() == staged.keys(), f"Missing combined inputs: {sorted(later.keys() - staged.keys())}")
+    return {path: later[pair] for pair, path in staged.items()}
+
+
+def check_findings(report, staged):
+    require(not report["skipped"], f"Skipped Library checks: {report['skipped']}")
+    for finding in report["findings"]:
+        objective = staged.get(finding["path"])
+        require(finding["code"] == "XSU-004" and objective, str(finding))
+        print(f"Library XSU-004 ERROR: {finding['detail']}. Combined trial: {objective}.",
+              file=sys.stderr)
+
+
 def check_setup(library):
     from tools.validation import validate_decomposition_registers as registers
     from tools.validation import validate_setup_crosschecks as setup
@@ -153,16 +221,15 @@ def check_setup(library):
     files = [Path(name) for name in tracked.split("\0") if name]
     check_files(files, ROOT)
     structure = STRUCTURE.read_text(encoding="utf8")
-    structure_check(DESIGN.read_text(encoding="utf8"), structure)
+    design = DESIGN.read_text(encoding="utf8")
+    structure_check(design, structure)
     check_paths(files, module_roots(structure, registers))
     validation = library / "tools" / "validation"
     run(sys.executable, "-B", validation / "check_execution_boundary.py", "--root", ROOT)
     run(sys.executable, "-B", validation / "validate_python_comments.py", "--paths",
         *(p for p in files if p.suffix == ".py"))
+    check_findings(registers.run(EXECUTION, ("XRG", "STR"), main_document=DESIGN), {})
     crosscheck = setup.run(EXECUTION, main_document=DESIGN)
-    for report in (registers.run(EXECUTION, ("XRG", "STR"), main_document=DESIGN), crosscheck):
-        require(not report["findings"] and not report["skipped"],
-                str(report["findings"] + report["skipped"]))
     summary = crosscheck["summary"]
     require(summary["scopes_read"] == summary["deliverable_yaml_read"] == len(paths)
             and not summary["order_pairs_without_deliverable_yaml"]
@@ -185,6 +252,13 @@ def check_setup(library):
     for need in needs:
         if need["from"].startswith(("DEL-", "doc:")):
             require(need["supplier"]["state"] == "observed", f"Unresolved input at {need['source']}")
+    phases = {row["DeliverableID"]: int(row["PhaseHint"].split()[0]) for row in rows}
+    local, later = examination_plan(design, registers, phases)
+    scopes = {key: (folder / "ScopeOfWork.md").read_text(encoding="utf8") for key, folder in paths.items()}
+    staged = check_examinations(needs, phases, local, later, scopes)
+    check_findings(crosscheck, staged)
+    print(f"{len(local)} local and {len(staged)} later examination pairs checked. "
+          f"Library phase findings: {crosscheck['error_count']}.")
     print(f"{len(paths)} scopes and declarations, {len(needs)} inputs, "
           f"{summary['order_pairs_checked']} order pairs. Inspect conditional writes separately.")
 
@@ -213,7 +287,7 @@ def main():
     if args.base is not None:
         commit_check(args.base, library)
     check_setup(library)
-    print(f"Setup checks passed in {time.monotonic() - start:.1f}s")
+    print(f"Project setup checks passed in {time.monotonic() - start:.1f}s")
 
 
 if __name__ == "__main__":

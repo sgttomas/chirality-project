@@ -12,8 +12,9 @@ package_objective_refs: [OBJ-001, OBJ-006, OBJ-008]
 ## Purpose and Objective Traceability
 
 The practice lead carries OBJ-001 under [PRD P01 and P10](../../../docs/PRD.md).
-The example also supplies a reply that can be checked after a case switch
-for OBJ-006 and the delivery addition used for OBJ-008.
+The local case switch tests reply identity for OBJ-006. The evidence
+lead repeats that check on the hire cases at DEL-01-04. The bid example
+supplies the delivery addition used for OBJ-008.
 
 ## Deliverable Definition — Ontology
 

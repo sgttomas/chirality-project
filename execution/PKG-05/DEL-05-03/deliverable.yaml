@@ -9,7 +9,7 @@ needs:
   - from: DEL-01-01
     condition: Check each performance and cost return against its IF-07 basis and reporting date. A missing allocation must remain distinguishable from an explicit zero.
   - from: DEL-02-01
-    condition: IF-09 matches charges to the relevant order and portions in both directions. A match to the order alone cannot establish a site share.
+    condition: IF-09 matches charges to the relevant order and portions in both directions. Check work, amount and service period before replacing an accrual. A match to the order alone cannot establish a site share.
   - from: DEL-03-03
     condition: IF-12 gives checked labour, purchase and hire contributions, including the IF-13 charge on the verified span, to reconcile with the dated return.
   - from: doc:docs/TWO_GAUGES.md

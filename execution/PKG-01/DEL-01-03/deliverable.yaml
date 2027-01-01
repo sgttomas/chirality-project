@@ -15,7 +15,8 @@ needs:
     when: Repeating OBJ-001 on the host.
   - from: DEL-06-05
     condition: Use the Project candidate and working hosted comparison with existing previews to repeat the bid exchange and inspect the requested case.
-    when: Hosted OBJ-001 after the local example. The local examination proceeds independently.
+    when: Combined OBJ-001 on the host after the local example. The local examination proceeds independently.
+    gating: false
   - from: external:organisation
     condition: Identify the approved copies, permitted recipients, target revisions, decision rights and recoverable operations under Q-02. Owner decisions on access, sharing and risk remain open.
     when: Before exercising the guided write route on the host.

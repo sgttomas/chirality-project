@@ -59,9 +59,10 @@ compare only the actual writers of that file, in the stated order.
 
 For example, the [offer comparison](../execution/PKG-05/DEL-05-01/ScopeOfWork.md)
 starts with supplied records. The commercial lead later checks actual
-bookings and costs in that same sheet. Find the inputs to the assembled
-trial under [the integration lead's work](../execution/PKG-06/DEL-06-06/deliverable.yaml).
-Follow the objective back to its [responsible lead](../execution/_Decomposition/DECOMPOSITION.md#who-checks-the-combined-result).
+bookings and costs in that same sheet. Follow the [commercial lead's
+inputs](../execution/PKG-05/DEL-05-01/deliverable.yaml) for the check and
+the [integration lead's inputs](../execution/PKG-06/DEL-06-06/deliverable.yaml)
+for assembling the workbook.
 
 ## Verify a change
 
@@ -75,8 +76,8 @@ python3 -B tools/check_setup.py --base main
 python3 -B tools/check_setup.py check
 ```
 
-Use a clean checkout and a known current base. The first command challenges the checks with
-disposable examples. The second compares the working files with the
+Use a clean checkout and a known current base. The first command
+challenges the checks with disposable examples. The second compares the working files with the
 register, the initial software structure with the accepted handoff and
 each contract with the Library's format, verification, scope and order
 checks. It flags unallocated paths, checks tracked execution files for
@@ -89,6 +90,38 @@ and escaping links. Review content and provenance separately. Omit
 The third command shows the inputs, references, cycles
 and unresolved sources for judgment. Inspect document anchors, external
 evidence, and the meaning of reciprocal needs directly.
+
+### Reading the phase findings
+
+The phase in the register describes the first planned examination.
+Some of the same people need later results for the
+[combined trials](../execution/_Decomposition/DECOMPOSITION.md#who-checks-the-combined-result).
+Declare each use at its consumer, even if another person assembles the
+example. A later input has `gating: false` and a `when` starting with
+`Combined OBJ-nnn` followed by its trigger. It remains necessary for
+that trial.
+
+Library 5.4.0 compares phase numbers alone outside cycles. Its strict
+check reports three XSU-004 errors for the commercial lead's bookings
+and costs and the evidence lead's method selection. To see the full
+Library result, run
+
+```sh
+python3 -B "$CHIRALITY_LIBRARY/tools/validation/validate_setup_crosschecks.py" \
+  execution --main-document execution/_Decomposition/DECOMPOSITION.md --strict
+```
+
+The Project check prints those findings. It checks all 52 named local
+input pairs and derives six later pairs from the agreed objective trials
+and the setup handoff, including those in cycles. For each later pair
+it requires the direct declaration, timing, objective and a verification
+entry citing that objective and supplier. Only an XSU-004 at that exact
+input can be explained this way. Missing required pairs, unexpected
+later inputs, other findings and skipped checks fail the comparison.
+Inspect the conditions
+and evidence before relying on any input.
+
+### Limits and review
 
 The setup comparison covers the initial source layout. Entry files,
 guides, development checks and the execution documents sit outside the

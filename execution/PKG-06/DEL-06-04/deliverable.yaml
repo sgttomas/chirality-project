@@ -23,5 +23,5 @@ needs:
     when: When exercising the two-version OBJ-010 trial.
   - from: DEL-06-06
     condition: Saved delivery copies and the comparison with original job records, methods and issued results cover each switch for the desktop lead's combined OBJ-010 check.
-    when: Only for the later integrated comparison. The initial recovery trials use samples.
+    when: Combined OBJ-010 after the saved job is available. The initial recovery trials use samples.
     gating: false

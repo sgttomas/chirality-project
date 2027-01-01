@@ -38,9 +38,11 @@ and reliance decisions open.
 Use the [supplied baseline and sample decisions](../../../docs/TWO_GAUGES.md#try-to-break-the-answer)
 for the phase 5 check. Inspect local file effects through IF-18.
 DEL-05-04 carries the later OBJ-007 comparison against the forecast.
+This trial uses supplied decisions. If an existing calculation or
+explanation is to be adapted or replaced, Q-04 applies before reuse.
 
 - **VER-001** — Executable check — interrupt the local inquiry about a 400 USD increase. Add a site meeting note and reopen without confirmation, then with it. Inspect the note, pending result, last confirmed B1 and subsequent decision. Check requests and effects throughout for any submission, retry, loss of edits or change to the supplied records.
-- **VER-002** — Comparison with a named reference — use Gauges exercise 4. Present two copies of C1 effective day 5. Compare in both date orders. Expect 4,900 on day 4 and 5,300 USD on day 5, with B1 and the day 4 report intact. Obscure the decision key and check that amount and date alone cannot establish identity.
+- **VER-002** — Comparison with a named reference — use Gauges exercise 4. Present two copies of C1 effective day 5. Expect 4,900 on day 4 and 5,300 USD on day 5. In a separate case replace C1 with two copies of a decision approving only 300 of the proposed 400 and leaving the balance pending. Expect 4,900 then 5,200, with 100 still open. Compare both cases in both date orders with B1 and the day 4 report intact. Obscure the decision key and check that amount and date alone cannot establish identity.
 
 ## Governing Values and Decisions — Axiology
 

@@ -16,9 +16,11 @@ Report a missing prerequisite and continue unaffected work.
 For the current relationship between App and project delivery, consult the
 [program architecture](https://github.com/sgttomas/chirality-library/blob/ad4569eaed37d59d079394154bd219e9420fd21d/docs/SYSTEM_ARCHITECTURE.md#developing-a-practice-through-its-use).
 
-The [accepted requirements](docs/PRD.md), [decomposition](execution/_Decomposition/DECOMPOSITION.md)
-and [software structure](execution/PRODUCT_STRUCTURE.md) govern this
-application. Start from the [work register](execution/_Decomposition/Deliverables.csv).
+The [accepted basis](execution/_Decomposition/DECOMPOSITION.md#basis-and-limits)
+identifies the governing [PRD revision](docs/PRD.md) and its limits.
+Use the [decomposition](execution/_Decomposition/DECOMPOSITION.md)
+and [software structure](execution/PRODUCT_STRUCTURE.md) for development.
+Start from the [work register](execution/_Decomposition/Deliverables.csv).
 The delivery guides illustrate practice. They add no requirements.
 Respect the [open choices](execution/_Decomposition/DECOMPOSITION.md#open-issues)
 and the owner's review of the implementation plan before product work.
