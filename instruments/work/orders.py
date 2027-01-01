@@ -10,7 +10,7 @@ from openpyxl.utils import get_column_letter
 from openpyxl.worksheet.datavalidation import DataValidation
 from openpyxl.worksheet.page import PageMargins
 
-from instruments.basis.labels import add_basis
+from instruments.basis.labels import add_basis, nonblank_text
 
 
 NAVY, TEAL, INK = "112C3C", "006D68", "203D4D"
@@ -26,15 +26,15 @@ def supplied_number(ref):
 
 def complete_row(row):
     quantity, amount = supplied_number(f"D{row}"), supplied_number(f"F{row}")
-    return f"AND({quantity},{amount},ISTEXT(E{row}),LEN(TRIM(E{row}))>0)"
+    unit = nonblank_text(f"E{row}")
+    return f"AND({quantity},{amount},{unit})"
 
 
 def keys_ready():
     conditions = ['EXACT(EstimateState,"VALUE")', 'EXACT(OrderState,"VALUE")']
     for row in (10, 11, 16, 17):
         for col in "BC":
-            key = f"{col}{row}"
-            conditions += [f"ISTEXT({key})", f"LEN(TRIM({key}))>0"]
+            conditions.append(nonblank_text(f"{col}{row}"))
     conditions.append("NOT(AND(EXACT(B16,B17),EXACT(C16,C17)))")
     return '=IFERROR(IF(AND(' + ",".join(conditions) + '),"READY","OPEN"),"OPEN")'
 

@@ -67,6 +67,47 @@ inputs](../execution/PKG-05/DEL-05-01/deliverable.yaml) for the check and
 the [integration lead's inputs](../execution/PKG-06/DEL-06-06/deliverable.yaml)
 for assembling the workbook.
 
+## Build the local job kit
+
+After verifying the Library, use a new path outside this checkout.
+
+```sh
+python3 -B tools/pack_project.py "$HOME/Downloads/Chirality Project.zip"
+```
+
+Extract into a new folder and read its README. Open **Two gauges** in
+your existing workspace. Use **New project** independently for a new
+job. Neither needs a change to the installed desktop. These are local
+development materials for a practitioner trial. The separate edition
+build exercises the bid question in App's engineering guide.
+
+The packer selects job instructions, the organisation and bid guides,
+the two-contribution extract, and two editable XLSX files recalculated
+with a disposable LibreOffice profile. The job helper uses the
+verified Library's declaration parser on selected files only. It
+packages that parser and its licence, and supplies the Library's
+methods, roles, tools, supporting documentation and notices alongside
+the jobs. It never installs a Skill or enables a Workflow.
+
+In both workbooks a required label, key or unit needs some text beyond
+whitespace and formatting controls. The generator uses Python's Unicode
+data for separators, controls and format characters. The workbook keeps
+the resulting list in the `BlankCharacters` name and recalculates the
+presence check after edits. Literal comparisons use the original cells.
+For example, a space alone cannot identify an order, and an extra space
+inside an order number still matters.
+
+Run `python3 -B tests/job/test_project.py -v` to build and exercise a
+fresh copy outside the repository. Use Python 3.10+ with PyYAML on
+a POSIX system for the helper. It assumes a trusted local tool, an
+existing physical job directory, a single writer and a caller able to
+verify authority and an unwatched destination. It can create new
+documents, their named parents and missing work areas. It cannot
+edit, issue or transfer working records, enforce unrelated host
+writes or roll back a multi-folder operation. Job permissions, profile
+sharing, provision of setup, desktop qualification and professional
+reliance remain [open](../execution/_Decomposition/DECOMPOSITION.md#open-issues).
+
 ## Try the two-site workbook
 
 From the repository root, supply a new file path in an existing folder

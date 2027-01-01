@@ -1,5 +1,9 @@
 id: DEL-01-02
 name: Describe and reuse a practice
+code_paths:
+  - methods/delivery/Organisation.md
+checks:
+  - tests/job/test_project.py
 needs:
   - from: DEL-01-01
     condition: Use IF-07 to distinguish supplied practice, job evidence and assumptions by source and revision. Recover the first bid's basis after changing a profile or procedure and identify the uses affected by a correction.

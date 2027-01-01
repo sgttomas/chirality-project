@@ -1,5 +1,12 @@
 id: DEL-01-03
 name: Answer a bid question
+code_paths:
+  - methods/delivery/Start.md
+  - methods/delivery/README.md
+  - methods/delivery/Job.md
+  - methods/delivery/example/*
+checks:
+  - tests/job/test_project.py
 needs:
   - from: DEL-01-02
     condition: Take the preceding MOD-11 contribution before adding the bid example. Use its IF-21 practice, unfamiliar record correction and permitted profile copy to compare the two organisations and recover the first bid. The edit order requires no profile to start a conversation.

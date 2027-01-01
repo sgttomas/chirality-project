@@ -1,5 +1,10 @@
 id: DEL-02-03
 name: Prepare and select current work
+code_paths:
+  - tools/job/current.py
+  - tools/job/project.py
+checks:
+  - tests/job/test_project.py
 needs:
   - from: DEL-02-02
     condition: Take the earlier MOD-10 edit defining IF-18. Use its authority, destination and revision checks, preservation, refusals and actual effect reports for every requested folder change.

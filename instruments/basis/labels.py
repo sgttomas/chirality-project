@@ -1,4 +1,7 @@
-"""Evidence for the two independent selections in the installation trial."""
+"""Checked worksheet labels and evidence for the installation trial."""
+
+import sys
+import unicodedata
 
 from openpyxl.formatting.rule import FormulaRule
 from openpyxl.styles import Alignment, Font, PatternFill
@@ -17,6 +20,21 @@ def name_cell(wb, name, cell):
     wb.defined_names.add(DefinedName(name, attr_text=address))
 
 
+def define_blank_characters(book):
+    """Share one array of Unicode separators, format characters and controls beyond CLEAN."""
+    characters = (chr(code) for code in range(32, sys.maxunicode + 1))
+    ignored = (c for c in characters if unicodedata.category(c) in {"Zs", "Zl", "Zp", "Cc", "Cf"})
+    array = "{" + ",".join(f'"{c}"' for c in ignored) + "}"
+    book.defined_names.add(DefinedName("BlankCharacters", attr_text=array))
+
+
+def nonblank_text(ref):
+    """Count ignored characters by the length each substitution removes. Keep literal keys intact."""
+    text = f"CLEAN({ref})"
+    removed = f'SUMPRODUCT(LEN({text})-LEN(SUBSTITUTE({text},BlankCharacters,"")))'
+    return f"AND(ISTEXT({ref}),LEN({text})>{removed})"
+
+
 def _dropdown(sheet, cells, choices):
     rule = DataValidation(type="list", formula1=f'"{choices}"', showErrorMessage=True)
     rule.error = "Select a value from the list."
@@ -26,6 +44,7 @@ def _dropdown(sheet, cells, choices):
 
 def add_basis(wb):
     """Add the evidence sheet and expose the checked states and revisions."""
+    define_blank_characters(wb)
     sheet = wb.create_sheet("Basis", 1)
     sheet.sheet_view.showGridLines = False
     sheet.sheet_properties.pageSetUpPr.fitToPage = True

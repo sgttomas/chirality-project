@@ -1,5 +1,9 @@
 id: DEL-02-06
 name: Find the chosen method
+code_paths:
+  - tools/job/project.py
+checks:
+  - tests/job/test_project.py
 needs:
   - from: DEL-02-03
     condition: Take the earlier MOD-10 edit and IF-19 current paths as the basis for locating job instructions and selected sources. Defer affected discovery on an ambiguous selection.

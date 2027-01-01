@@ -22,18 +22,22 @@ function assemble(t, source, expected = guide) {
   const file = join(folder, "discoveryText.ts");
   writeFileSync(file, source);
   return {
-    run: () => compose(web, { ...selection, guideSha256: hash("sha256", expected) }),
+    run: (example = selection.example) =>
+      compose(web, { example, guideSha256: hash("sha256", expected) }),
     read: () => readFileSync(file, "utf8"),
   };
 }
 
-test("only the engineering hint gains the sample and only on a fresh export", (t) => {
-  const copy = assemble(t, guide);
-  copy.run();
-  const expected = guide.replace("      gt`Original hint", "      gt`" + selection.example + " Original hint");
-  assert.equal(copy.read(), expected);
-  assert.throws(copy.run, /Engineering guide changed/);
-  assert.equal(copy.read(), expected);
+test("the bid and original sample each change only the engineering hint in a fresh export", (t) => {
+  assert.match(selection.example, /Inlet.*8 hours at 75 USD.*Outlet/);
+  for (const example of [selection.example, selection.sample]) {
+    const copy = assemble(t, guide);
+    copy.run(example);
+    const expected = guide.replace("      gt`Original hint", "      gt`" + example + " Original hint");
+    assert.equal(copy.read(), expected);
+    assert.throws(copy.run, /Engineering guide changed/);
+    assert.equal(copy.read(), expected);
+  }
 });
 
 test("the same heading with a changed choice stops composition before writing", (t) => {

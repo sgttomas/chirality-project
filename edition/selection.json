@@ -11,5 +11,6 @@
     "commit": "f07ba047d05c061531b3fb4cf20a43d592a39fdc"
   },
   "guideSha256": "489493140ce4e2b097f13782cf56c76fd8bf8c09077a642ee8fc119e616363f7",
-  "example": "Sample drawing. Which dimension changed between revisions?"
+  "sample": "Sample drawing. Which dimension changed between revisions?",
+  "example": "Draft a bid in chat. Inlet design takes 8 hours at 75 USD per hour. What if Outlet needs the same effort? Leave the finish open."
 }
