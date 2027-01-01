@@ -94,7 +94,12 @@ changes without Python or a running Project instance.
 4. On **Basis**, change order support in C9 to `stale`. Both lists
    lose their match counts. The estimate still totals 1,200 USD. Restore
    `current`, then try clearing F10 on Check. The estimate total stays
-   open until you supply an amount. An explicit zero counts as a number.
+   open until you supply an amount. Enter `0` and the total becomes
+   600 USD. Enter `=300*2` and it returns to 1,200 USD.
+5. Keep the blue quantity and amount cells in General format. Paste
+   values only. Logical values such as `TRUE` or `FALSE` can otherwise
+   look like one or zero in Calc. The sheet checks the result even if
+   a paste bypasses input validation.
 
 This [first-use trial](../execution/_Decomposition/DECOMPOSITION.md#first-use)
 covers two complete installation rows per list. Keep edits within the
@@ -102,6 +107,13 @@ blue cells. P1 identifies the plan and O2 is the synthetic order revision.
 The visible source descriptions and support choices qualify the example.
 They cannot refresh outside records or prove that an external source is
 current. A different job, a split order or a new row needs its own check.
+
+Both lists need complete keys and the independent orders must be
+distinct before the sheet can count matches in both directions.
+A missing key leaves those counts open. Each supported list can still
+show its own total. Once the keys are ready, a missing amount leaves
+only that total and the affected pair open. Each row shows the first
+discrepancy it finds. Correct it and recalculate to see any others.
 
 To repeat the comparison on disposable copies, run
 

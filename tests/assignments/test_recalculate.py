@@ -47,6 +47,14 @@ def prepare_trials(folder):
             book.save(path)
         state = "VALUE" if case["order_support"] == "current" else "UNKNOWN"
         expected[path.name] = report(**case["expect"], order=state)
+        both = case["expect"]["finding"]
+        findings = {
+            "duplicate_inlet": ("matched", "matched", "duplicate", "unmatched"),
+            "case": ("unmatched", "matched", "unmatched", "matched"),
+            "wildcard": ("unmatched", "matched", "unmatched", "matched"),
+            "wrong_unit": ("unit mismatch", "matched", "unit mismatch", "matched"),
+        }.get(name, (both,) * 4)
+        expected[path.name].update(zip(("H10", "H11", "H16", "H17"), findings))
 
     def edit(name, changes, result, source="correct"):
         book = load_workbook(folder / f"{source}.xlsx")
@@ -60,6 +68,23 @@ def prepare_trials(folder):
     edit("blank_order", {"F16": None}, {"B5": 1200, "E5": "open", "H5": "OPEN",
                                         "H10": "open", "H16": "open", "H17": "matched"})
     edit("zero", {"F10": 0, "F11": 0}, report(0, "amount mismatch", [1, 1], [1, 1]))
+    invalid = {"E5": "open", "H10": "open", "H16": "open", "H11": "matched", "H17": "matched"}
+    for label, logical, number in (("true", True, 1), ("false", False, 0)):
+        edit(label + "_estimate", {"F10": logical}, {**invalid, "B5": "OPEN", "H5": 1200})
+        edit(label + "_order", {"F16": logical}, {**invalid, "B5": 1200, "H5": "OPEN"})
+        edit(label + "_both", {"F10": logical, "F16": logical},
+             {**invalid, "B5": "OPEN", "H5": "OPEN"})
+        edit(label + "_hours", {"D10": logical, "D16": logical},
+             {**invalid, "B5": 1200, "H5": 1200})
+        edit(f"numeric_{number}", {"D10": number, "D16": number, "F10": number, "F16": number},
+             {**report(600 + number, "matched", [1, 1], [1, 1]), "H5": 600 + number,
+              "H10": "matched", "H16": "matched"})
+    edit("logical_formula", {"F11": "=3>1", "F17": "=TRUE()"},
+         {"B5": "OPEN", "H5": "OPEN", "E5": "open", "H11": "open", "H17": "open",
+          "H10": "matched", "H16": "matched"})
+    edit("numeric_formula", {"F11": "=300*2", "D16": "=4+4"}, expected["correct.xlsx"])
+    edit("error", {"F10": "=NA()"}, {**invalid, "B5": "OPEN", "H5": 1200})
+    edit("numeric_text", {"F16": "600"}, {**invalid, "B5": 1200, "H5": "OPEN"})
     edit("quantity", {"D10": 9, "D11": 7}, report(1200, "quantity mismatch", [1, 1], [1, 1]))
     edit("order_key", {"C16": "W3"}, report(1200, "unmatched", [0, 1], [0, 1]))
     edit("duplicate_order", {"B17": "Inlet", "C17": "W1"}, report(1200, "open"))
@@ -70,16 +95,20 @@ def prepare_trials(folder):
     edit("old_estimate", {"EstimateSourceRevision": "P0"},
          report("OPEN", "open", estimate="UNKNOWN"))
     edit("invalid", {"OrderInputState": "INVALID"}, report(1200, "open", order="UNKNOWN"))
-    edit("absent", {"OrderInputState": "ABSENT"}, report(1200, "open", order="ABSENT"))
-    edit("unknown", {"EstimateInputState": "UNKNOWN"}, report("OPEN", "open", estimate="UNKNOWN"))
+    edit("absent", {"OrderInputState": "ABSENT"},
+         {**report(1200, "open", order="ABSENT"), "H19": "Orders absent"})
+    edit("unknown", {"EstimateInputState": "UNKNOWN"},
+         {**report("OPEN", "open", estimate="UNKNOWN"), "H19": "Estimate unknown"})
     edit("restored", {"OrderSourceRevision": REFERENCE["order_revision"]},
          expected["correct.xlsx"], source="old_order")
-    for row in range(14, 26):
-        trial = load_workbook(folder / "correct.xlsx")
-        trial["Basis"][f"C{row}"] = "Different"
-        name = f"context-{row}.xlsx"
-        trial.save(folder / name)
-        expected[name] = report(1200, "open", order="UNKNOWN")
+    for column, result in (("B", report("OPEN", "open", estimate="UNKNOWN")),
+                           ("C", report(1200, "open", order="UNKNOWN"))):
+        for row in range(14, 26):
+            trial = load_workbook(folder / "correct.xlsx")
+            trial["Basis"][f"{column}{row}"] = "Different"
+            name = f"context-{column}{row}.xlsx"
+            trial.save(folder / name)
+            expected[name] = result
     return expected
 
 
