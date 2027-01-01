@@ -1,13 +1,12 @@
 # What should Chirality Project help a team do?
 
-**Group 1 accepted · Group 2 proposed for owner decision.**
+**Groups 1 and 2 accepted · Prepared for Group 3**
 
-The owner accepted the [Group 1 proposal in PR #7](https://github.com/sgttomas/chirality-project/pull/7)
-at `b20d66ededa8196b165c74d89fff931d6708084a`. Its vocabulary, scope and
-objectives follow. [Group 2](#group-2-proposal) proposes seven software
-packages. Start with [the first worksheet check](#first-use) or go
-directly to [the choices for the owner](#open-issues). Each delivery
-team decides how to run its job.
+The owner [accepted the software scope and design](#decision-log).
+The [seven packages](#packages) divide work on Chirality Project.
+Delivery teams choose how to describe their products and coordinate
+work across disciplines. Start with [the first worksheet check](#first-use)
+or see [what remains open](#open-issues).
 
 “What would eight hours of design cost at 75 USD an hour?” A manager
 with a brief should get **600 USD for design alone** in conversation.
@@ -38,7 +37,7 @@ The agent brings a [working project ontology](../../docs/PROJECT_ONTOLOGY.md)
 that remains open to refinement.
 The team uses its own terms, adds relationships as needed and decides how
 to execute, what survives award and what counts as a change. The SOW and
-OBJ identifiers below describe the software proposal. A job keeps its
+OBJ identifiers below describe the accepted software scope. A job keeps its
 own scope, objectives and identifiers.
 
 | CanonicalTerm | Synonyms | Notes |
@@ -224,7 +223,7 @@ The owner can reconsider SOW-048–SOW-054 with evidence from use.
   records and authority. Access, changes to reference methods, fitness
   and distribution remain owner decisions (PRD lines 470–481, 497–516).
 
-## Group 2 proposal
+## Group 2 software design
 
 **Can the manager trust the installation assignments?** The two gauge
 installations still cost 1,200 USD if someone exchanges the work order
@@ -251,7 +250,8 @@ permission to enter is still outstanding.
 ## Packages
 
 Each package answers for one kind of software work, including its limits.
-The lead roles are proposals. Package numbers give no sequence.
+The lead roles identify responsibility for that work. They imply no
+appointments on a delivery job. Package numbers give no sequence.
 
 | PackageID | Name | ScopeDescription and boundaries | Deliverables |
 | --- | --- | --- | --- |
@@ -282,33 +282,34 @@ that the update must preserve. The role in a row owns its examination.
 ## Product Structure
 
 The full form shows where contributors could edit the same calculation,
-file operation or build. These are proposed responsibilities and coarse
-locations. No Project implementation exists at the basis. Rows depend
-only on earlier rows, with no departures. External stewardship covers
-selection and change of the cited input only.
+file operation or build. The modules describe this software. In the module
+and interface tables, `accepted` means agreed at Group 2 and unbuilt
+at this revision. Locations indicate coarse roots. Each module
+depends only on earlier rows, with no departures. External stewardship
+covers selection and change of the cited input only.
 
 - [L · Library 5.4.0](https://github.com/sgttomas/chirality-library/tree/f07ba047d05c061531b3fb4cf20a43d592a39fdc)
   supplies methods and conventions for the trial. A job can have a different
   recorded edition. Obtain its actual methods and limits or flag the gap.
 - [T · T3 Code 0.1.18](https://github.com/pingdotgg/t3code/tree/v0.1.18)
   is the desktop selection of [A · App](https://github.com/sgttomas/chirality-app/tree/43d2b9b5e4f375e594c3914a5d7bf4f2aebc6cac)
-  for this proposal. Installation and trust remain unverified.
+  for this design. Installation and trust remain unverified.
 
 | ModuleID | Name | Responsibility | Hides | StewardPackageID | DependsOn | Runtime | Standing | Locations | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | MOD-01 | Published methods | Supply the selected Skills, register conventions and tools. | Edition and helper internals. | PKG-02 | — | Files and local tools | external | L / skills and tools | Project answers for the selection. |
 | MOD-02 | T3 Code | Host the frontend, conversation and optional Workflows. | Desktop and server operation. | PKG-06 | — | Desktop and server | external | T / desktop and server | No new service. |
 | MOD-03 | Chirality App | Supply the general frontend and standalone file. | Upstream assembly, viewers and method editor. | PKG-06 | MOD-01, MOD-02 | Hosted web client and offline HTML | external | A / frontend and tools | The offline file needs no T3. |
-| MOD-04 | Basis and cases | Qualify labelled values for a use and identify limits on replay. | Value states, source classification, freshness and variation of one premise. | PKG-01 | — | Worksheet | proposed | instruments/basis/ | Inputs can be sparse. |
-| MOD-05 | Work correspondence | Check selected matches, coverage and conditions for a particular use. | How identities, portions and releases survive regrouping. | PKG-02 | MOD-04 | Worksheet | proposed | instruments/work/ | Uses independent scope evidence. |
-| MOD-06 | Dates and bookings | Apply precedence, release and capacity constraints to supported work. | Network, priority and levelling rules. | PKG-04 | MOD-04, MOD-05 | Worksheet | proposed | instruments/plan/ | Accepts effort as a premise. |
-| MOD-07 | Cost | Price supported work and explain contributions to a total. | Rates, unsplit purchases and span charges. | PKG-03 | MOD-04, MOD-05, MOD-06 | Worksheet | proposed | instruments/cost/ | Only duration pricing needs bookings. |
-| MOD-08 | Positions | Assemble the offer and resolve which position applies at a date. | Commercial judgments, separate approvals and when an order takes effect. | PKG-05 | MOD-04, MOD-05, MOD-06, MOD-07 | Worksheet | proposed | instruments/positions/ | References plans and prices. |
-| MOD-09 | Change assessment | Reconcile incurred and outstanding work to explain a forecast and any change being assessed. | Selection of affected work, accrual replacement and comparison against effective positions. | PKG-05 | MOD-04, MOD-05, MOD-06, MOD-07, MOD-08 | Worksheet | proposed | instruments/assessment/ | Reuses scope findings, dates and prices. |
-| MOD-10 | Job files | Handle requested local changes and select current records and methods. | Path selection, collision checks and recovery of the working source. | PKG-02 | MOD-01 | Local file tool | proposed | tools/job/ | No new system of record. |
-| MOD-11 | Delivery guidance | Carry the bid example, organisation description and source questions. | How practice and a proposed answer are expressed. | PKG-01 | MOD-01, MOD-04, MOD-10 | Readable files | proposed | methods/delivery/ | File handling only on request. |
-| MOD-12 | Project edition | Combine identified App inputs with the Project addition and supply both outputs. | Selection, staged composition and output provenance. | PKG-06 | MOD-02, MOD-03, MOD-11 | Build, then existing host or offline file | proposed | edition/ | No dependency on a live job. |
-| MOD-13 | Build verification | Use App's verifier and check the Project binding before selection. | How the verified output relates to the selected Project source. | PKG-06 | MOD-02, MOD-03, MOD-12 | Local verification tool | proposed | tools/verify/ | The operator decides trust. |
+| MOD-04 | Basis and cases | Qualify labelled values for a use and identify limits on replay. | Value states, source classification, freshness and variation of one premise. | PKG-01 | — | Worksheet | accepted | instruments/basis/ | Inputs can be sparse. |
+| MOD-05 | Work correspondence | Check selected matches, coverage and conditions for a particular use. | How identities, portions and releases survive regrouping. | PKG-02 | MOD-04 | Worksheet | accepted | instruments/work/ | Uses independent scope evidence. |
+| MOD-06 | Dates and bookings | Apply precedence, release and capacity constraints to supported work. | Network, priority and levelling rules. | PKG-04 | MOD-04, MOD-05 | Worksheet | accepted | instruments/plan/ | Accepts effort as a premise. |
+| MOD-07 | Cost | Price supported work and explain contributions to a total. | Rates, unsplit purchases and span charges. | PKG-03 | MOD-04, MOD-05, MOD-06 | Worksheet | accepted | instruments/cost/ | Only duration pricing needs bookings. |
+| MOD-08 | Positions | Assemble the offer and resolve which position applies at a date. | Commercial judgments, separate approvals and when an order takes effect. | PKG-05 | MOD-04, MOD-05, MOD-06, MOD-07 | Worksheet | accepted | instruments/positions/ | References plans and prices. |
+| MOD-09 | Change assessment | Reconcile incurred and outstanding work to explain a forecast and any change being assessed. | Selection of affected work, accrual replacement and comparison against effective positions. | PKG-05 | MOD-04, MOD-05, MOD-06, MOD-07, MOD-08 | Worksheet | accepted | instruments/assessment/ | Reuses scope findings, dates and prices. |
+| MOD-10 | Job files | Handle requested local changes and select current records and methods. | Path selection, collision checks and recovery of the working source. | PKG-02 | MOD-01 | Local file tool | accepted | tools/job/ | No new system of record. |
+| MOD-11 | Delivery guidance | Carry the bid example, organisation description and source questions. | How practice and a proposed answer are expressed. | PKG-01 | MOD-01, MOD-04, MOD-10 | Readable files | accepted | methods/delivery/ | File handling only on request. |
+| MOD-12 | Project edition | Combine identified App inputs with the Project addition and supply both outputs. | Selection, staged composition and output provenance. | PKG-06 | MOD-02, MOD-03, MOD-11 | Build, then existing host or offline file | accepted | edition/ | No dependency on a live job. |
+| MOD-13 | Build verification | Use App's verifier and check the Project binding before selection. | How the verified output relates to the selected Project source. | PKG-06 | MOD-02, MOD-03, MOD-12 | Local verification tool | accepted | tools/verify/ | The operator decides trust. |
 
 The six worksheet modules share one convention for labelled values.
 MOD-04 supplies the checked ranges in IF-07. Reference them by label.
@@ -350,9 +351,9 @@ check proves no retained build's origin. Composition still needs proof
 The external definers L, T and A refer to the exact selections above.
 `in step` follows the named source or host, `free` changes with its callers,
 and `versioned` keeps earlier forms readable. A stored form specifies what
-must survive, leaving native formats open. The local commands below describe
-proposed operations only. The job supplies permitted evidence of outside
-decisions. No connection to a budget service is proposed.
+must survive, leaving native formats open. The local commands describe
+planned operations. The job supplies permitted evidence of outside
+decisions. The design includes no connection to a budget service.
 
 | InterfaceID | ProviderModuleID | Kind | Offers | MustHold | DefinedBy | ChangeRule | Standing |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -362,26 +363,26 @@ decisions. No connection to a budget service is proposed.
 | IF-04 | MOD-02 | network | Existing T3 conversation, file and Workflow operations | Keep the chosen host and destination. A stored step does not prove a fresh read. | T | in step | exists |
 | IF-05 | MOD-03 | cross-repository | App source, assembly, checks, verifier, assets, licences and notices | Use the identified source, locks and compatible T3 selection. Preserve attribution. | A | in step | exists |
 | IF-06 | MOD-03 | stored format | App frontend, offline HTML, Markdown Skill and saved file selections | Compare the supplied outputs. A quoted cell or passage is a snapshot. | A | in step | exists |
-| IF-07 | MOD-04 | stored format | Labelled worksheet value and basis | VALUE includes explicit zero. UNKNOWN lacks support. ABSENT confirms no item. Require a valid state and a nonblank entry for VALUE. Before reuse check version and applicable job, case, selection, owner, source revision, units, method, refresh and recalculation. Separate trials from saved inputs. | DEL-01-01 | versioned | proposed |
-| IF-08 | MOD-04 | stored format | Editable case and retained evidence | Preserve IF-07 and its version, prior inputs, calculation version, result and replay limits. A chat trial needs no file. | DEL-01-04 | versioned | proposed |
-| IF-09 | MOD-05 | in-process | Coverage, assignment and charge matches | Use IF-07 and independent literal keys, units and portions both ways. Missing or ambiguous matches qualify the answer. | DEL-02-01 | free | proposed |
-| IF-10 | MOD-05 | in-process | Activity release and reason | Name supplier, use, timing and evidence. Keep need, promise, receipt, adequacy and permission distinct. | DEL-02-05 | free | proposed |
-| IF-11 | MOD-06 | in-process | Logic dates, resource bookings, spans and waits | Carry IF-07 and IF-10 conditions. Show unserved work and capacity conflicts separately from precedence. | DEL-04-01 | free | proposed |
-| IF-12 | MOD-07 | in-process | Line contributions and cost totals | Carry IF-07 and relevant IF-09 findings. Count each purchase and duration charge once. | DEL-03-01 | free | proposed |
-| IF-13 | MOD-07 | in-process | Charge on a checked span | Use IF-07, IF-11 dates and one stated hire rule, including idle days where applicable. | DEL-03-03 | free | proposed |
-| IF-14 | MOD-08 | stored format | Offer, award and basis comparison | Use the same IF-07 labelled references for supplied records and calculated results (IF-11 dates and bookings, IF-12 costs). Keep IF-09 findings, issued versions, team judgments and separate evidence for each effective baseline. | DEL-05-01 | versioned | proposed |
-| IF-15 | MOD-08 | in-process | Decision as of a date | Use IF-09 findings and apply supplied confirmation once per decision from its effective date. No submission or retry. | DEL-05-02 | free | proposed |
-| IF-16 | MOD-09 | in-process | Incurred and remaining amounts | Use IF-07 and IF-09 to count each charge once against IF-12. Keep totals distinct from their splits. | DEL-05-03 | free | proposed |
-| IF-17 | MOD-09 | stored format | Dated forecast and alternatives | When using IF-26, retain the team's change reference, question, affected uses and source revision for that issue. Later readings leave it intact. Preserve IF-07 states and version, IF-08 evidence, IF-11 bookings, IF-12 costs with IF-13 hire rule and charge, IF-15 decisions and IF-16 splits. | DEL-05-04 | versioned | proposed |
-| IF-26 | MOD-09 | in-process | Change under assessment | Use the team's reference and question. Explain which position could change and why. Cite IF-07 source revisions and only relevant IF-09 scope and IF-10 uses. Leave uncertain links open. This input confers no authority. | DEL-07-01 | free | proposed |
-| IF-18 | MOD-10 | command line | Local file or folder request and effect report | Confirm revision, target, operation, authority and permitted recipient at effect. Preserve originals. No uncertain write or silent transfer. | DEL-02-02 | free | proposed |
-| IF-19 | MOD-10 | stored format | Selected job folders and current records | Use IF-02 identities before traversal. Restore empty folders through IF-18 and report missing content separately. | DEL-02-03 | versioned | proposed |
-| IF-20 | MOD-10 | stored format | Job references to local and published methods | Resolve chosen source and version with companions. Storage and discovery cannot start execution. | DEL-02-06 | versioned | proposed |
-| IF-21 | MOD-11 | stored format | Editable profile description and source references | Use IF-18 to copy only selected permitted material under a new identity. Keep actual appointments with the job. | DEL-01-02 | versioned | proposed |
-| IF-22 | MOD-11 | stored format | Delivery example and draft guidance | Identify the IF-07 basis and any trial. Route explicitly requested job writes only through IF-18. Otherwise keep a draft, including on refusal or an unavailable route. | DEL-01-03 | versioned | proposed |
-| IF-23 | MOD-12 | cross-repository | Project frontend and build identity | Bind the Project revision separately to the inventory digest for both outputs, selected App revision, Library edition and T3 version. Preserve assets and notices. | DEL-06-01 | in step | proposed |
-| IF-24 | MOD-12 | stored format | Project-supplied offline file and identity | Identify the exact Chirality.html in IF-23 with both revisions and Library edition. Open and edit without T3, a job or a network. | DEL-06-02 | in step | proposed |
-| IF-25 | MOD-13 | command line | Preselection findings for the operator | Use IF-05 to verify both outputs against the independent digest and installed desktop identity and version. Check IF-23 against the selected App and Project revisions before loading. Show source, builder, access, who can change it and host choices. The operator decides. | DEL-06-03 | in step | proposed |
+| IF-07 | MOD-04 | stored format | Labelled worksheet value and basis | VALUE includes explicit zero. UNKNOWN lacks support. ABSENT confirms no item. Require a valid state and a nonblank entry for VALUE. Before reuse check version and applicable job, case, selection, owner, source revision, units, method, refresh and recalculation. Separate trials from saved inputs. | DEL-01-01 | versioned | accepted |
+| IF-08 | MOD-04 | stored format | Editable case and retained evidence | Preserve IF-07 and its version, prior inputs, calculation version, result and replay limits. A chat trial needs no file. | DEL-01-04 | versioned | accepted |
+| IF-09 | MOD-05 | in-process | Coverage, assignment and charge matches | Use IF-07 and independent literal keys, units and portions both ways. Missing or ambiguous matches qualify the answer. | DEL-02-01 | free | accepted |
+| IF-10 | MOD-05 | in-process | Activity release and reason | Name supplier, use, timing and evidence. Keep need, promise, receipt, adequacy and permission distinct. | DEL-02-05 | free | accepted |
+| IF-11 | MOD-06 | in-process | Logic dates, resource bookings, spans and waits | Carry IF-07 and IF-10 conditions. Show unserved work and capacity conflicts separately from precedence. | DEL-04-01 | free | accepted |
+| IF-12 | MOD-07 | in-process | Line contributions and cost totals | Carry IF-07 and relevant IF-09 findings. Count each purchase and duration charge once. | DEL-03-01 | free | accepted |
+| IF-13 | MOD-07 | in-process | Charge on a checked span | Use IF-07, IF-11 dates and one stated hire rule, including idle days where applicable. | DEL-03-03 | free | accepted |
+| IF-14 | MOD-08 | stored format | Offer, award and basis comparison | Use the same IF-07 labelled references for supplied records and calculated results (IF-11 dates and bookings, IF-12 costs). Keep IF-09 findings, issued versions, team judgments and separate evidence for each effective baseline. | DEL-05-01 | versioned | accepted |
+| IF-15 | MOD-08 | in-process | Decision as of a date | Use IF-09 findings and apply supplied confirmation once per decision from its effective date. No submission or retry. | DEL-05-02 | free | accepted |
+| IF-16 | MOD-09 | in-process | Incurred and remaining amounts | Use IF-07 and IF-09 to count each charge once against IF-12. Keep totals distinct from their splits. | DEL-05-03 | free | accepted |
+| IF-17 | MOD-09 | stored format | Dated forecast and alternatives | When using IF-26, retain the team's change reference, question, affected uses and source revision for that issue. Later readings leave it intact. Preserve IF-07 states and version, IF-08 evidence, IF-11 bookings, IF-12 costs with IF-13 hire rule and charge, IF-15 decisions and IF-16 splits. | DEL-05-04 | versioned | accepted |
+| IF-26 | MOD-09 | in-process | Change under assessment | Use the team's reference and question. Explain which position could change and why. Cite IF-07 source revisions and only relevant IF-09 scope and IF-10 uses. Leave uncertain links open. This input confers no authority. | DEL-07-01 | free | accepted |
+| IF-18 | MOD-10 | command line | Local file or folder request and effect report | Confirm revision, target, operation, authority and permitted recipient at effect. Preserve originals. No uncertain write or silent transfer. | DEL-02-02 | free | accepted |
+| IF-19 | MOD-10 | stored format | Selected job folders and current records | Use IF-02 identities before traversal. Restore empty folders through IF-18 and report missing content separately. | DEL-02-03 | versioned | accepted |
+| IF-20 | MOD-10 | stored format | Job references to local and published methods | Resolve chosen source and version with companions. Storage and discovery cannot start execution. | DEL-02-06 | versioned | accepted |
+| IF-21 | MOD-11 | stored format | Editable profile description and source references | Use IF-18 to copy only selected permitted material under a new identity. Keep actual appointments with the job. | DEL-01-02 | versioned | accepted |
+| IF-22 | MOD-11 | stored format | Delivery example and draft guidance | Identify the IF-07 basis and any trial. Route explicitly requested job writes only through IF-18. Otherwise keep a draft, including on refusal or an unavailable route. | DEL-01-03 | versioned | accepted |
+| IF-23 | MOD-12 | cross-repository | Project frontend and build identity | Bind the Project revision separately to the inventory digest for both outputs, selected App revision, Library edition and T3 version. Preserve assets and notices. | DEL-06-01 | in step | accepted |
+| IF-24 | MOD-12 | stored format | Project-supplied offline file and identity | Identify the exact Chirality.html in IF-23 with both revisions and Library edition. Open and edit without T3, a job or a network. | DEL-06-02 | in step | accepted |
+| IF-25 | MOD-13 | command line | Preselection findings for the operator | Use IF-05 to verify both outputs against the independent digest and installed desktop identity and version. Check IF-23 against the selected App and Project revisions before loading. Show source, builder, access, who can change it and host choices. The operator decides. | DEL-06-03 | in step | accepted |
 
 ## Allocation
 
@@ -448,7 +449,16 @@ charges and prepare a forecast without a change notice.
 | --- | --- |
 | Build and offline inspection instructions | order: DEL-06-01 > DEL-06-02 |
 | Comparison instructions | order: DEL-06-05 > DEL-06-06 |
-| Handwritten dependency manifest, if shared | order: DEL-02-02 > DEL-02-03 > DEL-02-06 > DEL-06-01 > DEL-06-03 for edits to the same file only |
+
+**Handwritten dependency manifests.** For each shared manifest, take
+DEL-02-02, DEL-02-03, DEL-02-06, DEL-06-01 and DEL-06-03 in that
+sequence, keeping only the writers of that file. Once the files are
+known, check each adjacent pair by hand against the later writer's
+declared need for the earlier edit. If DEL-02-06 and DEL-06-01 edit
+different manifests, this rule creates no need between them. Other
+inputs still apply. For example, DEL-06-03 needs the DEL-06-01 inventory
+even with separate files. The setup reader checks the tables above
+and cannot evaluate the manifest condition.
 
 Name shared Project manifests and locks when selecting tools. Regenerate
 locks with the chosen package manager after each manifest edit. Keep
@@ -502,7 +512,7 @@ for DEL-06-06 and the dated cases.
 
 ### Inputs and checks
 
-The phase is the earliest proposed point for the full examination. Only the
+The phase is the earliest planned point for the full examination. Only the
 listed inputs and shared edit orders constrain the work. Inputs are needed
 by the row's examination, or before the operation where authority or
 safe selection matters. Each lead supplies its own small synthetic examples
@@ -541,6 +551,31 @@ different machine.
 | DEL-05-04 | 9 | DEL-01-04 cases, DEL-05-02 decisions, DEL-05-03 costs, DEL-04-02 bookings, DEL-03-03 hire and Gauges actuals. Add DEL-07-01 for the change trial. | Without a notice, P1 assumptions give day 7 and 4,900. Expected access on day 14 gives day 16 and 5,800, nine days after plan and eight after contract. Day 15 gives day 17 and 5,900. Reopen the hire terms and repeat exercise 6 through the assembled forecast. No permission, entitlement or new baseline follows. | Yes |
 | DEL-06-06 | 10 | DEL-06-05 comparison, DEL-02-06 choice, DEL-04-03 alternatives, DEL-05-04 forecast copies and prior results for all supported tasks. | Detect a swapped order, stale case or lost task. A missing comparison leaves adoption open. Retain the job edition, methods and issued results across a successful change. | No, paired runs |
 
+### Three checks using the team's own records
+
+- **DEL-02-01 · Match across groupings.** In the [gauge offer and plan](../../docs/TWO_GAUGES.md#what-survived-award),
+  R1 groups design by task and P1 by site. Give the three rows distinct
+  local keys. Keep each key literal. Use the team's explanation that the
+  same 16 hours were split equally between Inlet and Outlet. Return the
+  correspondence and its grounds in both directions. Withhold the
+  explanation. The rows still total 16 hours on each side, but the
+  attribution of the offer hours to the sites is now unverified.
+- **DEL-02-04 · Check the combined responsibility.** In the
+  [generator example](../../docs/PROJECT_ONTOLOGY.md#who-checks-that-the-engine-can-come-out),
+  start with the brief and two extracts. Ask who checks clearance.
+  Confirm the gap with the leads. Try assigning the same combined check
+  twice and flag the overlap. With one agreed coordination scope, retain
+  both discipline checks. Have both recipients cite the same room model.
+  Revise the lift envelope. Recheck the tray route and clearance against
+  that revision while preserving the evidence for the earlier issue.
+- **DEL-05-04 · Join the job at day 4.** Use the [day 4 records](../../docs/ONBOARDING.md#joining-a-project-in-progress)
+  to reconcile Inlet test report I1, its T1 order line and the D4 accrual.
+  Withhold the order reference and flag the uncertain match. Distinguish
+  the issued offer R1, the B1 approvals, work performed through day 4,
+  the forecast based on N1 and the proposed budget increase. With only
+  the forecast and funding decision, leave entry permission, technical
+  acceptance of the work and commercial entitlement open.
+
 ### Who checks the combined result?
 
 Each carrier repeats the [accepted objective](#objectives-to-challenge)
@@ -573,10 +608,27 @@ Project input list and use the DEL-06-01 recipe to update the
 of `discoveryText.ts`. Check the actual writes, including any recipe
 edit. Leave upstream sources, the original choices and working build intact.
 
-From the first candidate and on every update run App's applicable
+From the first candidate and on every update run App's
 [direct checks](https://github.com/sgttomas/chirality-app/blob/43d2b9b5e4f375e594c3914a5d7bf4f2aebc6cac/package.json#L10-L18)
-(type checking, tests, offline build and browser tests) and frontend checks on
-the Project candidate, including the composed web sources. App's
+(type checking, tests, offline build and browser tests) and full frontend
+checks on Project, including the composed web sources. At A, use
+[`--full`](https://github.com/sgttomas/chirality-app/blob/43d2b9b5e4f375e594c3914a5d7bf4f2aebc6cac/tools/frontend.mjs#L162-L194)
+for chat, right panel, command palette, Office and PDF previews and the
+[restart and restore tests](https://github.com/sgttomas/chirality-app/blob/43d2b9b5e4f375e594c3914a5d7bf4f2aebc6cac/tools/frontend.mjs#L217-L252).
+Record skips as missing comparisons, including the three scroll tests
+when `availableParallelism()` is below eight. Run them on a suitable
+host before claiming coverage. Keep the actual desktop trials separate.
+
+For DEL-06-05 the compatibility lead derives the first set of tasks
+from [App's responsibilities and active requirements](https://github.com/sgttomas/chirality-app/blob/43d2b9b5e4f375e594c3914a5d7bf4f2aebc6cac/docs/PRD.md#L222-L400)
+(at A, sections 3 and 4, REQ-05 through REQ-11) and checks them against
+the capabilities actually supplied. Identify a task and observable result
+for each capability, including offline work. A missing task is a gap.
+Keep that comparison independent of the candidate's test list. Retain
+earlier tasks when App changes and cover additions in the selected revision.
+If App changes the commands, check which tests the new commands run.
+
+App's
 [offline test](https://github.com/sgttomas/chirality-app/blob/43d2b9b5e4f375e594c3914a5d7bf4f2aebc6cac/tests/offline.mjs#L11-L20)
 opens `dist/Chirality.html`. Compare the inventoried file byte for byte
 with that test input and App's standalone output. Run the browser checks
@@ -631,7 +683,7 @@ the actual inputs leave the affected comparison open.
   an unchanged case. In particular recheck assignments after a scope edit,
   hire and forecast after a booking change, and both workspace outputs and
   saved work after a build change.
-- No coupled core is proposed. The early checks can use fixed source rows,
+- The design has no coupled core. The early checks can use fixed source rows,
   bookings or evidence independently. Keep the evidence rules in one place
   and the assignment check in one place. If the native tool forces copies
   of these rules or cannot carry the required identity, revisit Q-01 before
@@ -639,7 +691,7 @@ the actual inputs leave the affected comparison open.
 
 ## Coverage & Telemetry
 
-**Revision G2.4 · 2027-01-01 UTC · Proposed**
+**Revision G3.2 · 2027-01-01 UTC · Prepared for independent audit**
 
 | Measure | Value |
 | --- | --- |
@@ -647,10 +699,10 @@ the actual inputs leave the affected comparison open.
 | PackageCount / DeliverableCount / ObjectiveCount | 7 / 27 / 10 |
 | UnassignedScopeItems / ScopeItemsWithoutDeliverableMapping (IN) / UnmappedObjectives | 0 / 0 / 0 |
 | ContextEnvelopeCounts | S 5, M 22, L 0, XL 0 |
-| ModuleCount / InterfaceCount | 13 (3 external, 10 proposed) / 26 |
+| ModuleCount / InterfaceCount | 13 (3 external, 10 accepted) / 26 (6 existing, 20 accepted) |
 | ModulesWithoutSteward / InterfacesWithoutOneDefiner | None / none |
 | ContendedModules | 9, detailed in [Shared edits](#shared-edits) |
-| ContendedModulesWithoutTreatment | None under the proposed orders |
+| ContendedModulesWithoutTreatment | None under the accepted orders |
 | OpenIssuesByType | Tools 2 (Q-01, Q-03), reliance 2 (Q-02, Q-04), build and desktop 2 (Q-05, Q-06), cost 1 (Q-07), later choices 1 (Q-08) |
 
 ## Open issues
@@ -668,30 +720,80 @@ the actual inputs leave the affected comparison open.
 
 ## Decision log
 
-Group 1 stands at the revision above. Group 2 proposes a worksheet
-comparison first because a wrong assignment can survive both a total
-and a file comparison. Keep general App behaviour and delivery checks
-separately examinable. Use explicit orders for small shared edits and
-retain no parallel implementation of a calculation. The owner can change
-the division, order, costs and open choices before further work.
+**[Group 1 · PR #7](https://github.com/sgttomas/chirality-project/pull/7)**
+at `b20d66ededa8196b165c74d89fff931d6708084a`. The owner said
+“I accept Group 1, carry on.” This settled the basis and limits,
+vocabulary, 70 scope items and their classifications, ten objectives
+and grounds for dividing the software work.
 
-The two independent examinations in [PR #9](https://github.com/sgttomas/chirality-project/pull/9)
-covered earlier revisions. Their repairs through G2.3 stand. At the
-owner's request G2.4 gives change management its own package so one
-change can be followed across forecasts. Use the existing case and
-file methods. The proposal adds no change register, compulsory form,
+**[Group 2 · PR #9](https://github.com/sgttomas/chirality-project/pull/9)**
+at `39647c932df150863e8fa9633d888f7cb633462b`. The owner said
+“I accept Group 2, carry on.” This settled the seven packages, 27
+deliverables, product structure, allocation, examination plan, order
+and treatment of shared edits. Both independent examinations preceded
+the owner's requested revision giving change management its own package
+in G2.4. One change can explain several forecasts. The team can use
+existing cases and files without a change register, compulsory form,
 Workflow or automatic action. Dedicated software for disposition,
-implementation and verification stays deferred under P14. The Group 2
-decision remains open.
+implementation and verification stays deferred under P14.
+
+The first worksheet check can reveal an assignment error that survives
+both a total and a file comparison. The design keeps general App and
+delivery checks separate, orders shared edits and keeps one implementation
+of each calculation.
+
+**Group 3.** See this revision's pull request for the independent
+audit of the exact commit and the owner's decision on downstream use.
+Groups 1 and 2 leave [eight questions](#open-issues) open and accept
+no cost, risk or trial result. This document alone grants no authority
+to start setup, implement the design, change access or release software.
+
+## Handoff for future software setup
+
+After Group 3 acceptance, compare the decomposition and three registers
+with the audited files before and after the authorised merge. Resolve
+any byte differences before handoff. Give `project-setup` the merge
+commit, pull request, accepted scope and limits, open conditions and
+selection authorised for setup.
+
+- Keep [Product Structure](#product-structure), [Interface Register](#interface-register)
+  and [Allocation](#allocation) together in the structure file named
+  by the project's entry instructions. Retain stewards, interface
+  conditions and coarse roots. Identify `tools/job/` and `tools/verify/`
+  as product sources for MOD-10 and MOD-13 in the entry instructions.
+  Keep development-only checks outside those two roots.
+- Match each selected deliverable's ID across its register row, folder,
+  `deliverable_id` in `ScopeOfWork.md` and `id` in `deliverable.yaml`.
+  Carry scope and objective references, anticipated outputs and
+  [planned examinations](#inputs-and-checks) into scope and verification.
+  Preserve [who checks each objective](#who-checks-the-combined-result)
+  and the [first integrated use](#first-use).
+- Once scope exists, use `dependency-extract` for each consumer's actual
+  needs. Keep each use, source, condition and trigger distinct, including
+  reciprocal needs, unknown sources and holds. Carry [shared edit orders](#shared-edits)
+  into the receiving declarations. Check each applicable pair and its
+  phase hints. A module dependency alone creates no deliverable need.
+  A need commits no supplier.
+
+The integration lead named for DEL-06-06 coordinates the combined
+examinations throughout development. The [objective carriers](#who-checks-the-combined-result)
+remain responsible for their own comparisons. At setup, reference the
+check by objective ID in the carrier deliverable's verification entries.
+For a role, use DEL-01-03 for OBJ-001, DEL-04-03 for OBJ-004, DEL-05-01
+for OBJ-005, DEL-01-04 for OBJ-006 and DEL-06-04 for OBJ-010. The
+planning and estimating integration lead carries OBJ-004 across both
+packages. A reference identifies where to find the check. Run each
+stage when its inputs are ready and report the evidence on the PR
+that exercises it. Later trials stay open after an earlier local check.
 
 ## Companion inventory
 
 | File | Package role | Use |
 | --- | --- | --- |
-| [DECOMPOSITION.md](DECOMPOSITION.md) | Working surface | Accepted basis, proposed structure, allocations, checks and open choices |
+| [DECOMPOSITION.md](DECOMPOSITION.md) | Working surface | Accepted basis, structure, allocations, planned checks and open choices |
 | [Deliverables.csv](Deliverables.csv) | Authoritative companion register | Work, responsibilities, artifacts, links, sizes and phase hints |
 | [ScopeLedger.csv](ScopeLedger.csv) | Authoritative companion register | One home per scope item, its status, source and reciprocal mappings |
-| [ContextBudgetQA.csv](ContextBudgetQA.csv) | Authoritative companion register | Size, risk and proposed treatment for each contribution |
+| [ContextBudgetQA.csv](ContextBudgetQA.csv) | Authoritative companion register | Size, risk and recommended action for each contribution |
 
-The registers govern their respective mappings in this proposal.
-There are no derived publications or setup records.
+The registers govern their respective mappings in this decomposition.
+This package contains no derived publications or setup records.

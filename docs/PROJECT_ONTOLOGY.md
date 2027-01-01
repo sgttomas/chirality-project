@@ -53,10 +53,22 @@ different questions.
 
 ## How do objectives, commitments, packages, deliverables, activities and resources relate?
 
-The project decomposition divides scope into **packages**. Each package
+Consider the same work from three perspectives.
+
+**Organisation.** Which disciplines contribute? Who leads each, who
+answers for the combined result and who has authority to issue it?
+Look to the team's arrangements on this job.
+
+**Decomposition.** The team divides scope into **packages**. Each package
 has **deliverables**. A deliverable is a contribution for which someone
 is responsible, with a purpose, a scope of work and dependencies. It can
 serve a client, another participant or the project as a whole.
+
+**Execution.** People accomplish the work one **activity** at a time,
+often in parallel. The team chooses its activities and how to organise
+them. Activities take time and draw on **resources** such as staff and
+equipment. Several activities can produce one output. One check can
+cover several outputs. Both production and checking have a cost.
 
 On the gauge job, the client wants working gauges at both sites.
 The firm has committed to installation, tests and a data handover
@@ -65,12 +77,35 @@ handover needs results from both sites. The team works one site at
 a time with a shared kit. On day 4 the specialist needs the kit to
 test Inlet. The installer has to wait to use it at Outlet.
 
-People accomplish the work one **activity** at a time, often in parallel.
-Activities draw on **resources** such as staff, equipment and available
-time. A team decides how to organise the activities within its work.
-A check can cover several outputs. Several activities can produce one
-output. A list of drawings alone tells a planner little about the effort
-still required.
+### Who checks that the engine can come out?
+
+Suppose the [generator job](ONBOARDING.md#where-does-an-additional-input-belong)
+requires room to lift out the engine for maintenance. Mechanical and
+Electrical have separate design packages. An agent has only the brief
+and two drawing extracts.
+
+> M2 shows the engine lift. E4 shows a cable tray above it. Is there
+> a section showing the clearance? Who checks the two designs together?
+
+The manager and both leads confirm that nobody has taken on the combined
+check. On this job the project management package includes a design
+coordination deliverable. The project engineer agrees with the manager
+and leads to include the clearance check in that scope. Each discipline
+retains responsibility for its own design.
+
+Mechanical marks the space needed for the lift in the room model.
+Electrical uses it to adjust the tray route and sends back the revised
+elevation. The project engineer checks the revised route against the
+model and answers for the coordinated result. Both leads review the
+extra time and cost with the manager.
+
+On this job the firm has authorised the manager to issue the drawings.
+The operator still decides whether to authorise the outage.
+
+The two drawing sets make up the final issue to the client. Mechanical
+maintains the model as an internal deliverable. Electrical and the
+project engineer refer to that one source, each citing the revision
+used. A sketch made during the check can remain a working paper.
 
 ### A deliverable can continue throughout the project
 
@@ -85,9 +120,10 @@ scope. Three questions can have different answers.
 - Has the team finished its responsibility for maintaining the schedule?
 
 The same reasoning applies to cost control, interface coordination,
-change management and reporting. A project-wide result can have one
-responsible deliverable. The people using it can refer to that work
-without keeping another copy or counting its production again.
+change management and reporting. One deliverable can cover a continuing
+responsibility for the whole project. Several reports can draw on
+Friday's forecast without maintaining another schedule or counting
+the planner's work again.
 
 ### Different ways of grouping the same work
 
@@ -102,11 +138,13 @@ Under the [Library 5.4.0 project method](https://github.com/sgttomas/chirality-l
 each scope item, including excluded and undecided items, has one home
 in a flat set of packages. Recording an exclusion there leaves the work
 excluded. Each deliverable belongs to one package.
-Any package containing design work corresponds to one discipline. A design
-drawing set can be a deliverable with individual sheets as artifacts.
-A client's site grouping can span several such packages. Preserve the
-team's terms and resolve the correspondence needed for the question
-at hand.
+Any package containing design work corresponds to one discipline.
+Design deliverables group outputs by kind. A drawing set is one
+deliverable and its individual sheets are **artifacts**.
+
+Teams can describe the product in their own terms. One generator room
+in the client's breakdown of the facility can span several design
+packages. Follow the connections that matter for the decision at hand.
 
 ## How does a deliverable relate to its scope of work and dependencies?
 

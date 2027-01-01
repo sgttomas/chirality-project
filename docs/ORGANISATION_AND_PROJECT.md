@@ -166,12 +166,18 @@ project-root/
 
 **Inside a deliverable.** Read `ScopeOfWork.md` for the purpose,
 boundaries and criteria. Read `deliverable.yaml` for the inputs the
-recipient needs and their conditions of use. Develop the materials
-that serve that scope in **`Work/`**. The team chooses how to arrange
-its calculations, working papers, drawings and other outputs there.
-When a source or issued record is maintained elsewhere, keep the
-reference needed to use the right version. Preserve the team's
-existing arrangements when entering an established job.
+recipient needs and their conditions of use. Each engineering deliverable
+gets **`Work/`**. The team chooses how to organise its calculations,
+working papers, drawings and other materials there.
+
+Shared sources and issued records can stay where the team maintains
+them. For a [room model](PROJECT_ONTOLOGY.md#who-checks-that-the-engine-can-come-out)
+in the firm's design system, identify who maintains it, where to find
+the current model and which revision each recipient used. An ordinary
+copy in `Work/` leaves the original current. Only a
+[requested transfer](WORKING_TOGETHER.md#1-prepare-the-offer--p01p04)
+makes the verified copy the sole working source. Preserve the team's
+arrangements when entering an established job.
 
 **Across the project.** As a method proves useful, the practitioner
 can keep a local Skill in `skills/`, a reusable calculation or other
