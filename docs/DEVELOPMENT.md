@@ -8,8 +8,10 @@ independent audit and the owner's decision to use that division for setup.
 
 ## Verify the Library
 
-Use Git, Python 3.10 or later with PyYAML, and zsh. The current setup uses the
-[Library edition selected by the project](../AGENTS.md). Keep its original
+Use Git, Python 3.10 or later with PyYAML, zsh and Node 26.15.1. The
+[Library edition selected by the project](../AGENTS.md) is available
+from [the 5.4.0 release](https://github.com/sgttomas/chirality-library/releases/tag/library-v5.4.0).
+Keep its original
 `chirality-library-5.4.0-source.tar.gz` beside a clean extracted directory
 outside this checkout. Set `CHIRALITY_LIBRARY` to the directory containing
 `agents/`, `skills/` and `tools/`. Use the same interpreter for the checks.
@@ -66,9 +68,11 @@ for assembling the workbook.
 
 ## Verify a change
 
-For the initial software setup, use the complete local comparison on
-each candidate. It costs little to check every scope together and an edit
-to a shared rule can affect more than one package.
+Run the fast checks together. A revision to a shared source can affect
+more than one package. Set `APP_SOURCE` to an absolute path to a Git
+repository containing the [selected App revision](../edition/selection.json).
+The check reads the Git objects directly, so the working branch in
+that repository need not change.
 
 ```sh
 python3 -B tools/test_setup.py
@@ -76,20 +80,49 @@ python3 -B tools/check_setup.py --base main
 python3 -B tools/check_setup.py check
 ```
 
-Use a clean checkout and a known current base. The first command
-challenges the checks with disposable examples. The second compares the working files with the
-register, the initial software structure with the accepted handoff and
-each contract with the Library's format, verification, scope and order
-checks. It flags unallocated paths, checks tracked execution files for
-runnable sources and checks Python comment hygiene. With `--base` it
-checks incoming author and committer metadata against this project's
-public alias and GitHub service identity. It also checks the committed
-diff for whitespace errors, conflict markers, known credential patterns
-and escaping links. Review content and provenance separately. Omit
-`--base` while editing to check just the working files.
-The third command shows the inputs, references, cycles
-and unresolved sources for judgment. Inspect document anchors, external
-evidence, and the meaning of reciprocal needs directly.
+Use a clean checkout and a current base. On a branch, `main` is the usual
+base. To check a merge on main, supply the previous main commit. Omit
+`--base` to exercise the working files while editing.
+
+- `test_setup.py` challenges the checks with disposable examples, including
+  a missing deliverable and a forbidden import.
+- `check_setup.py` compares all 27 contracts with the register, the
+  structure and the planned examinations. It checks file ownership,
+  source and test declarations, Python syntax and comments, the boundary
+  around execution documents and the stated purpose of each CI command.
+  With `--base` it also checks incoming commit identities and scans the
+  committed diff for whitespace errors, conflict markers, known credential
+  patterns and escaping links. Inspect content and provenance separately.
+- The same command runs both fast trials below. Without `APP_SOURCE`
+  it reports the missing App comparison and runs the synthetic cases.
+- `check_setup.py check` queries the inputs, cycles and unresolved sources.
+  Inspect document anchors, external evidence and reciprocal uses directly.
+
+### What the trials exercise
+
+**Allocation.** The [two-site examples](../tests/assignments/two_sites.json)
+keep the same total even when a site is counted twice. Two Inlet rows
+each match one order. Looking back from the orders gives two rows for
+Inlet and none for Outlet. Check the [expected observations](../tests/assignments/test_two_sites.py)
+independently of the worksheet. An unsupported order list leaves counts
+open. These are reference cases for later recalculation in the chosen
+instrument.
+
+**App composition.** The [edition check](../tools/check_edition.mjs)
+uses Node's module parser to examine static imports. The trial uses
+Node built-ins and its own inputs. A new dependency outside that boundary
+needs its own review and check. With the selected App source available,
+the check compares the npm lock and T3 and Library selections against
+that revision. It runs the recipe on a copy of the real guide and
+checks that only the engineering hint changed.
+The [composition tests](../tests/edition/trial.test.mjs)
+alter one guide hint and try changed and ambiguous sources.
+
+Run the [isolated build](../edition/README.md) to test a change to the
+recipe or an upstream selection through the actual frontend and offline
+application. Inspect skips and check the resulting behaviour before
+relying on a build. A static import check cannot establish what a
+subprocess or dynamically loaded program will do.
 
 ### Reading the phase findings
 
@@ -130,18 +163,28 @@ not establish their coverage or decide when an input is fit for use.
 
 ### Limits and review
 
-The setup comparison covers the initial source layout. Entry files,
-guides, development checks and the execution documents sit outside the
-application. When product files first enter a module, extend verification
-using the actual instrument or build system. A directory assignment alone
-cannot check runtime dependencies. Preserve the
+The [GitHub workflow](../.github/workflows/checks.yml) runs the fast
+checks on the submitted revision of each pull request, on pushes to main
+and on manual dispatch. The fast comparison has a ten-minute timeout
+and no path exclusions. It obtains the public Library archive and App
+revision on a fresh runner with read-only repository access.
+
+Changes to `edition/`, its tests, its import check or the workflow also
+run the disposable build. Manual dispatch always includes it. Allow up to
+35 minutes for that step within the 45-minute job. A failed fetch or a
+skipped test leaves the affected comparison open. The workflow makes no
+branch protection changes.
+
+Entry files, guides, tests, development checks and the execution documents
+sit outside the application. The first product sources are in `edition/`.
+When another module gains product files, extend the coverage with its
+actual instrument or build system. Preserve the
 [interface conditions](../execution/PRODUCT_STRUCTURE.md#interface-register).
 The setup comparison cannot establish workbook behaviour, desktop trust,
 the adequacy of an engineering method or the result of a practitioner trial.
 
-These local commands cover the current setup. No hosted or nightly
-suite is configured. Build, desktop recovery and practitioner comparisons
-remain separate work under the [examination plan](../execution/_Decomposition/DECOMPOSITION.md#examination-and-integrated-path).
+Desktop recovery and practitioner comparisons remain separate work
+under the [examination plan](../execution/_Decomposition/DECOMPOSITION.md#examination-and-integrated-path).
 
 Branch from `main`. Use public commit aliases and GitHub no-reply email
 addresses for both authors and committers. Verify the identity that the

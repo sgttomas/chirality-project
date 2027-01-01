@@ -1,5 +1,11 @@
 id: DEL-06-01
 name: Build the selected frontend
+code_paths:
+  - edition/README.md
+  - edition/selection.json
+  - edition/trial.mjs
+checks:
+  - tests/edition/trial.test.mjs
 needs:
   - from: external:chirality-app
     condition: The selected clean App source provides its versioned inputs, guide, assembly and verification tools, direct and full frontend tests, assets and notices for an isolated Project build.

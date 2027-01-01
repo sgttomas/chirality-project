@@ -1,0 +1,92 @@
+name: Project checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      HEAD_COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
+      BASE_COMMIT: ${{ github.event.pull_request.base.sha || github.event.before }}
+    steps:
+      # Warrant: The revision and change range must describe the submitted commit.
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      # Setup: Use the same Node release as the selected App frontend.
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '26.15.1'
+          package-manager-cache: false
+
+      # Setup: The selected Library validators require Python, PyYAML and zsh.
+      - name: Install development tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends python3-yaml zsh
+
+      # Warrant: Verify the selected release before extracting or loading its tools.
+      - name: Prepare the Library
+        working-directory: ${{ runner.temp }}
+        run: |
+          archive=chirality-library-5.4.0-source.tar.gz
+          curl --fail --location --retry 3 -o "$archive" \
+            "https://github.com/sgttomas/chirality-library/releases/download/library-v5.4.0/$archive"
+          echo "5e194fdf87cebe3a8b6cd4181b1f2d4bc2f03116fe5862b1930c8d0fb421a286  $archive" | sha256sum --check
+          tar -xzf "$archive"
+          echo "CHIRALITY_LIBRARY=$RUNNER_TEMP/chirality-library-5.4.0" >> "$GITHUB_ENV"
+
+      # Warrant: Check the real guide and lock at the selected App commit without installing App.
+      - name: Fetch the selected App source
+        env:
+          APP_SOURCE: ${{ runner.temp }}/app.git
+        run: |
+          revision=$(node -p 'require("./edition/selection.json").app')
+          [[ "$revision" =~ ^[0-9a-f]{40}$ ]]
+          git init --quiet --bare "$APP_SOURCE"
+          git -C "$APP_SOURCE" fetch --no-tags --depth=1 https://github.com/sgttomas/chirality-app.git "$revision"
+
+      # Warrant: Detect omitted contributions, wrong inputs and regressions in the active modules.
+      - name: Check the exact revision
+        id: checks
+        timeout-minutes: 10
+        env:
+          APP_SOURCE: ${{ runner.temp }}/app.git
+        run: |
+          test "$(git rev-parse HEAD)" = "$HEAD_COMMIT"
+          /usr/bin/python3 -B tools/check_setup.py --base "${BASE_COMMIT:-HEAD^1}"
+          /usr/bin/python3 -B tools/test_setup.py
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]] ||
+             ! git diff --quiet "$BASE_COMMIT...HEAD" -- edition tests/edition tools/check_edition.mjs .github/workflows/checks.yml; then
+            echo "Run the disposable App build for the selected revision"
+            echo "edition=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "No edition input changed. Fast comparisons only."
+          fi
+
+      # Warrant: Exercise the guide change in the bundled web client and the original standalone application.
+      - name: Build and test both outputs from pinned sources
+        if: steps.checks.outputs.edition == 'true'
+        timeout-minutes: 35
+        env:
+          APP_SOURCE: ${{ runner.temp }}/app.git
+          T3_SOURCE: ${{ runner.temp }}/t3.git
+          CHROME: /usr/bin/google-chrome
+        run: |
+          tag="v$(node -p 'require("./edition/selection.json").t3.version')"
+          [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          git init --quiet --bare "$T3_SOURCE"
+          git -C "$T3_SOURCE" fetch --no-tags --depth=1 https://github.com/pingdotgg/t3code.git "refs/tags/$tag:refs/tags/$tag"
+          mkdir -p "$HOME/.cache"
+          LIBRARY_SOURCE="$CHIRALITY_LIBRARY" node edition/trial.mjs

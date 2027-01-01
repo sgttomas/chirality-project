@@ -1,5 +1,8 @@
 id: DEL-02-01
 name: Match assignments and amounts
+checks:
+  - tests/assignments/two_sites.json
+  - tests/assignments/test_two_sites.py
 needs:
   - from: DEL-01-01
     condition: IF-07 supplies checked labelled ranges on both sides, with state, version, job, case, selection, units, owner, source revision, method, refresh and recalculation evidence. Resolve support before counting or attributing any portion.

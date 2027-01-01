@@ -1,0 +1,15 @@
+{
+  "app": "43d2b9b5e4f375e594c3914a5d7bf4f2aebc6cac",
+  "npmLock": "355e3f0648893b950f87346c885d741eeb0bbbacda8b10da718c6dbbaa9b0020",
+  "t3": {
+    "version": "0.1.18",
+    "commit": "54edf6af83e72fefa86c2977afdd762b9075101c",
+    "pnpmLock": "dc75af18ece29f52e6525701804bebfeb90b233c0fafeaa4fa31bd8f23edefe4"
+  },
+  "library": {
+    "tag": "library-v5.4.0",
+    "commit": "f07ba047d05c061531b3fb4cf20a43d592a39fdc"
+  },
+  "guideSha256": "489493140ce4e2b097f13782cf56c76fd8bf8c09077a642ee8fc119e616363f7",
+  "example": "Sample drawing. Which dimension changed between revisions?"
+}
