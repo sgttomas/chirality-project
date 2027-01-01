@@ -27,9 +27,12 @@ checked ranges. DEL-02-01 checks correspondence between independent records.
 
 - **REQ-001** — Preserve the basis of each result, qualify each use before arithmetic or reuse and keep unrelated supported answers available.
 
-Under [Q-01 and Q-02](../../_Decomposition/DECOMPOSITION.md#open-issues),
-practitioners and the owner choose the instrument and check authority before
-trial. The organisation identifies permitted records and recipients.
+For the [first worksheet trial](../../../docs/DEVELOPMENT.md#try-the-two-site-workbook)
+the owner chose Excel .xlsx with local recalculation in LibreOffice.
+The two source selections use fixed synthetic records. Native Excel,
+portability and use on live records remain open under
+[Q-01 and Q-02](../../_Decomposition/DECOMPOSITION.md#open-issues).
+The organisation identifies permitted records and recipients.
 Storage and access choices remain open.
 
 - **AC-001** — VALUE requires a nonblank supported entry and includes explicit zero. UNKNOWN lacks support. ABSENT confirms there is no item. Invalid states and blanks cannot supply values. A required unknown leaves its dependent result open.

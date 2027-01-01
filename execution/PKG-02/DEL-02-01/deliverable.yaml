@@ -1,14 +1,17 @@
 id: DEL-02-01
 name: Match assignments and amounts
+code_paths:
+  - instruments/work/orders.py
 checks:
   - tests/assignments/two_sites.json
   - tests/assignments/test_two_sites.py
+  - tests/assignments/test_recalculate.py
 needs:
   - from: DEL-01-01
     condition: IF-07 supplies checked labelled ranges on both sides, with state, version, job, case, selection, units, owner, source revision, method, refresh and recalculation evidence. Resolve support before counting or attributing any portion.
     when: For the phase 2 first use and every comparison of selected records.
   - from: external:worksheet
-    condition: Use a compatible worksheet chosen and authorised under Q-01. Inspect literal keys and actual recalculated ranges against independent hand counts. Revisit the choice if identity is lost or rules must be copied.
+    condition: Use Excel .xlsx for the synthetic trial. Compare the literal keys and LibreOffice recalculation with independent hand counts. Verify native Excel separately under Q-01. Revisit the choice if identity is lost or rules must be copied.
     when: Before relying on the first worksheet comparison.
   - from: doc:docs/TWO_GAUGES.md#try-to-break-the-answer
     condition: Exercise 1 supplies the independent Inlet W1 and Outlet W2 orders. Compare the two installation rows both ways despite their unchanged 1,200 USD total.

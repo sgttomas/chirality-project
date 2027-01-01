@@ -44,10 +44,9 @@ and the [software structure](execution/PRODUCT_STRUCTURE.md). The
 check its inputs and run the development checks.
 
 Two sites each need a 600 USD installation. Swap their order numbers.
-The total is still 1,200 USD. The [first worksheet exercise](execution/_Decomposition/DECOMPOSITION.md#first-use)
-asks how to find the error. Inspect the [independent examples](tests/assignments/two_sites.json)
-or run `python3 -B tests/assignments/test_two_sites.py -v` to check the
-expected counts in both directions.
+The total is still 1,200 USD. [Try the Excel workbook](docs/DEVELOPMENT.md#try-the-two-site-workbook)
+to see which site was assigned the wrong order. Correct the entries,
+then duplicate a row to see why the comparison needs both directions.
 
 The [App build trial](edition/README.md) exercises a sample addition to
 the engineering guide in a disposable copy. It leaves the installed
