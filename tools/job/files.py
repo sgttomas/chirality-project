@@ -22,6 +22,8 @@ def _descend(fd, parts):
     for part in parts:
         try:
             child = os.open(part, _DIRECTORY, dir_fd=fd)
+        except NotADirectoryError as error:
+            raise ValueError(f"Expected an ordinary folder, without links: {part!r}") from error
         finally:
             os.close(fd)
         fd = child
@@ -94,7 +96,7 @@ class Root:
             return "directory"
         if _regular(info):
             return "file"
-        raise ValueError(f"Linked or special job entry: {path!r}")
+        raise ValueError(f"Expected a regular file or folder without symbolic or hard links: {path!r}")
 
     def read(self, path: str) -> bytes:
         with self._parent(path) as (parent, name):

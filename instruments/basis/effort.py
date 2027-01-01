@@ -2,16 +2,12 @@
 
 from openpyxl.worksheet.datavalidation import DataValidation
 
-from instruments.basis.labels import name_cell
+from instruments.basis.labels import name_cell, nonblank_text
 
 
 def number(ref):
     # Calc can count logical values as numbers. Use General format on numeric inputs.
     return f"AND(ISNUMBER({ref}),NOT(ISLOGICAL({ref})),{ref}>=0)"
-
-
-def text(ref):
-    return f'AND(ISTEXT({ref}),LEN(TRIM(CLEAN(SUBSTITUTE({ref},CHAR(160)," "))))>0)'
 
 
 def choices(sheet, address, items):
@@ -35,7 +31,7 @@ def bind_basis(sheet, rows):
         choices(sheet, address, "current,missing,stale,ambiguous")
     choices(sheet, "J10", "ABSENT,UNKNOWN")
 
-    context = ",".join(text(field) for field in ("Job", "Case", "SourceRevision", "Estimator", "Basis"))
+    context = ",".join(nonblank_text(field) for field in ("Job", "Case", "SourceRevision", "Estimator", "Basis"))
     sheet["D10"] = (f'=IFERROR(IF(AND({context},EXACT(BasisVersion,"IF-07 v1"),'
                     'EXACT(EffortSupport,"current")),"VALUE","UNKNOWN"),"UNKNOWN")')
     sheet["H10"] = ('=IFERROR(IF(AND(EffortState="VALUE",EXACT(RateSupport,"current"),'
@@ -58,8 +54,8 @@ def inputs(sheet, row):
     work, unit, quantity, hours, allowance, rate = names
     checks = [
         ('EffortState="VALUE"', "Check basis"),
-        (text(work), "Enter scope"),
-        (text(unit), "Enter unit"),
+        (nonblank_text(work), "Enter scope"),
+        (nonblank_text(unit), "Enter unit"),
         (number(quantity), "Check quantity"),
         (number(hours), "Check hours / unit"),
         (number(allowance), "Check extra hours"),

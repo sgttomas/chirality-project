@@ -5,6 +5,9 @@ import json
 from pathlib import PurePosixPath
 
 
+ENTRY_FILES = {"agents.md", "agents.override.md", "claude.md", "gemini.md", "init-prompt.md"}
+
+
 def fingerprint(data):
     return sha256(data).hexdigest()
 
@@ -32,9 +35,14 @@ def new_file(root, plan, name, data):
     if (path.is_absolute() or path.as_posix() != name or not data
             or any(part.startswith(".") for part in path.parts)
             or path.suffix.lower() not in {".md", ".txt", ".csv", ".yaml", ".xlsx"}
-            or path.name.casefold() in {"agents.md", "claude.md"}
+            or path.name.casefold() in ENTRY_FILES
             or any(part.casefold() in {"skills", "tools", "workflows"} for part in path.parts)):
         raise ValueError("Use a new job document or workbook with nonempty contents.")
+    if path.suffix.lower() != ".xlsx":
+        try:
+            data.decode("utf-8")
+        except UnicodeDecodeError as error:
+            raise ValueError(f"Expected UTF-8 text for {name}") from error
     if root.kind(name) != "missing":
         raise ValueError(f"Destination occupied: {name}")
     for parent in reversed(path.parents):
@@ -53,7 +61,8 @@ def perform(root, plan, args, data, created):
     if not args.authorised or not args.unwatched:
         raise ValueError("Confirm current authority, recipients, material and an unwatched destination.")
     if key != args.apply:
-        raise ValueError("Request or inputs changed. Check the current preview before proceeding.")
+        raise ValueError("Request or inputs changed. Compare the job, paths, recipient and file "
+                         "fingerprints with a fresh preview before proceeding.")
     for name in plan["new_folders"]:
         root.mkdir(name)
         created.append(name + "/")

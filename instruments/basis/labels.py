@@ -17,6 +17,14 @@ def name_cell(wb, name, cell):
     wb.defined_names.add(DefinedName(name, attr_text=address))
 
 
+def nonblank_text(ref):
+    # CHAR(160) varies by platform. Use literal nonbreaking spaces only for the presence test.
+    cleaned = f'CLEAN({ref})'
+    for space in ("\u00a0", "\u2007", "\u202f"):
+        cleaned = f'SUBSTITUTE({cleaned},"{space}"," ")'
+    return f'AND(ISTEXT({ref}),LEN(TRIM({cleaned}))>0)'
+
+
 def _dropdown(sheet, cells, choices):
     rule = DataValidation(type="list", formula1=f'"{choices}"', showErrorMessage=True)
     rule.error = "Select a value from the list."

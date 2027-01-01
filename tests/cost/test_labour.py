@@ -96,6 +96,18 @@ class LabourEstimate(unittest.TestCase):
             trial("lost_formula", {**line(15, "Review", "job", 1, 3, 1, 90), "I15": None},
                   {"B5": 12, "C5": 600, "F5": "OPEN", "I5": "1 priced   /   1 open",
                    "J15": "Restore formula"})
+            trial("lost_warning", {**line(15, "Review", "job", 1, 8, 0, None), "J15": None},
+                  {"B5": 16, "C5": 600, "F5": "OPEN", "I5": "1 priced   /   1 open",
+                   "I15": "UNKNOWN"})
+            trial("overwritten_hours", {"H14": 10},
+                  {"H2": "EDITED EXAMPLE   /   RECHECK BASIS"})
+            trial("space_in_job", {"B8": "\u00a0"}, {**missing, "D10": "UNKNOWN", "H10": "UNKNOWN"})
+            trial("space_in_source", {"F8": "\u2007\u202f"}, {**missing, "D10": "UNKNOWN"})
+            trial("space_in_scope", line(15, "\u00a0", "gauge", 1, 8, 0, 75),
+                  {"B5": 8, "C5": 600, "F5": "OPEN", "I5": "1 priced   /   1 open",
+                   "H15": "UNKNOWN", "I15": "UNKNOWN", "J15": "Enter scope"})
+            trial("space_in_unit", {"C14": " \t\u00a0 "}, {**missing, "J14": "Enter unit"})
+            trial("text_with_space", {"B8": "Two\u00a0gauges", "B14": "Inlet\u00a0design"}, design)
             trial("other_work", {"B14": "Hand over data", "C14": "job"},
                   {**design, "H2": "EDITED EXAMPLE   /   RECHECK BASIS"})
             trial("purchase", {"J10": "UNKNOWN"}, {**design, "F5": "OPEN"})
@@ -139,6 +151,8 @@ class LabourEstimate(unittest.TestCase):
             edit(original, hours, {"E14": 10})
             edit(original, rate, {"G14": 80})
             edit(saved / "missing-rate.xlsx", restore, {"G14": 75})
+            blank_job = folder / "blank-job-reopened.xlsx"
+            edit(original, blank_job, {"B8": "\u00a0"})
             filled = folder / "filled.xlsx"
             edit(saved / starter.name, filled, {
                 "B8": "Test job", "C8": "Option A", "F8": "Notes · A1", "I8": "Team",
@@ -147,7 +161,8 @@ class LabourEstimate(unittest.TestCase):
                 **line(15, "Review", "set", 1, 1, 0, 120),
             })
             replay = folder / "replay"
-            calculate(folder, [hours, rate, restore, original, filled], replay)
+            calculate(folder, [hours, rate, restore, original, filled, blank_job], replay)
+            self.check_results(replay / blank_job.name, {**missing, "D10": "UNKNOWN"})
             self.check_results(replay / filled.name, {"B5": 6, "I14": 400, "I15": 120, "F5": 520})
             self.check_results(replay / hours.name, {"B5": 10, "F5": 750})
             self.check_results(replay / rate.name, {"B5": 8, "F5": 640})

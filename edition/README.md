@@ -32,7 +32,7 @@ LIBRARY_SOURCE="$CHIRALITY_LIBRARY" node edition/trial.mjs
 The [recipe](trial.mjs) exports the selected App commit, checks its
 pins and runs `npm run direct`. The build downloads locked dependencies
 without install hooks. A temporary copy of App’s frontend driver runs
-`--check --full`. It adds the sample after App exports the web sources,
+`--check --full`. It adds the bid question after App exports the web sources,
 uses the archive selection in place of checkout HEAD and inspects the
 pair before App’s final verification. It compares the staged HTML with
 the direct build byte for byte and points the browser test’s `dist`
@@ -48,5 +48,6 @@ Before changing the selection, compare App’s guide, build steps, tests,
 pins and locks with the previous revision. Recheck any changed insertion
 point and run both commands again.
 
-This early trial leaves the bid example, retained build identity,
-independent verification and desktop trials open.
+The trial checks the bid text in the web build. Trying the exchange
+with a practitioner, establishing the identity of a retained build,
+independent verification and installed desktop trials remain open.

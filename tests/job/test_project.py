@@ -78,6 +78,16 @@ class StartProject(unittest.TestCase):
         companion.unlink()
         self.assertIn("contract.md", self.command("methods", refuse=True))
 
+    def test_packer_refuses_an_existing_archive_before_building(self):
+        destination = self.job.parent / "Prior.zip"
+        destination.write_bytes(b"prior version")
+        result = subprocess.run([sys.executable, "-B", "tools/pack_project.py", destination],
+                                cwd=ROOT, capture_output=True, timeout=30)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn(b"already exists", result.stderr)
+        self.assertEqual(result.stdout, b"")
+        self.assertEqual(destination.read_bytes(), b"prior version")
+
     def test_two_drafts_one_requested_save(self):
         old = files(self.job)
         blank = load_workbook(self.kit / "Labour.xlsx", data_only=True)["Labour"]
@@ -120,8 +130,11 @@ class StartProject(unittest.TestCase):
         old = files(self.job)
         self.command(*save, *args, data=data, refuse=True)
         for name in ("../escape.md", ".git/config.md", "skills/method.md",
-                     "workflows/draft.yaml", "AGENTS.md", "Elsewhere/CLAUDE.md"):
+                     "workflows/draft.yaml", "AGENTS.md", "Elsewhere/CLAUDE.md",
+                     "GEMINI.md", "Agents.Override.md", "init-prompt.md"):
             self.command("save", self.job, name, *RECIPIENT, data=data, refuse=True)
+        error = self.command("save", self.job, "Brief 2.md", *RECIPIENT, data=b"\xff", refuse=True)
+        self.assertIn("UTF-8", error)
         self.assertEqual(files(self.job), old)
 
     def test_start_an_empty_job_and_reopen_in_a_fresh_process(self):

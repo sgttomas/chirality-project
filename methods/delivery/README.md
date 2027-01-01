@@ -13,10 +13,9 @@ Library, tools and examples live outside your job.
 Look for 600 USD for Inlet design. The two-site allowance of 1,200 USD
 assumes equal effort. A late drawing alone moves work to day 3.
 Now say the mounting detail differs. The team needs a new allowance
-for Outlet. The Inlet estimate should still stand. Open the
-[design plan](Two%20gauges/execution/PKG-02/DEL-02-01/Work/Design-plan.md)
-and [workbook](Two%20gauges/execution/PKG-02/DEL-02-01/Work/Inlet.xlsx)
-to check the answer.
+for Outlet. The Inlet estimate should still stand. In **Two gauges**,
+open `Design-plan.md` and `Inlet.xlsx` in
+`execution/PKG-02/DEL-02-01/Work/` to check the answer.
 
 **Begin your own job.** Copy **New project** to your working location
 and name the copy for the job. It contains only reading instructions.
@@ -36,19 +35,24 @@ files and previews. Ask for a specific file when you want to keep it.
 Recover decisions from saved records on return. Unsaved conversation
 alone won't let a new participant recover the work.
 
-**Try an estimate.** Open a copy of [Labour.xlsx](Labour.xlsx).
+**Try an estimate.** Open a copy of `Labour.xlsx` from the extracted kit.
 Fill in the blue fields for one case, check the effort and rate sources
 and recalculate. Enter zero for no extra hours. A blank rate should
 leave the hours available and the cost open. This starter handles up
 to ten direct labour lines in USD. Use a separate case for a change.
+Edit only the blue cells. If a formula is lost, reopen a clean copy.
 The sheet does not refresh your records or calculate a selling price.
 
 ## For the agent handling the job
 
 Use the commands below only on a trusted local copy. The practitioner
 can work in conversation and ordinary files without running them.
-The helper needs Python 3.10+ with PyYAML on a POSIX system. The supplied
-Library methods may also use Git and zsh. Use absolute physical paths.
+The helper needs Python 3.10+ with PyYAML on a POSIX system.
+Check with `python3 -IB -c 'import yaml'`. Isolated mode ignores user
+site packages. Use an interpreter or virtual environment that provides
+PyYAML. The supplied Library methods may also use Git and zsh. Use
+absolute physical paths and single-link files. A hard-linked checkout
+needs a separate ordinary copy.
 Here `KIT` is the extracted folder with this README and `JOB` is the
 chosen job. Keep the two separate. This example starts in the kit folder.
 
@@ -80,7 +84,9 @@ printf '%s\n' 'Trial only. Check Outlet access before booking.' |
 ```
 
 The preview lists every missing parent it would create. Use only
-permitted Markdown, text, CSV, YAML or XLSX documents. Keep original
+permitted UTF-8 documents (Markdown, text, CSV or YAML) or XLSX workbooks.
+Keep host instructions and automatically loaded files out of this
+route even if their names happen to be accepted. Keep original
 records intact. Save a separate revision if requested. A copy cannot
 change which working source is current.
 
@@ -109,4 +115,6 @@ Work with one writer at a time. Inspect the effect report and actual
 files, especially after interruption. Creation is exclusive, without
 overwrite or batch rollback. Repeating preparation restores empty folders
 after checkout. It cannot recover missing files. Check for those separately.
+If one contribution is missing its scope or declaration, use `--select`
+to prepare just the agreed contributions that have both records.
 No command installs a frontend, runs a workflow or changes host access.

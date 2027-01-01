@@ -90,6 +90,10 @@ def prepare_trials(folder):
     edit("duplicate_order", {"B17": "Inlet", "C17": "W1"}, report(1200, "open"))
     edit("blank_key", {"C11": None}, report(1200, "open"))
     edit("blank_unit", {"E10": " "}, {"H16": "open", "H10": "open", "E5": "open"})
+    edit("space_key", {"C10": "\u00a0", "C16": "\u00a0"}, report(1200, "open"))
+    edit("space_unit", {"E10": "\u00a0", "E16": "\u00a0"}, invalid)
+    edit("different_space", {"C10": "W\u00a01", "C16": "W 1"},
+         report(1200, "unmatched", [0, 1], [0, 1]))
     edit("blank_revision", {"OrderSourceRevision": None}, report(1200, "open", order="UNKNOWN"))
     edit("old_order", {"OrderSourceRevision": "O1"}, report(1200, "open", order="UNKNOWN"))
     edit("old_estimate", {"EstimateSourceRevision": "P0"},

@@ -91,7 +91,8 @@ def lines(sheet, example):
 
 
 def summary(sheet):
-    open_lines = '(COUNTIF(J14:J23,"?*")-COUNT(I14:I23))'
+    entered = ",".join(f"--(COUNTA(B{row}:G{row})>0)" for row in ROWS)
+    open_lines = f"(SUM({entered})-COUNT(I14:I23))"
     cards = (
         ("B", "Supported hours", "SupportedHours",
          '=IF(COUNT(H14:H23),SUM(H14:H23),"—")'),
@@ -121,7 +122,7 @@ def sample_title(sheet):
     checks = [f'EXACT({ref},"{sheet[ref].value}")' for ref in original]
     checks += [f'{ref}={sheet[ref].value}' for ref in ("D14", "E14", "F14", "G14")]
     return (f'=IF(IFERROR(AND({",".join(checks)},COUNTA(D14:G23)=4,COUNTA(B15:C23)=0,'
-            'ISNUMBER(ScopeCost)),FALSE()),"FICTIONAL EXAMPLE","EDITED EXAMPLE   /   RECHECK BASIS")')
+            'SupportedHours=8,ScopeCost=600),FALSE()),"FICTIONAL EXAMPLE","EDITED EXAMPLE   /   RECHECK BASIS")')
 
 
 def workbook(example=False):

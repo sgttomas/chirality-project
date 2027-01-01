@@ -68,6 +68,8 @@ def pack(library, destination):
     verify_library(library)
     if destination.suffix.lower() != ".zip" or destination.resolve().is_relative_to(ROOT):
         raise ValueError("Use a new .zip path outside the Project source tree")
+    if os.path.lexists(destination):
+        raise FileExistsError(f"Destination already exists: {destination}")
     with TemporaryDirectory() as scratch:
         work = Path(scratch).resolve()
         output = estimates(work)
