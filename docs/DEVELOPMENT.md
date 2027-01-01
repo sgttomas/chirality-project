@@ -93,9 +93,10 @@ evidence, and the meaning of reciprocal needs directly.
 
 ### Reading the phase findings
 
-The phase in the register describes the first planned examination.
-Some of the same people need later results for the
-[combined trials](../execution/_Decomposition/DECOMPOSITION.md#who-checks-the-combined-result).
+The [examination plan](../execution/_Decomposition/DECOMPOSITION.md#inputs-and-checks)
+defines the phase as “the earliest planned point for the full examination”.
+Run each stage when its inputs are ready. A lead may need later results
+for a [combined trial](../execution/_Decomposition/DECOMPOSITION.md#who-checks-the-combined-result).
 Declare each use at its consumer, even if another person assembles the
 example. A later input has `gating: false` and a `when` starting with
 `Combined OBJ-nnn` followed by its trigger. It remains necessary for
@@ -111,15 +112,21 @@ python3 -B "$CHIRALITY_LIBRARY/tools/validation/validate_setup_crosschecks.py" \
   execution --main-document execution/_Decomposition/DECOMPOSITION.md --strict
 ```
 
-The Project check prints those findings. It checks all 52 named local
-input pairs and derives six later pairs from the agreed objective trials
-and the setup handoff, including those in cycles. For each later pair
-it requires the direct declaration, timing, objective and a verification
-entry citing that objective and supplier. Only an XSU-004 at that exact
-input can be explained this way. Missing required pairs, unexpected
-later inputs, other findings and skipped checks fail the comparison.
-Inspect the conditions
-and evidence before relying on any input.
+The Project check prints those findings. It checks that all 52 local
+input pairs named in the examination plan have direct declarations.
+It also derives six later pairs from the combined trials and the setup
+handoff, including pairs in cycles. For each later pair it checks the
+direct declaration, `gating: false`, the objective prefix in `when` and
+a verification entry citing the objective and supplier. Only an XSU-004
+at that exact input can be explained this way. Missing required pairs,
+unexpected later inputs, other findings and skipped checks fail the
+comparison.
+
+Read the conditions and triggers yourself. A correct prefix can still
+introduce a wrong trigger. For example, the evidence lead needs both
+forecast cases before testing the handover on a second machine. Inspect
+combined uses of same-phase or earlier work separately. The check does
+not establish their coverage or decide when an input is fit for use.
 
 ### Limits and review
 
