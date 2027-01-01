@@ -1,0 +1,27 @@
+DeliverableID,PackageID,ContextEnvelope,Risk,RecommendedAction,Notes
+DEL-01-01,PKG-01,M,A cached value can appear current.,Vary meaning and revision at equal value. Check which answers lose support.,One source-to-answer decision including unknowns
+DEL-01-02,PKG-01,M,A copy could imply a delegation.,Contrast the same practice with different certification requirements.,One reusable description and its job-specific exceptions
+DEL-01-03,PKG-01,S,A quoted range may follow the wrong case.,Switch case while the reply is pending. Inspect the actual file effects.,One exchange using existing previews and a supplied calculation
+DEL-01-04,PKG-01,M,A rule change could be mistaken for a refreshed input.,Compare fixed-rule and fixed-input variations. Preserve the original.,One case and a separately varied copy on an ordinary instrument
+DEL-02-01,PKG-02,M,Equal totals conceal swapped orders or an unfunded split.,Compare independent evidence in both directions. Distinguish unknown from zero.,One comparison of two selected populations and their portions
+DEL-02-02,PKG-02,M,An intervening edit or occupied path could be lost.,Test on disposable files. Leave uncertain writes open and return a proposal.,One local operation on an identified file with recoverable inputs
+DEL-02-03,PKG-02,M,An archived namesake can displace a live need before filtering.,Exercise matching and distinct archived IDs and restore empty folders without recreating lost work.,One selected tree and its current membership rules
+DEL-02-04,PKG-02,M,One finished issue could close continuing work.,Vary the issued result while keeping the responsibility fixed.,One scoped correspondence using the existing match operation
+DEL-02-05,PKG-02,M,A new reading may be taken as permission.,Reorder uses and withdraw only the final-use evidence.,"One recipient, multiple uses and their evidence"
+DEL-02-06,PKG-02,M,A namesake or replay can hide a stale choice.,Use a missing companion and a changed source. Inspect which text was selected.,One job's chosen origins and local overrides without execution
+DEL-03-01,PKG-03,S,A day rate can be read as hourly.,Compare units and a missing rate against a hand calculation.,One direct labour rule
+DEL-03-02,PKG-03,M,Two bookings may double an order.,Reverse a split and withhold line evidence.,One obligation with split and unsplit terms
+DEL-03-03,PKG-03,M,Idle days or remobilisation may be counted twice.,Change access with terms fixed and then change terms on identical bookings.,One duration charge on explicit dates
+DEL-04-01,PKG-04,M,A missing prerequisite can look like an immediate start.,Withhold a release and introduce a cycle.,One calendar and a dated precedence network before levelling
+DEL-04-02,PKG-04,M,A feasible-looking finish may double book the kit.,Check daily demand and the reason for each shift.,One resource-constrained plan with explicit priority
+DEL-04-03,PKG-04,S,A changed priority could masquerade as added capacity.,Hold first one control and then the other fixed.,One comparison of specified alternatives
+DEL-05-01,PKG-05,M,Equal hours could conceal a removed promise.,Rebuild scope both ways and remove separate approval evidence.,One issue pair and the evidence for each position
+DEL-05-02,PKG-05,M,An unconfirmed or repeated order could move the budget.,Interrupt with an unrelated note and present duplicate confirmations.,One read-only budget comparison using the responsible system's evidence
+DEL-05-03,PKG-05,M,A correct total can hide the wrong incurred amount.,"Replace an accrual with its invoice, then remove the line split and evidence.",One reporting cut and matched order items
+DEL-05-04,PKG-05,M,Recalculating can silently move a commitment.,Change the access notice alone and compare separately with confirmed decisions.,One change on existing dated inputs using the same calculations
+DEL-06-01,PKG-06,M,A hand edit in upstream source can vanish on update.,Repeat on a second selection and inspect the staged delta and recorded versions.,One selected source and isolated hosted output
+DEL-06-02,PKG-06,S,The test may open another copy.,Locate by output inventory. Take T3 and network out of the trial.,One companion file from the same selected source
+DEL-06-03,PKG-06,M,A matching filename may conceal an incompatible or changed build.,"Change inventory, desktop identity and version separately before any load.",One preselection verification with no installation path
+DEL-06-04,PKG-06,M,Returning to the previous file alone might not restore Project.,Reserve compatible hosts and compare the original files after both trials.,Two restoration cases on isolated matching desktops
+DEL-06-05,PKG-06,M,Agreement of new builds may hide a regression.,Drop an earlier capability and its upstream check. Replay the retained task.,One comparative task suite over identified outputs
+DEL-06-06,PKG-06,M,A new bundled edition could silently change a job's basis.,Compare the job method and issue before and after a separate compatible update.,One change of combination using recorded task results
