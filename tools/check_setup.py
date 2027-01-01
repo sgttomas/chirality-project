@@ -1,7 +1,8 @@
-"""Check Chirality Project's software setup against its selected Library."""
+"""Check the development environment and run its fast trials, or query the selected Library."""
 
 import argparse
 import csv
+from fnmatch import fnmatchcase
 import hashlib
 import os
 from pathlib import Path
@@ -131,14 +132,50 @@ def module_roots(document, reader):
 
 def check_paths(paths, roots):
     outside = {"AGENTS.md", "CLAUDE.md", "README.md", "init-prompt.md",
-               "tools/check_setup.py", "tools/test_setup.py",
+               "tools/check_setup.py", "tools/test_setup.py", "tools/check_edition.mjs",
+               ".github/workflows/checks.yml",
                "skills/README.md", "workflows/README.md"}
+    product = {}
     for path in paths:
-        shared = path.as_posix() in outside or path.parts[0] in {"docs", "execution"}
+        shared = path.as_posix() in outside or path.parts[0] in {"docs", "execution", "tests"}
         owners = [key for folder, key in roots.items() if path.is_relative_to(folder)]
         require(int(shared) + len(owners) == 1, f"Ambiguous or unallocated path: {path}")
         if owners:
-            raise ValueError(f"{path} enters {owners[0]}: add native product checks before relying on setup")
+            require(owners[0] in {"MOD-12"}, f"{path} enters {owners[0]}: add native product checks")
+            product[path] = owners[0]
+    return product
+
+
+def check_bindings(files, product, docs, allocation):
+    sources, tests = set(), set()
+    for key, doc in docs.items():
+        for field, covered in (("code_paths", sources), ("checks", tests)):
+            for reference in doc.get(field, []):
+                pattern = reference.split("::")[0].split("#")[0]
+                matches = {p for p in files if fnmatchcase(p.as_posix(), pattern)}
+                require(matches, f"{key} has a missing {field} reference: {reference}")
+                if field == "code_paths":
+                    for path in matches:
+                        require(product.get(path) in allocation[key],
+                                f"{key} is not allocated {path}")
+                covered.update(matches)
+        require(not doc.get("code_paths") or doc.get("checks"), f"No checks declared at {key}")
+    missing = (product.keys() - sources) | {p for p in files if p.parts[0] == "tests" and p not in tests}
+    require(not missing, f"Source or test missing from a declaration: {sorted(missing)}")
+
+
+def check_trials(product, files):
+    inputs = sorted(path for path, owner in product.items() if owner == "MOD-12")
+    print(run("node", "--experimental-vm-modules", "tools/check_edition.mjs", *inputs).strip())
+    tests = {p for p in files if p.parts[0] == "tests"}
+    python = sorted(p for p in tests if p.match("test_*.py"))
+    node = sorted(p for p in tests if p.match("*.test.mjs"))
+    require(Path("tests/assignments/test_two_sites.py") in python, "Missing assignment check")
+    require(Path("tests/edition/trial.test.mjs") in node, "Missing composition check")
+    print("Fast checks on every change:", *python, *node, flush=True)
+    for test in python:
+        subprocess.run([sys.executable, "-B", test, "-v"], cwd=ROOT, check=True)
+    subprocess.run(["node", "--test", *node], cwd=ROOT, check=True)
 
 
 def examination_plan(design, reader, phases):
@@ -223,8 +260,10 @@ def check_setup(library):
     structure = STRUCTURE.read_text(encoding="utf8")
     design = DESIGN.read_text(encoding="utf8")
     structure_check(design, structure)
-    check_paths(files, module_roots(structure, registers))
+    product = check_paths(files, module_roots(structure, registers))
     validation = library / "tools" / "validation"
+    run(sys.executable, "-B", validation / "validate_ci_warrants.py", "--repo", ROOT,
+        ".github/workflows/checks.yml")
     run(sys.executable, "-B", validation / "check_execution_boundary.py", "--root", ROOT)
     run(sys.executable, "-B", validation / "validate_python_comments.py", "--paths",
         *(p for p in files if p.suffix == ".py"))
@@ -248,6 +287,10 @@ def check_setup(library):
     run(sys.executable, "-B", scope_tools / "check_boundary_owner_resolution.py", EXECUTION)
     docs, errors = cli.load(ROOT, ROOT)
     require(not errors and docs.keys() == paths.keys(), f"Incomplete query: {errors}")
+    allocations, _ = registers.read_blocks(registers.read_section(structure, "Allocation"))
+    modules = {row["cells"][0]: set(re.findall(r"MOD-\d+", row["cells"][2]))
+               for row in allocations if row["cells"][0] in docs}
+    check_bindings(files, product, docs, modules)
     needs = cli.needs(docs, ROOT)
     for need in needs:
         if need["from"].startswith(("DEL-", "doc:")):
@@ -257,6 +300,7 @@ def check_setup(library):
     scopes = {key: (folder / "ScopeOfWork.md").read_text(encoding="utf8") for key, folder in paths.items()}
     staged = check_examinations(needs, phases, local, later, scopes)
     check_findings(crosscheck, staged)
+    check_trials(product, files)
     print(f"{len(local)} local and {len(staged)} later examination pairs checked. "
           f"Library phase findings: {crosscheck['error_count']}.")
     print(f"{len(paths)} scopes and declarations, {len(needs)} inputs, "
@@ -293,5 +337,5 @@ def main():
 if __name__ == "__main__":
     try:
         main()
-    except (OSError, ValueError, KeyError, ImportError, tarfile.TarError) as exc:
+    except (OSError, ValueError, KeyError, ImportError, tarfile.TarError, subprocess.CalledProcessError) as exc:
         sys.exit(f"Setup check failed: {exc}")

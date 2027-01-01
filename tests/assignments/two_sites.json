@@ -1,0 +1,63 @@
+{
+  "columns": ["site", "order", "quantity", "unit", "usd"],
+  "estimate_basis": "P1",
+  "order_revision": "O2",
+  "orders": [["Inlet", "W1", 8, "h", 600], ["Outlet", "W2", 8, "h", 600]],
+  "cases": {
+    "correct": {
+      "estimate": [["Inlet", "W1", 8, "h", 600], ["Outlet", "W2", 8, "h", 600]],
+      "order_support": "current",
+      "expect": {"usd": 1200, "per_estimate_key": [1, 1], "per_order_key": [1, 1], "finding": "matched"}
+    },
+    "swapped": {
+      "estimate": [["Inlet", "W2", 8, "h", 600], ["Outlet", "W1", 8, "h", 600]],
+      "order_support": "current",
+      "expect": {"usd": 1200, "per_estimate_key": [0, 0], "per_order_key": [0, 0], "finding": "unmatched"}
+    },
+    "reordered": {
+      "estimate": [["Outlet", "W2", 8, "h", 600], ["Inlet", "W1", 8, "h", 600]],
+      "order_support": "current",
+      "expect": {"usd": 1200, "per_estimate_key": [1, 1], "per_order_key": [1, 1], "finding": "matched"}
+    },
+    "duplicate_inlet": {
+      "estimate": [["Inlet", "W1", 8, "h", 600], ["Inlet", "W1", 8, "h", 600]],
+      "order_support": "current",
+      "expect": {"usd": 1200, "per_estimate_key": [1, 1], "per_order_key": [2, 0], "finding": "duplicate Inlet, missing Outlet"}
+    },
+    "case": {
+      "estimate": [["Inlet", "w1", 8, "h", 600], ["Outlet", "W2", 8, "h", 600]],
+      "order_support": "current",
+      "expect": {"usd": 1200, "per_estimate_key": [0, 1], "per_order_key": [0, 1], "finding": "unmatched"}
+    },
+    "wildcard": {
+      "estimate": [["Inlet", "W*", 8, "h", 600], ["Outlet", "W2", 8, "h", 600]],
+      "order_support": "current",
+      "expect": {"usd": 1200, "per_estimate_key": [0, 1], "per_order_key": [0, 1], "finding": "unmatched"}
+    },
+    "wrong_unit": {
+      "estimate": [["Inlet", "W1", 8, "days", 600], ["Outlet", "W2", 8, "h", 600]],
+      "order_support": "current",
+      "expect": {"usd": 1200, "per_estimate_key": [1, 1], "per_order_key": [1, 1], "finding": "unit mismatch"}
+    },
+    "unequal_portions": {
+      "estimate": [["Inlet", "W1", 8, "h", 700], ["Outlet", "W2", 8, "h", 500]],
+      "order_support": "current",
+      "expect": {"usd": 1200, "per_estimate_key": [1, 1], "per_order_key": [1, 1], "finding": "amount mismatch"}
+    },
+    "missing": {
+      "estimate": [["Inlet", "W1", 8, "h", 600], ["Outlet", "W2", 8, "h", 600]],
+      "order_support": "missing",
+      "expect": {"usd": 1200, "per_estimate_key": null, "per_order_key": null, "finding": "open"}
+    },
+    "stale": {
+      "estimate": [["Inlet", "W1", 8, "h", 600], ["Outlet", "W2", 8, "h", 600]],
+      "order_support": "stale",
+      "expect": {"usd": 1200, "per_estimate_key": null, "per_order_key": null, "finding": "open"}
+    },
+    "ambiguous": {
+      "estimate": [["Inlet", "W1", 8, "h", 600], ["Outlet", "W2", 8, "h", 600]],
+      "order_support": "ambiguous",
+      "expect": {"usd": 1200, "per_estimate_key": null, "per_order_key": null, "finding": "open"}
+    }
+  }
+}

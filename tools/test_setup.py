@@ -1,5 +1,7 @@
 """Regression examples for the setup checks that complement the Library."""
 
+import os
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
@@ -51,6 +53,42 @@ class SetupChecks(unittest.TestCase):
             setup.check_paths([Path("tools/new.py")], roots)
         with self.assertRaisesRegex(ValueError, "native product checks"):
             setup.check_paths([Path("tools/verify/new.py")], roots)
+
+    def test_product_source_needs_an_allocated_consumer_and_a_real_check(self):
+        key = "DEL-06-01"
+        source = Path("edition/compose.mjs")
+        test = Path("tests/edition/test.mjs")
+        paths = [source, test]
+        product = setup.check_paths(paths, {Path("edition"): "MOD-12"})
+        doc = {"code_paths": [str(source)], "checks": [str(test)]}
+        allocation = {key: {"MOD-12"}}
+        setup.check_bindings(paths, product, {key: doc}, allocation)
+        with self.assertRaisesRegex(ValueError, "not allocated"):
+            setup.check_bindings(paths, product, {key: doc}, {key: {"MOD-04"}})
+        with self.assertRaisesRegex(ValueError, "missing checks reference"):
+            setup.check_bindings([source], product, {key: doc}, allocation)
+        with self.assertRaisesRegex(ValueError, "No checks"):
+            setup.check_bindings(paths, product, {key: dict(doc, checks=[])}, allocation)
+        with self.assertRaisesRegex(ValueError, "missing from a declaration"):
+            setup.check_bindings(paths, product, {}, allocation)
+
+    def test_edition_cannot_import_an_unrelated_module(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            entry = root / "edition/trial.mjs"
+            entry.parent.mkdir()
+            selection = root / "edition/selection.json"
+            selection.write_text('{"app": "' + 'a' * 40 + '"}')
+            (root / "unrelated.mjs").write_text("export default 1")
+            command = ["node", "--experimental-vm-modules", setup.ROOT / "tools/check_edition.mjs",
+                       entry, selection]
+            env = {**os.environ, "APP_SOURCE": ""}
+            entry.write_text('import "node:fs"')
+            subprocess.run(command, cwd=root, env=env, capture_output=True, check=True)
+            entry.write_text('import "../unrelated.mjs"')
+            result = subprocess.run(command, cwd=root, env=env, capture_output=True, text=True)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("Import outside the edition", result.stderr)
 
     def test_assembly_cannot_stand_in_for_the_person_using_the_result(self):
         offer, booking, assembly = "DEL-05-01", "DEL-04-02", "DEL-06-06"

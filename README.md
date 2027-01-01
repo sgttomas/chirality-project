@@ -41,6 +41,14 @@ or check the [two-gauge calculations](docs/TWO_GAUGES.md).
 Start with the [accepted software decomposition](execution/_Decomposition/DECOMPOSITION.md)
 and the [software structure](execution/PRODUCT_STRUCTURE.md). The
 [development guide](docs/DEVELOPMENT.md) shows how to find a contribution,
-check its inputs and verify setup. The [first planned demonstration](execution/_Decomposition/DECOMPOSITION.md#first-use)
-asks whether two installation orders are assigned to the right sites
-even when the cost totals agree.
+check its inputs and run the development checks.
+
+Two sites each need a 600 USD installation. Swap their order numbers.
+The total is still 1,200 USD. The [first worksheet exercise](execution/_Decomposition/DECOMPOSITION.md#first-use)
+asks how to find the error. Inspect the [independent examples](tests/assignments/two_sites.json)
+or run `python3 -B tests/assignments/test_two_sites.py -v` to check the
+expected counts in both directions.
+
+The [App build trial](edition/README.md) exercises a sample addition to
+the engineering guide in a disposable copy. It leaves the installed
+desktop and the upstream sources alone.
