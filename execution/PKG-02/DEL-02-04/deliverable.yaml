@@ -1,0 +1,21 @@
+id: DEL-02-04
+name: Check a contribution
+needs:
+  - from: DEL-02-01
+    condition: Use the earlier MOD-05 assignment worksheet and IF-09 findings. Extend the same literal keys and portion checks to compare agreed scope with work in both directions. Repeat the assignment cases after the scope edit.
+    when: Before changing MOD-05 and when checking coverage.
+  - from: DEL-02-03
+    condition: IF-19 identifies the current scopes and declarations for the agreed selection. Keep ambiguity and missing work visible. Use selected records as evidence without invoking the file tool from the worksheet.
+    when: For the phase 3 comparison of agreed scope and current work.
+  - from: external:worksheet
+    condition: Use the authorised instrument chosen under Q-01 to recalculate the bidirectional comparison on selected records without copying the matching rules.
+    when: When repeating the assignment cases after a scope edit.
+  - from: doc:docs/PROJECT_ONTOLOGY.md#who-checks-that-the-engine-can-come-out
+    condition: Use M2, E4 and the brief to ask about clearance, the leads’ confirmation to establish the gap, and the agreed coordination and discipline scopes to assess duplicate responsibility.
+    when: When testing the generator assignments.
+  - from: doc:docs/PROJECT_ONTOLOGY.md#who-checks-that-the-engine-can-come-out
+    condition: Use the single Mechanical room model, Electrical route and project engineer’s clearance check to trace both uses after a changed lift envelope. Preserve the earlier issue basis.
+    when: When testing a revised input under the agreed coordination scope.
+  - from: doc:docs/PROJECT_ONTOLOGY.md#a-deliverable-can-continue-throughout-the-project
+    condition: Use schedule maintenance, the Friday issue and next update to test whether the same owner and scope survive both issues.
+    when: When comparing an update with a change of purpose.

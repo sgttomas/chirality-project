@@ -1,0 +1,22 @@
+id: DEL-01-03
+name: Answer a bid question
+needs:
+  - from: DEL-01-02
+    condition: Take the preceding MOD-11 contribution before adding the bid example. Use its IF-21 practice, unfamiliar record correction and permitted profile copy to compare the two organisations and recover the first bid. The edit order requires no profile to start a conversation.
+  - from: DEL-01-01
+    condition: Use IF-07 to trace the answer to the selected job, sources, method, case and trial premise. Recheck changed context before using a late return.
+  - from: DEL-03-01
+    condition: IF-12 provides a checked partial design cost and its hours, rate, units and limits for comparison with the brief. Missing installation scope and dates must remain open.
+  - from: DEL-02-02
+    condition: Use the IF-18 request and refusal rules to distinguish a requested file effect from two drafts and exercise the unavailable route locally.
+    when: Preparing the phase 3 example. Conversation alone needs no file operation.
+  - from: DEL-02-02
+    condition: Exercise IF-18 on approved copies with a stale target, refused authority and an authorised single case. Compare the effect report with the files and preserved originals.
+    when: Repeating OBJ-001 on the host.
+  - from: DEL-06-05
+    condition: Use the Project candidate and working hosted comparison with existing previews to repeat the bid exchange and inspect the requested case.
+    when: Combined OBJ-001 on the host after the local example. The local examination proceeds independently.
+    gating: false
+  - from: external:organisation
+    condition: Identify the approved copies, permitted recipients, target revisions, decision rights and recoverable operations under Q-02. Owner decisions on access, sharing and risk remain open.
+    when: Before exercising the guided write route on the host.

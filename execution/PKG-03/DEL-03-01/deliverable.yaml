@@ -1,0 +1,18 @@
+id: DEL-03-01
+name: Price an effort
+needs:
+  - from: DEL-01-01
+    condition: IF-07 supplies checked labels for the estimator's quantities, effort, allowances and rates. Preserve state, units, source, revision, case, method and recalculation evidence so a missing rate leaves the hours usable.
+    when: Pricing selected work, including the phase 2 partial estimate without bookings.
+  - from: doc:docs/TWO_GAUGES.md#what-survived-award
+    condition: Use R1 task hours and the hourly USD rate to check labour before hire. Select eight design hours separately for the question from the brief.
+    when: Checking the offer lines and the partial design answer.
+  - from: external:hand-calculation
+    condition: The estimating lead independently prices the selected hours, allowance and rounding examples. Check the units and identify cases that lack a usable rate before comparing with worksheet results.
+    when: Checking known answers and refusals.
+  - from: external:worksheet
+    condition: Practitioners and the owner select a compatible tool and confirm trial authority under Q-01. It must expose the labelled inputs and recalculate edited contributions with Project and agents closed.
+    when: Before the worksheet trial.
+  - from: external:engineering-leads
+    condition: Under Q-04 compare labour pricing, its explanations and checks with independent answers or a permitted reference on identical inputs and policies. Resolve discrepancies before reliance. The owner decides method changes and distribution subject to rights.
+    when: Before adapting or replacing an existing calculation.

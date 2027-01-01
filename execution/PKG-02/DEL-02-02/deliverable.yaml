@@ -1,0 +1,12 @@
+id: DEL-02-02
+name: Respect a file request
+needs:
+  - from: external:organisation
+    condition: Establish the requested operation, destination, revision, material, recipients, decision rights and recoverable action at effect. Under Q-02 the owner decides access, sharing and risk. If uncertain, keep to permitted examination or a proposal.
+    when: Before any guided file effect. Use disposable records with explicit trial authority for examination.
+  - from: doc:docs/PRD.md#how-a-result-earns-reliance
+    condition: Use P10 and P11 to distinguish draft, save and edit requests. Compare the agreed operation and resolved target at effect using two disposable revisions, a recovery copy, intervening edits and a separate disposable destination outside the trial job.
+    when: For the local operation, effect report and refusal cases.
+  - from: doc:docs/WORKING_TOGETHER.md#1-prepare-the-offer--p01p04
+    condition: The named bid drafts and request for all further edits in Work/ distinguish transfer from copying. Verify each destination against the agreed source and leave the last occupied.
+    when: When testing working source selection and recovery for OBJ-002.

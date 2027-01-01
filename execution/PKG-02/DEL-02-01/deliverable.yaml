@@ -1,0 +1,21 @@
+id: DEL-02-01
+name: Match assignments and amounts
+needs:
+  - from: DEL-01-01
+    condition: IF-07 supplies checked labelled ranges on both sides, with state, version, job, case, selection, units, owner, source revision, method, refresh and recalculation evidence. Resolve support before counting or attributing any portion.
+    when: For the phase 2 first use and every comparison of selected records.
+  - from: external:worksheet
+    condition: Use a compatible worksheet chosen and authorised under Q-01. Inspect literal keys and actual recalculated ranges against independent hand counts. Revisit the choice if identity is lost or rules must be copied.
+    when: Before relying on the first worksheet comparison.
+  - from: doc:docs/TWO_GAUGES.md#try-to-break-the-answer
+    condition: Exercise 1 supplies the independent Inlet W1 and Outlet W2 orders. Compare the two installation rows both ways despite their unchanged 1,200 USD total.
+    when: For the swapped, reordered and repeated assignment cases.
+  - from: doc:docs/TWO_GAUGES.md#what-survived-award
+    condition: R1 and P1 give one 16-hour design task and eight hours at each site. Use distinct local keys and test the correspondence with and without the stated reason for the split.
+    when: When checking attribution across groupings.
+  - from: doc:docs/TWO_GAUGES.md#try-to-break-the-answer
+    condition: Use the undivided order in exercise 6 as the reference for a sample invoice. Change only its key and keep unsupported shares unknown.
+    when: When checking the charge match separately from allocation.
+  - from: external:engineering-leads
+    condition: Under Q-04 use a permitted matched comparison or independent answers, resolve discrepancies and establish rights before reliance. Method changes and distribution remain owner decisions.
+    when: If adapting or replacing existing calculation behaviour.

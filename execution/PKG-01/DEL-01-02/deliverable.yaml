@@ -1,0 +1,17 @@
+id: DEL-01-02
+name: Describe and reuse a practice
+needs:
+  - from: DEL-01-01
+    condition: Use IF-07 to distinguish supplied practice, job evidence and assumptions by source and revision. Recover the first bid's basis after changing a profile or procedure and identify the uses affected by a correction.
+  - from: DEL-02-02
+    condition: IF-18 checks the requested destination, revision, authority and recipient, preserves the original and reports the actual copy. Compare its effect with the selected permitted material.
+    when: Copying a profile to a new identity or exercising the copy rules.
+  - from: external:organisation
+    condition: Identify permitted descriptions, references, recipients and recoverable operations for each organisation. Recheck applicability and access under Q-02 before using the copy. An appointment remains with its job.
+    when: Selecting material for reuse.
+  - from: doc:docs/PRD.md#what-to-preserve-and-how-to-examine-it
+    condition: Use the two organisations, changed procedure, external certifier and separate profile-only review edit to challenge independence of the copy and preservation of the first bid.
+    when: Comparing the original and copied practices at phase 2.
+  - from: doc:docs/ONBOARDING.md#where-does-an-additional-input-belong
+    condition: Use the generator card and the correction about which unit the sequence covers to distinguish practices from evidence and check every affected answer.
+    when: Trying the unfamiliar record with the practitioner.

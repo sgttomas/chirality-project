@@ -1,0 +1,21 @@
+id: DEL-04-01
+name: Explain dates from logic
+needs:
+  - from: DEL-01-01
+    condition: Reference IF-07 checked ranges for effort, durations and dates. The labels, states, units, case, source revision and recalculation evidence must support the selected use. A required unknown leaves dependent dates open.
+    when: Building or revisiting the logic network.
+  - from: DEL-02-05
+    condition: IF-10 identifies each affected activity, supplier, use, timing, condition, evidence and reason for waiting. Retain the distinction between expected release, undertaking, receipt, adequacy and permission.
+    when: Applying release conditions to the selected activities.
+  - from: external:engineer
+    condition: Identify the scoped work, supported effort and durations, one working calendar, predecessor links and release assumptions. Flag unresolved premises before relying on affected dates.
+    when: Dating a supplied plan.
+  - from: doc:docs/TWO_GAUGES.md#can-the-team-finish-on-time
+    condition: Use the eight-hour days, designs, site access, installation before test and handover after both tests. Remove site sequencing and resource limits for the hand calculation. Use a supplied Outlet booking separately to challenge the distinction from a logic date.
+    when: Phase 5 network and refusal checks, before finite bookings are needed.
+  - from: external:worksheet
+    condition: Practitioners and the owner choose the instrument and check authority under Q-01. It must support the selected labelled ranges and inspection of recalculated dates.
+    when: Exercising the network in the chosen worksheet.
+  - from: external:engineering-leads
+    condition: Under Q-04 examine the existing network calculation and checks against permitted references or independent answers with matching inputs and rules. Resolve discrepancies before reliance. Method changes and distribution remain owner decisions subject to rights.
+    when: Before adapting or replacing the network calculation.

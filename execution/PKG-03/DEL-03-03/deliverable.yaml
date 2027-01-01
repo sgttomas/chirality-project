@@ -1,0 +1,21 @@
+id: DEL-03-03
+name: Reprice a hire
+needs:
+  - from: DEL-03-02
+    condition: Extend the preceding MOD-07 edit with its reconciled IF-12 labour and purchase contributions. Keep the checked labels, IF-09 findings and limits on site shares when adding hire once. Pricing a span alone requires no purchase.
+    when: Before changing MOD-07 and when reconciling the charge to the full estimate.
+  - from: DEL-04-02
+    condition: IF-11 provides checked bookings for the selected case with release conditions, calendar, activity dates, kit use and idle days through the last test. Distinguish logic dates and unserved demand from booked work.
+    when: Applying the hire terms and repricing after a booking change.
+  - from: doc:docs/TWO_GAUGES.md
+    condition: P1 and the day 4 return give continuous hire at 100 USD per day from day 3 through the last test inclusive. Count the shared kit days by hand before and after the delay, including idle days and excluding handover.
+    when: Checking the effect of changed access at the same daily rate.
+  - from: doc:docs/TWO_GAUGES.md#try-to-break-the-answer
+    condition: Exercise 3 supplies the conditional alternative of four active days and a single remobilisation fee. Keep day 14 access and bookings fixed, then restore continuous hire.
+    when: Comparing terms on the same bookings.
+  - from: external:worksheet
+    condition: Use the compatible tool and trial authority agreed under Q-01. Check the actual ranges after recalculating each booking and hire case without Project or agents.
+    when: Before relying on the worksheet comparison.
+  - from: external:engineering-leads
+    condition: Under Q-04 compare affected calculations and checks with independent answers or a permitted reference on identical inputs and policies. Resolve discrepancies before reliance. The owner decides method changes and distribution subject to rights.
+    when: Before adapting or replacing existing costing behaviour.

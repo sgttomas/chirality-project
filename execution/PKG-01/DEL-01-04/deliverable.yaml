@@ -1,0 +1,25 @@
+id: DEL-01-04
+name: Reopen a calculation
+needs:
+  - from: DEL-01-01
+    condition: Take the preceding MOD-04 contribution before adding cases. Reference IF-07 checked ranges and preserve their version, states, source revisions, meaning and refresh and recalculation evidence through a change and restoration.
+  - from: external:worksheet
+    condition: Under Q-01 use the chosen, authorised ordinary instrument and an editable copy to check an eight-hour estimate, vary one premise at a time and recover the original.
+    when: Phase 2 local examination.
+  - from: doc:docs/TWO_GAUGES.md#what-survived-award
+    condition: Use the demonstration and handover with equal hours and cost to check that a change of meaning invalidates the affected reading even when the amount agrees.
+    when: Phase 2 local examination on supplied rows.
+  - from: DEL-02-06
+    condition: Compare the colleague's choice against the job's recorded IF-20 versions and companions for the Skill, tool and workflow. A namesake must not displace the selection or start a run.
+    when: Combined OBJ-006 after DEL-05-04. The phase 2 replay needs no method lookup.
+    gating: false
+  - from: DEL-05-04
+    condition: Use the dated IF-17 forecasts with their actual bookings, hire terms, charges, source revisions and evidence to exercise IF-08 on the continuous and conditional return cases. Preserve the earlier result through a corrected access date.
+    when: Combined OBJ-006 once both forecast cases are available. Local checks need no forecast.
+    gating: false
+  - from: doc:docs/TWO_GAUGES.md#try-to-break-the-answer
+    condition: Compare the two saved forecasts to the independent hire rule and corrected access examples in exercises 3 and 5, holding the other inputs fixed each time.
+    when: Checking second-machine recalculation for OBJ-006.
+  - from: external:practitioner
+    condition: A colleague needs a second machine, compatible ordinary tools and permitted copies of the cases and supporting evidence to inspect, revise, recalculate and restore without App, agents or development tools. The owner and integration lead assess examination cost under Q-07.
+    when: The transfer trial for OBJ-006. A local replay leaves this check open.

@@ -1,0 +1,27 @@
+id: DEL-06-04
+name: Prove both recovery routes
+needs:
+  - from: DEL-06-01
+    condition: The isolated candidate and paired inventory identify the exact frontend to exercise while preserving the working combination.
+    when: For the first bundled restoration and each new pairing.
+  - from: DEL-01-04
+    condition: Editable saved cases identify inputs, method, calculation version, prior results and replay limits for checking recovery without a live job.
+    when: For the first bundled recovery trial and repeated switches.
+  - from: DEL-06-03
+    condition: IF-25 verifies the build on its installed desktop and exposes the operator's choice before selecting the candidate.
+    when: Before each authorised candidate trial.
+  - from: external:desktop-operator
+    condition: The operator permits the trial on an isolated matching installation, saves work, controls each selection and can check access after restart.
+  - from: external:t3-code
+    condition: The installed host supplies its own bundled frontend, restore command and restart path independently of Project.
+    when: Before changing desktop versions and when the prior desktop is unavailable.
+  - from: external:desktop-operator
+    condition: A second isolated installation with a different actual version and the previous pairing are available without displacing the working desktop.
+    when: For the upgrade and return trials, after the first bundled check.
+  - from: DEL-06-03
+    condition: Findings show rejection of the old build on the upgraded desktop without loading, and fresh verification of the prior build on its original desktop before the operator can return.
+    when: When exercising the two-version OBJ-010 trial.
+  - from: DEL-06-06
+    condition: Saved delivery copies and the comparison with original job records, methods and issued results cover each switch for the desktop lead's combined OBJ-010 check.
+    when: Combined OBJ-010 after the saved job is available. The initial recovery trials use samples.
+    gating: false

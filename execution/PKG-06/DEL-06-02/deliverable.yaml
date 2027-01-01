@@ -1,0 +1,14 @@
+id: DEL-06-02
+name: Supply the standalone file
+needs:
+  - from: DEL-06-01
+    condition: The MOD-12 assembly and build inspection instructions are available for the next edit to the same module and instructions.
+    when: Before editing those shared sources. This is edit order only.
+  - from: DEL-06-01
+    condition: The sealed pair, independent inventory digest and separate IF-23 binding identify the exact standalone file, App and Project revisions and Library edition.
+    when: For each first-build or update comparison.
+  - from: external:chirality-app
+    condition: The same App selection supplies the reference standalone output, browser checks and actual test input for byte comparison and repetition on the inventoried file.
+  - from: external:build-environment
+    condition: A compatible browser can open the supplied file with network and T3 off and save the edited Markdown for inspection without a profile or job.
+    when: For the independent offline trial.

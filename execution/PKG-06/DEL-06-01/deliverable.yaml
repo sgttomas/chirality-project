@@ -1,0 +1,34 @@
+id: DEL-06-01
+name: Build the selected frontend
+needs:
+  - from: external:chirality-app
+    condition: The selected clean App source provides its versioned inputs, guide, assembly and verification tools, direct and full frontend tests, assets and notices for an isolated Project build.
+    when: From the synthetic guide trial and on every rebuild.
+  - from: external:t3-code
+    condition: The T3 web source and frozen dependency lock match the version and revision selected by App so the composed frontend targets the intended desktop.
+  - from: external:chirality-library
+    condition: The edition selected by App supplies the complete verified Skill packages, companions and notices for the same catalogue in both outputs.
+  - from: external:build-environment
+    condition: The selected Node, package tools and Chromium can build and check the composition in a fresh location, preserving the working combination.
+    when: For each assembly and its direct and full frontend checks.
+  - from: external:build-environment
+    condition: A suitable host can exercise all timed checks skipped elsewhere, including the three scroll tests at App selection A with available parallelism of at least eight.
+    when: Before claiming coverage of any skipped tests.
+  - from: DEL-01-03
+    condition: The bid example identifies the partial estimate, changed premise, draft and limits to carry through the existing engineering guide.
+    when: For the phase 4 real addition after the independent synthetic trial.
+  - from: external:project-maintainers
+    condition: The selected Project revision and actual App, T3 and Library selections can be compared with the sealed inventory and retained independently of the candidate.
+    when: When binding both retained outputs to their inputs.
+  - from: external:chirality-app
+    condition: Another identified revision exposes a demonstrable improvement and its desktop and Library selections for a rebuild against the version in use.
+    when: For the OBJ-008 update trial.
+  - from: external:project-maintainers
+    condition: The working combination and its input versions are available for comparison and remain usable during the isolated rebuild.
+    when: When updating an existing combination.
+  - from: external:chirality-app
+    condition: A separate selection actually changes the published Library edition for the job preservation trial.
+    when: For the OBJ-009 edition change.
+  - from: external:desktop-operator
+    condition: Separate matching test installations keep the working desktop available.
+    when: When the selected desktop version changes.

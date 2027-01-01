@@ -1,0 +1,23 @@
+id: DEL-05-03
+name: Reconcile incurred and remaining cost
+needs:
+  - from: DEL-07-01
+    condition: The assessment worksheet includes the change selection. Preserve it when adding the reconciliation. This order protects the shared edit only, and a charge needs no notice.
+    when: Taking the next edit to MOD-09.
+  - from: DEL-05-01
+    condition: The comparison identifies the purchased tests and order terms, including whether the terms support separate site prices.
+  - from: DEL-01-01
+    condition: Check each performance and cost return against its IF-07 basis and reporting date. A missing allocation must remain distinguishable from an explicit zero.
+  - from: DEL-02-01
+    condition: IF-09 matches charges to the relevant order and portions in both directions. Check work, amount and service period before replacing an accrual. A match to the order alone cannot establish a site share.
+  - from: DEL-03-03
+    condition: IF-12 gives checked labour, purchase and hire contributions, including the IF-13 charge on the verified span, to reconcile with the dated return.
+  - from: doc:docs/TWO_GAUGES.md
+    condition: The day 4 return and exercise 6 give the performance, elapsed hire and alternative purchase terms for checking the split and the independently supported total.
+    when: Comparing the priced and undivided orders in phase 8.
+  - from: doc:docs/ONBOARDING.md#joining-a-project-in-progress
+    condition: Use I1, T1 and the D4 accrual to compare a matching invoice for the same work and period with an invoice lacking the match.
+    when: Checking accrual replacement without changing performance.
+  - from: external:worksheet
+    condition: The compatible instrument chosen under Q-01 must expose the recalculated contributions, total and unknown shares separately.
+    when: Checking actual cost ranges against the independent split.

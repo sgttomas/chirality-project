@@ -1,0 +1,18 @@
+id: DEL-07-01
+name: Trace a change to affected work
+needs:
+  - from: DEL-01-01
+    condition: IF-07 identifies the position and source revision behind each reading so the team can distinguish the original expectation from a correction.
+  - from: DEL-02-01
+    condition: IF-09 matches the relevant work to independent scope and order references and exposes uncertain links before attributing a change.
+  - from: DEL-02-05
+    condition: IF-10 identifies each affected activity, use, timing and release condition so an expected date cannot stand for permission.
+  - from: external:worksheet
+    condition: The authorised instrument under Q-01 must retain the team's reference and question with the selected uses and evidence through a change of reading.
+    when: Checking which uses the assessment worksheet selects.
+  - from: doc:docs/WORKING_TOGETHER.md
+    condition: The saved forecast example identifies P1, D4, N1 and the work at W1 and W2. Use those source records to ask which part of P1 to revisit without needing a forecast.
+    when: Testing the supplied plan and progress in phase 5 and after each later edit to MOD-09.
+  - from: doc:docs/TWO_GAUGES.md#try-to-break-the-answer
+    condition: Exercise 5 supplies the access correction. Compare linked and unlinked readings and a separate same-date notice against the team's original question.
+    when: Testing change identity in phase 5 and repeating the example after each later edit to MOD-09.

@@ -1,0 +1,24 @@
+id: DEL-02-06
+name: Find the chosen method
+needs:
+  - from: DEL-02-03
+    condition: Take the earlier MOD-10 edit and IF-19 current paths as the basis for locating job instructions and selected sources. Defer affected discovery on an ambiguous selection.
+    when: Before changing MOD-10 for IF-20 and when locating the job’s chosen methods.
+  - from: DEL-02-02
+    condition: IF-18 must support a requested save of a selected local definition at a permitted, unwatched destination and report its effect or refusal.
+    when: When storing an adaptation. Lookup alone requires no write.
+  - from: external:chirality-library
+    condition: IF-01 supplies the adopted edition’s index, actual Skill texts, execution limits, notices and companions for the five methods. Compare the selected text with those sources and flag missing inputs.
+    when: When resolving the job choice and testing a namesake, missing companion and alternate edition listing.
+  - from: external:project-team
+    condition: Under Q-03 the owner and maintainers decide provision. Check tooling and an unwatched source location. Use the team’s recorded edition, local choices and job instructions to verify which versions a colleague finds with Workflows off.
+    when: For the local discovery and no-execution trial.
+  - from: doc:docs/TWO_GAUGES.md#try-to-break-the-answer
+    condition: Exercise 5 supplies the corrected day 15 access expectation. Distinguish it from the earlier day 14 reading and preserve the issued basis.
+    when: When resuming after a pause.
+  - from: DEL-02-03
+    condition: Repeat the two-deliverable checkout and archive cases with recorded current paths, folder contents and live need before and after setup.
+    when: For the combined OBJ-002 examination.
+  - from: DEL-02-02
+    condition: Repeat the ordinary copy, occupied destination, failed and verified transfer cases against the original revisions, reported effects and actual working source.
+    when: For the combined OBJ-002 examination.

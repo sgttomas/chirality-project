@@ -1,0 +1,18 @@
+id: DEL-02-05
+name: Explain a release
+needs:
+  - from: DEL-02-04
+    condition: Use the earlier MOD-05 scope comparison to identify the recipient, agreed contribution and criteria against which each use and release is examined.
+    when: Before adding IF-10 to MOD-05 and when reconciling a result with the scope.
+  - from: DEL-02-04
+    condition: Bring the gap, overlap, unsupported assignment and two schedule issues with their continuing scope and responsibility into the combined comparison. Check the effect of those findings on the selected uses.
+    when: For the combined OBJ-003 examination.
+  - from: doc:docs/PRD.md#from-the-offer-to-the-work
+    condition: P03 distinguishes preliminary dimensions for layout from certified dimensions for issue. Use both with one supplier and recipient to challenge release and withdrawal after reordering.
+    when: For the phase 4 use and release cases.
+  - from: external:worksheet
+    condition: Use the authorised instrument chosen under Q-01 to inspect the actual release findings and their supporting records before and after reordering.
+    when: When exercising IF-10.
+  - from: doc:docs/ORGANISATION_AND_PROJECT.md#does-the-handover-work-for-the-operator
+    condition: Check site identifiers, readings and units against the two test records. Assess relative elevations first without the relationship between zeros, then with the stated 0.5 m offset.
+    when: For the OBJ-003 comparison of verified transcription with fitness for the operator’s use.

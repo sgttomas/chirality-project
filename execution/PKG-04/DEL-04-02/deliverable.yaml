@@ -1,0 +1,27 @@
+id: DEL-04-02
+name: Book finite capacity
+needs:
+  - from: DEL-04-01
+    condition: Extend the preceding MOD-06 network. Use its IF-11 activities, precedence, calendar, logic dates and release reasons with IF-07 support and IF-10 conditions intact. Distinguish these dates from supplied bookings.
+    when: Before the shared edit and when determining which work is eligible for levelling.
+  - from: DEL-01-01
+    condition: Use the IF-07 checked ranges for resource demand and availability on the selected working days. Preserve explicit zero separately from missing or unverified capacity.
+    when: Checking the capacity available for each booking.
+  - from: external:planner
+    condition: Supply the demand by activity, crew and equipment limits, availability, priorities and sequencing rules for the case. Identify completed work when revising the remaining bookings.
+    when: Levelling a supplied plan.
+  - from: doc:docs/TWO_GAUGES.md#can-the-team-finish-on-time
+    condition: Use P1's shared kit, Inlet-first sequence, installation and specialist days and handover to check each booking and the competing day 4 demands. Vary priority with overlap allowed and test zero capacity separately.
+    when: Phase 6 capacity and conflict checks.
+  - from: doc:docs/TWO_GAUGES.md#try-to-break-the-answer
+    condition: Exercise 2 supplies day 5 access as a change that leaves the kit bookings and handover intact.
+    when: Checking a revised release that does not delay the work.
+  - from: doc:docs/TWO_GAUGES.md#what-can-the-manager-report-at-the-end-of-day-4
+    condition: The completed Inlet work and expected day 14 Outlet access give an independent check of active and idle kit days, the last test and the conditional finish. Entry permission remains outstanding.
+    when: Checking the revised span before pricing or forecast assembly.
+  - from: external:worksheet
+    condition: Use the compatible instrument and trial authority under Q-01 to inspect the recalculated demand, availability and bookings with Project and agents closed.
+    when: Checking the capacity calculation.
+  - from: external:engineering-leads
+    condition: Under Q-04 compare existing levelling and its checks with independent allocations or permitted results on matching inputs and policies. Resolve differences before reliance. Method changes and distribution remain owner decisions subject to rights.
+    when: Before adapting or replacing the capacity calculation.
