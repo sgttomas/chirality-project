@@ -1,0 +1,13 @@
+id: DEL-02-01
+name: Design bid plan
+needs:
+  - from: doc:Brief.md#team-notes
+    condition: Use the estimator's Inlet hours and rate and the engineer's daily capacity to price the first site and sketch the sequence.
+  - from: doc:DBM.md
+    condition: Use D1's equal-effort assumption for a provisional two-site case. Keep the balance of the enquiry unpriced.
+  - from: DEL-01-01
+    condition: Compare the mounting evidence for both sites. Identify extra design work or uncertainty before relying on the Inlet allowance for Outlet.
+    when: Reviewing whether the two-site estimate can stand.
+  - from: DEL-01-01
+    condition: Check which drawing revision is usable for each markup and when. Keep a start provisional if its drawing is outstanding.
+    when: Checking the proposed design days against drawing availability.

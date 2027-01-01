@@ -1,9 +1,10 @@
 # Try the engineering guide
 
 The [selection](selection.json) pins App, its dependency locks, T3 and
-the Library. Its sample drawing question goes at the start of the web
-hint under **Start an engineering project**. The five choices stay in
-order. The standalone file keeps App’s original hint.
+the Library. Its [bid question](../methods/delivery/Start.md) goes at
+the start of the web hint under **Start an engineering project**.
+The five choices stay in order. The standalone file keeps App’s original
+hint. The short test also retains the earlier sample drawing trial.
 
 From the Project root, run the short comparison with Node 26 alone.
 It uses a synthetic guide, changes a choice while keeping the heading

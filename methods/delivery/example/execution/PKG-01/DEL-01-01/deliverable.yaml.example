@@ -1,0 +1,10 @@
+id: DEL-01-01
+name: Gauge site notes
+needs:
+  - from: doc:Brief.md#client-request
+    condition: Use G1 to check that the location notes cover both Inlet and Outlet once each.
+  - from: doc:DBM.md
+    condition: D1 identifies the mounting assumption to test at each site and the limits on using preliminary information.
+  - from: external:site-contact
+    condition: Identify each site's drawing revision, availability and mounting arrangement. Record missing details against that site.
+    when: Checking whether the engineer can start the markup and reuse the standard detail.

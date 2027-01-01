@@ -1,0 +1,42 @@
+---
+schema: chirality-deliverable-sow/v1
+deliverable_id: DEL-02-01
+package_id: PKG-02
+decomposition_basis: execution/_Decomposition/DECOMPOSITION.md
+project_scope_refs: [SOW-0002]
+package_objective_refs: [OBJ-002]
+---
+
+# Design bid plan
+
+## Purpose and Objective Traceability
+
+For OBJ-002 the project manager needs a defensible first answer to
+[G1](../../../Brief.md) while the site inputs are being checked.
+
+## Deliverable Definition — Ontology
+
+- **OUT-001** — An editable internal note showing the Inlet design cost, a conditional two-site estimate and a provisional sequence for one engineer.
+
+## Completion and Reliance Basis — Epistemology
+
+- **REQ-001** — Give the manager a cost for the selected work and the conditions on extending it. Keep the unpriced balance and the client's requested finish visible.
+- **AC-001** — Identify the hours, hourly rate, currency and basis for each site. Show the cost of both designs only under the stated Outlet assumption. Leave the selling price open.
+- **AC-002** — Each activity has a role, effort, provisional day and input condition. A late drawing moves the affected work. The plan grants no permission to enter and promises no completion date.
+
+## Production and Verification Method — Praxeology
+
+- **VER-001** — Comparison with a named reference — recalculate from G1 and [D1](../../../DBM.md). Expect 600 USD for Inlet and 1,200 USD for the equal-effort pair. Withdraw the Outlet assumption and check that Inlet still stands but the pair needs repricing.
+- **VER-002** — Comparison with a named reference — follow G1's eight-hour day and Inlet-first sequence. With both drawings available, expect days 1 and 2. Delay only the Outlet drawing to day 3 and check the dates, hours and open field work.
+
+## Governing Values and Decisions — Axiology
+
+Give the team an early number it can challenge without concealing
+the outstanding work behind a precise subtotal.
+
+## Output and Evaluation Matrix
+
+| Output | Objective refs | Requirement/claim refs | Acceptance refs | Verification refs | Evidence expectation |
+| --- | --- | --- | --- | --- | --- |
+| OUT-001 | SOW-0002, OBJ-002 | REQ-001 | AC-001 | VER-001 | Site calculations and the limit on using the pair |
+| OUT-001 | SOW-0002, OBJ-002 | REQ-001 | AC-002 | VER-002 | Initial and revised days against the available inputs |

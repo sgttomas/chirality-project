@@ -1,5 +1,10 @@
 id: DEL-03-01
 name: Price an effort
+code_paths:
+  - instruments/cost/labour.py
+checks:
+  - tests/cost/test_labour.py
+  - tests/job/test_project.py
 needs:
   - from: DEL-01-01
     condition: IF-07 supplies checked labels for the estimator's quantities, effort, allowances and rates. Preserve state, units, source, revision, case, method and recalculation evidence so a missing rate leaves the hours usable.

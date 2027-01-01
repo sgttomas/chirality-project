@@ -1,0 +1,43 @@
+---
+schema: chirality-deliverable-sow/v1
+deliverable_id: DEL-01-01
+package_id: PKG-01
+decomposition_basis: execution/_Decomposition/DECOMPOSITION.md
+project_scope_refs: [SOW-0001]
+package_objective_refs: [OBJ-001]
+---
+
+# Gauge site notes
+
+## Purpose and Objective Traceability
+
+For OBJ-001 the instrumentation engineer helps the manager judge whether
+the Inlet design allowance also fits Outlet. See the
+[design bid breakdown](../../_Decomposition/DECOMPOSITION.md).
+
+## Deliverable Definition — Ontology
+
+- **OUT-001** — One short site note per gauge identifying the drawing needed for the location markup, its availability and the basis for using or questioning the standard mounting detail.
+
+## Completion and Reliance Basis — Epistemology
+
+- **REQ-001** — Account for both locations in [G1](../../../Brief.md). Distinguish a drawing offered by the client from one received and suitable for design.
+- **AC-001** — Each note identifies the site, drawing reference and revision or the missing input, and when the engineer can use it or what remains to be confirmed.
+- **AC-002** — For each site, explain whether the detail can be reused, needs changing or remains uncertain. Identify any work that could change the allowance.
+
+## Production and Verification Method — Praxeology
+
+- **VER-001** — Comparison with a named reference — reconcile Inlet and Outlet in G1 with the notes and supplied drawing records. Withhold the Outlet drawing and check that only its readiness remains unconfirmed when Inlet is ready.
+- **VER-002** — Judgment by the instrumentation engineer comparing each depicted mounting arrangement with the assumed detail in [D1](../../../DBM.md). Explain any difference or missing evidence before recommending equal effort.
+
+## Governing Values and Decisions — Axiology
+
+Help the estimator reuse a sound allowance without treating a familiar
+site name as evidence that the work is the same.
+
+## Output and Evaluation Matrix
+
+| Output | Objective refs | Requirement/claim refs | Acceptance refs | Verification refs | Evidence expectation |
+| --- | --- | --- | --- | --- | --- |
+| OUT-001 | SOW-0001, OBJ-001 | REQ-001 | AC-001 | VER-001 | Both locations and their drawing records or gaps |
+| OUT-001 | SOW-0001, OBJ-001 | REQ-001 | AC-002 | VER-002 | Reasons for retaining or revisiting each allowance |

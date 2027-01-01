@@ -134,7 +134,7 @@ def module_layout(document, reader):
 
 def check_paths(paths, roots):
     outside = {"AGENTS.md", "CLAUDE.md", "README.md", "init-prompt.md",
-               "tools/check_setup.py", "tools/test_setup.py", "tools/check_edition.mjs",
+               "tools/check_setup.py", "tools/test_setup.py", "tools/check_edition.mjs", "tools/pack_project.py",
                ".github/workflows/checks.yml",
                "skills/README.md", "workflows/README.md"}
     product = {}
@@ -143,7 +143,7 @@ def check_paths(paths, roots):
         owners = [key for folder, key in roots.items() if path.is_relative_to(folder)]
         require(int(shared) + len(owners) == 1, f"Ambiguous or unallocated path: {path}")
         if owners:
-            require(owners[0] in {"MOD-04", "MOD-05", "MOD-12"},
+            require(owners[0] in {"MOD-04", "MOD-05", "MOD-07", "MOD-10", "MOD-11", "MOD-12"},
                     f"{path} enters {owners[0]}: add native product checks")
             product[path] = owners[0]
     return product
@@ -169,7 +169,12 @@ def check_bindings(files, product, docs, allocation):
 
 def check_instrument_imports(product, dependencies):
     for path, owner in product.items():
-        if path.parts[0] != "instruments" or path.suffix == ".md":
+        if owner == "MOD-11":
+            require(path.suffix in {".md", ".csv"} or path.name in
+                    {"ScopeOfWork.md.example", "deliverable.yaml.example"},
+                    f"Expected a delivery guide or example: {path}")
+            continue
+        if owner == "MOD-12" or path.suffix == ".md":
             continue
         require(path.suffix == ".py", f"No source check for instrument input {path}")
         tree = ast.parse((ROOT / path).read_text(encoding="utf8"), filename=str(path))
@@ -182,7 +187,11 @@ def check_instrument_imports(product, dependencies):
             else:
                 continue
             for name in names:
-                if name.split(".")[0] in sys.stdlib_module_names or name.split(".")[0] == "openpyxl":
+                if name.split(".")[0] in sys.stdlib_module_names:
+                    continue
+                if owner == "MOD-10" and name in {"yaml", "tools.deliverables.cli"}:
+                    continue
+                if path.parts[0] == "instruments" and name.split(".")[0] == "openpyxl":
                     continue
                 provider = product.get(Path(*name.split(".")).with_suffix(".py"))
                 require(provider == owner or provider in dependencies[owner],
@@ -197,6 +206,9 @@ def check_trials(product, files):
     node = sorted(p for p in tests if p.match("*.test.mjs"))
     require(Path("tests/assignments/test_two_sites.py") in python, "Missing assignment check")
     require(Path("tests/assignments/test_recalculate.py") in python, "Missing workbook recalculation")
+    require(Path("tests/job/test_files.py") in python, "Missing local file checks")
+    require(Path("tests/job/test_project.py") in python, "Missing packaged project check")
+    require(Path("tests/cost/test_labour.py") in python, "Missing labour estimate check")
     require(Path("tests/edition/trial.test.mjs") in node, "Missing composition check")
     print("Fast checks on every change:", *python, *node, flush=True)
     for test in python:

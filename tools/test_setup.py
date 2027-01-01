@@ -70,6 +70,22 @@ class SetupChecks(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Unallocated import"):
                 setup.check_instrument_imports(modules, edges)
 
+    def test_job_reads_the_selected_parser_and_cannot_load_the_estimator(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.object(setup, "ROOT", Path(tmp)):
+            reader = Path("tools/job/current.py")
+            cost = Path("instruments/cost/labour.py")
+            modules = {reader: "MOD-10", cost: "MOD-07"}
+            for path in modules:
+                (setup.ROOT / path.parent).mkdir(parents=True)
+            (setup.ROOT / cost).write_text("import openpyxl")
+            (setup.ROOT / reader).write_text("from tools.deliverables.cli import parse")
+            setup.check_instrument_imports(modules, {"MOD-10": {"MOD-01"}})
+            (setup.ROOT / reader).write_text("from instruments.cost.labour import workbook")
+            with self.assertRaisesRegex(ValueError, "Unallocated import"):
+                setup.check_instrument_imports(modules, {"MOD-10": {"MOD-01"}})
+            with self.assertRaisesRegex(ValueError, "delivery guide"):
+                setup.check_instrument_imports({Path("methods/delivery/tool.py"): "MOD-11"}, {})
+
     def test_product_source_needs_an_allocated_consumer_and_a_real_check(self):
         key = "DEL-06-01"
         source = Path("edition/compose.mjs")

@@ -1,8 +1,10 @@
 id: DEL-01-01
 name: Ground a result
 code_paths:
+  - instruments/basis/effort.py
   - instruments/basis/labels.py
 checks:
+  - tests/cost/test_labour.py
   - tests/assignments/test_recalculate.py
 needs:
   - from: doc:docs/PROJECT_ONTOLOGY.md#who-checks-that-the-engine-can-come-out

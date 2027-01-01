@@ -1,0 +1,3 @@
+DeliverableID,PackageID,Name,Description,Type,ResponsibleParty,AnticipatedArtifacts,CoversScopeItems,SupportsObjectives,ContextEnvelope,ContextEnvelopeNotes,PhaseHint,CanonicalID
+DEL-01-01,PKG-01,Gauge site notes,Check the drawing and mounting assumptions at each gauge,Design input notes,Instrumentation engineer,Inlet site note;Outlet site note,SOW-0001,OBJ-001,S,Two locations and one comparison,1 - Check site inputs,DEL-01-01_gauge-site-notes
+DEL-02-01,PKG-02,Design bid plan,Estimate direct design labour and explain the provisional sequence,Bid planning note,Project manager,Design plan with estimate,SOW-0002,OBJ-002,S,One engineer and two site allowances,2 - Review the design bid,DEL-02-01_design-bid-plan

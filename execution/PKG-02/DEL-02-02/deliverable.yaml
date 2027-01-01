@@ -1,5 +1,11 @@
 id: DEL-02-02
 name: Respect a file request
+code_paths:
+  - tools/job/files.py
+  - tools/job/request.py
+checks:
+  - tests/job/test_files.py
+  - tests/job/test_project.py
 needs:
   - from: external:organisation
     condition: Establish the requested operation, destination, revision, material, recipients, decision rights and recoverable action at effect. Under Q-02 the owner decides access, sharing and risk. If uncertain, keep to permitted examination or a proposal.

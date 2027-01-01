@@ -24,6 +24,19 @@ This repository is for developing the application. Each delivery project
 has its own root folder for its decomposition, work and decisions.
 There is no product release yet.
 
+## Try starting a job
+
+Use the [local development kit](docs/DEVELOPMENT.md#build-the-local-job-kit)
+with your existing App or T3 Code workspace. A new job starts with a
+short set of instructions. A separate [fictional brief](methods/delivery/example/Brief.md)
+leads to a working design basis, two scopes, an editable labour estimate
+and a provisional plan. Ask what changes if the second drawing is late.
+Then try a different mounting detail.
+
+The [bid example](methods/delivery/Start.md) and
+[organisation profile](methods/delivery/Organisation.md) can also be
+used directly. Choose what to keep. Save only on request.
+
 Start with [the delivery organisation and its first project](docs/ORGANISATION_AND_PROJECT.md).
 Explore [what to bring to a new bid or a job in progress](docs/ONBOARDING.md).
 The [project ontology](docs/PROJECT_ONTOLOGY.md) describes the common
