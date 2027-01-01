@@ -40,14 +40,14 @@ SOW-038,IN,"Let a colleague inspect, change and recalculate saved work on anothe
 SOW-039,IN,"Respect authority at the point of action and recipient limits. Where authority is uncertain, confine help to permitted examination or proposals.",P11 357–364,PKG-02,DEL-02-02,OBJ-006;OBJ-007,PR #7 at b20d66e,TRUE,Q-02
 SOW-040,IN,"Resume an interrupted assessment against the budget owner's record, preserving intervening edits and leaving unconfirmed decisions open.",P11 366–371,PKG-05,DEL-05-02,OBJ-007,PR #7 at b20d66e,TRUE,Q-02
 SOW-041,IN,"Count confirmed orders once from their effective dates in comparisons, preserving the baseline and earlier reports.",P11 370–373,PKG-05,DEL-05-02,OBJ-007,PR #7 at b20d66e,TRUE,Q-02
-SOW-042,IN,"Trace a finding through affected scope and uses. Recalculate remaining work, capacity, dates and cost at the reporting date.","153, P12 377–386",PKG-05,DEL-05-04,OBJ-007,PR #7 at b20d66e,TRUE,Q-04
+SOW-042,IN,"Trace a finding through affected scope and uses. Recalculate remaining work, capacity, dates and cost at the reporting date.","153, P12 377–386",PKG-07,DEL-05-04;DEL-07-01,OBJ-007,PR #7 at b20d66e,TRUE,Q-04 PKG-07 traces the change. PKG-05 recalculates the forecast.
 SOW-043,IN,"Reconcile incurred charges, outstanding commitments and remaining estimate without counting any amount twice.",P12 380–382,PKG-05,DEL-05-03,OBJ-007,PR #7 at b20d66e,TRUE,Q-04
 SOW-044,IN,"Compare forecast and alternatives with plan, approved budget and contract dates. Include pending effects when they are the team's best expectation, independently of permission, technical acceptance or commercial entitlement.",P12 382–386,PKG-05,DEL-05-04,OBJ-007,PR #7 at b20d66e,TRUE,Q-04
 SOW-045,OUT,Submit or retry a budget change from Project.,P11 366–373,PKG-05,,,PR #7 at b20d66e,FALSE,Excluded from the first scope.
 SOW-046,OUT,Run simulations.,431–433,PKG-05,,,PR #7 at b20d66e,FALSE,Excluded from the first scope.
 SOW-047,OUT,Optimise a roster.,431–433,PKG-04,,,PR #7 at b20d66e,FALSE,Excluded from the first scope.
 SOW-048,TBD,Dedicated software for recurring controls and reporting.,P13 388–398,PKG-05,,,PR #7 at b20d66e,TRUE,Q-08
-SOW-049,TBD,Software to administer a change through disposition.,P14 400–410,PKG-05,,,PR #7 at b20d66e,TRUE,Q-08
+SOW-049,TBD,Software to administer a change through disposition.,P14 400–410,PKG-07,,,PR #7 at b20d66e,TRUE,Q-08
 SOW-050,TBD,Dedicated closure and handover software.,P15 412–417,PKG-05,,,PR #7 at b20d66e,TRUE,Q-08
 SOW-051,TBD,"A delivery-specific interaction in the Project build, such as showing which forecast revision a planner examined. Demonstrate the gap, try the change with practitioners and obtain a separate decision before committing to it.","PR #8, Not accepted, 57–62, P10 337–341, 501–506",PKG-06,,,PR #7 at b20d66e,TRUE,Q-08
 SOW-052,TBD,Additional calendars.,507–511,PKG-04,,,PR #7 at b20d66e,TRUE,Q-08

@@ -4,7 +4,7 @@
 
 The owner accepted the [Group 1 proposal in PR #7](https://github.com/sgttomas/chirality-project/pull/7)
 at `b20d66ededa8196b165c74d89fff931d6708084a`. Its vocabulary, scope and
-objectives follow. [Group 2](#group-2-proposal) proposes six software
+objectives follow. [Group 2](#group-2-proposal) proposes seven software
 packages. Start with [the first worksheet check](#first-use) or go
 directly to [the choices for the owner](#open-issues). Each delivery
 team decides how to run its job.
@@ -240,6 +240,14 @@ A team can use its own instruments and supply the relevant values or
 extracts when the question arises. No common register of relationships,
 new App panel or running Workflow is assumed.
 
+**What does the delay at Outlet mean for handover?** The team calls
+the change “Outlet access delay”. The manager and engineer follow
+[site notice N1](../../docs/WORKING_TOGETHER.md) to the installation,
+test, kit hire and handover. Inlet is complete. A correction from day
+14 to day 15 revises the expected access date for the same delay.
+Extra funding changes the budget when it takes effect. Written
+permission to enter is still outstanding.
+
 ## Packages
 
 Each package answers for one kind of software work, including its limits.
@@ -253,6 +261,7 @@ The lead roles are proposals. Package numbers give no sequence.
 | PKG-04 | Scheduling | Explain logic, finite bookings and supplied staffing alternatives. Leave pricing and any roster search outside. | DEL-04-01–DEL-04-03 |
 | PKG-05 | Commitments and forecast | Compare duties, effective decisions and the dated forecast. The organisation issues and approves in its own systems. | DEL-05-01–DEL-05-04 |
 | PKG-06 | App compatibility | Build and check Project with App, including offline work, selection and recovery. Existing App interactions serve the first job. | DEL-06-01–DEL-06-06 |
+| PKG-07 | Change management | Identify the change with the team, what it calls into question and the evidence connecting it to affected work. Leave the effects to the packages responsible for that work. | DEL-07-01 |
 
 ## Deliverables and scope ledger
 
@@ -261,6 +270,12 @@ including anticipated artifacts, responsibility, size and phase.
 [ScopeLedger.csv](ScopeLedger.csv) assigns one home to every accepted
 statement and maps the included ones back to deliverables and objectives.
 Group 1 governs wording and classification. Its ranges expand inclusively.
+PKG-07 owns SOW-042. Its change lead helps the team identify which
+uses the change affects. PKG-02 checks scope, PKG-04 revises bookings
+and PKG-03 prices them. DEL-05-04 uses those results for the dated
+forecast. The organisation chooses who owns a change on its job and
+how to manage it. SOW-049 remains undecided in PKG-07.
+
 SOW-065 has one home in PKG-06. PKG-02 supplies the job's method choice
 that the update must preserve. The role in a row owns its examination.
 
@@ -289,7 +304,7 @@ selection and change of the cited input only.
 | MOD-06 | Dates and bookings | Apply precedence, release and capacity constraints to supported work. | Network, priority and levelling rules. | PKG-04 | MOD-04, MOD-05 | Worksheet | proposed | instruments/plan/ | Accepts effort as a premise. |
 | MOD-07 | Cost | Price supported work and explain contributions to a total. | Rates, unsplit purchases and span charges. | PKG-03 | MOD-04, MOD-05, MOD-06 | Worksheet | proposed | instruments/cost/ | Only duration pricing needs bookings. |
 | MOD-08 | Positions | Assemble the offer and resolve which position applies at a date. | Commercial judgments, separate approvals and when an order takes effect. | PKG-05 | MOD-04, MOD-05, MOD-06, MOD-07 | Worksheet | proposed | instruments/positions/ | References plans and prices. |
-| MOD-09 | Change assessment | Reconcile incurred and outstanding work to explain a forecast. | Accrual replacement and comparison against effective positions. | PKG-05 | MOD-04, MOD-05, MOD-06, MOD-07, MOD-08 | Worksheet | proposed | instruments/assessment/ | Reuses dates and prices. |
+| MOD-09 | Change assessment | Reconcile incurred and outstanding work to explain a forecast and any change being assessed. | Selection of affected work, accrual replacement and comparison against effective positions. | PKG-05 | MOD-04, MOD-05, MOD-06, MOD-07, MOD-08 | Worksheet | proposed | instruments/assessment/ | Reuses scope findings, dates and prices. |
 | MOD-10 | Job files | Handle requested local changes and select current records and methods. | Path selection, collision checks and recovery of the working source. | PKG-02 | MOD-01 | Local file tool | proposed | tools/job/ | No new system of record. |
 | MOD-11 | Delivery guidance | Carry the bid example, organisation description and source questions. | How practice and a proposed answer are expressed. | PKG-01 | MOD-01, MOD-04, MOD-10 | Readable files | proposed | methods/delivery/ | File handling only on request. |
 | MOD-12 | Project edition | Combine identified App inputs with the Project addition and supply both outputs. | Selection, staged composition and output provenance. | PKG-06 | MOD-02, MOD-03, MOD-11 | Build, then existing host or offline file | proposed | edition/ | No dependency on a live job. |
@@ -357,7 +372,8 @@ decisions. No connection to a budget service is proposed.
 | IF-14 | MOD-08 | stored format | Offer, award and basis comparison | Use the same IF-07 labelled references for supplied records and calculated results (IF-11 dates and bookings, IF-12 costs). Keep IF-09 findings, issued versions, team judgments and separate evidence for each effective baseline. | DEL-05-01 | versioned | proposed |
 | IF-15 | MOD-08 | in-process | Decision as of a date | Use IF-09 findings and apply supplied confirmation once per decision from its effective date. No submission or retry. | DEL-05-02 | free | proposed |
 | IF-16 | MOD-09 | in-process | Incurred and remaining amounts | Use IF-07 and IF-09 to count each charge once against IF-12. Keep totals distinct from their splits. | DEL-05-03 | free | proposed |
-| IF-17 | MOD-09 | stored format | Dated forecast and alternatives | Preserve IF-07 states and version, IF-08 evidence, IF-11 bookings, IF-12 costs with IF-13 hire rule and charge, IF-15 decisions and IF-16 splits. Leave issues intact. | DEL-05-04 | versioned | proposed |
+| IF-17 | MOD-09 | stored format | Dated forecast and alternatives | When using IF-26, retain the team's change reference, question, affected uses and source revision for that issue. Later readings leave it intact. Preserve IF-07 states and version, IF-08 evidence, IF-11 bookings, IF-12 costs with IF-13 hire rule and charge, IF-15 decisions and IF-16 splits. | DEL-05-04 | versioned | proposed |
+| IF-26 | MOD-09 | in-process | Change under assessment | Use the team's reference and question. Explain which position could change and why. Cite IF-07 source revisions and only relevant IF-09 scope and IF-10 uses. Leave uncertain links open. This input confers no authority. | DEL-07-01 | free | proposed |
 | IF-18 | MOD-10 | command line | Local file or folder request and effect report | Confirm revision, target, operation, authority and permitted recipient at effect. Preserve originals. No uncertain write or silent transfer. | DEL-02-02 | free | proposed |
 | IF-19 | MOD-10 | stored format | Selected job folders and current records | Use IF-02 identities before traversal. Restore empty folders through IF-18 and report missing content separately. | DEL-02-03 | versioned | proposed |
 | IF-20 | MOD-10 | stored format | Job references to local and published methods | Resolve chosen source and version with companions. Storage and discovery cannot start execution. | DEL-02-06 | versioned | proposed |
@@ -402,6 +418,7 @@ suites outside the supplied product land in none.
 | DEL-06-04 | Prove both recovery routes | none | — |
 | DEL-06-05 | Compare general capabilities | none | — |
 | DEL-06-06 | Check delivery work on an update | none | — |
+| DEL-07-01 | Trace a change to affected work | MOD-09 adds, MOD-09 defines | IF-26 |
 
 ### Shared edits
 
@@ -417,10 +434,15 @@ extension point to maintain.
 | MOD-06 | 3 | 1 | order: DEL-04-01 > DEL-04-02 > DEL-04-03 |
 | MOD-07 | 3 | 1 | order: DEL-03-01 > DEL-03-02 > DEL-03-03 |
 | MOD-08 | 2 | 1 | order: DEL-05-01 > DEL-05-02 |
-| MOD-09 | 2 | 1 | order: DEL-05-03 > DEL-05-04 |
+| MOD-09 | 3 | 2 | order: DEL-07-01 > DEL-05-03 > DEL-05-04 |
 | MOD-10 | 3 | 1 | order: DEL-02-02 > DEL-02-03 > DEL-02-06 |
 | MOD-11 | 2 | 1 | order: DEL-01-02 > DEL-01-03 |
 | MOD-12 | 2 | 1 | order: DEL-06-01 > DEL-06-02 |
+
+PKG-05 stewards the assessment worksheet. PKG-07 adds its own example
+and selection of affected work there so the forecast can use the same
+references. The order protects shared edits. A team can account for
+charges and prepare a forecast without a change notice.
 
 | Other shared material | Treatment |
 | --- | --- |
@@ -508,14 +530,15 @@ different machine.
 | DEL-04-01 | 5 | DEL-02-05 release records, labelled durations and the Gauges calendar and precedence. | With access on day 4 and without resource or site sequencing limits the earliest handover is day 6. Flag a missing condition or circular chain. | Yes |
 | DEL-05-02 | 5 | DEL-05-01 baseline record, DEL-02-02 file protection and Gauges B1 and C1. | Interrupt the inquiry and add a note. Reopen without confirmation, preserving the note and pending state. Two copies of C1 give 4,900 on day 4 and 5,300 on day 5 with no budget write. | Yes |
 | DEL-06-02 | 5 | DEL-06-01 sealed pair, separate binding and App's offline checks. | Identify and exercise the supplied file itself with T3 closed and network off. Edit a Skill, save Markdown and check its contents. | Yes on a built copy |
+| DEL-07-01 | 5 | DEL-01-01 references, DEL-02-01 matches, DEL-02-05 uses and supplied P1, day 4 progress, N1 and its correction (Gauges, exercise 5). | Ask which part of P1 to revisit. Trace one access delay to W2, leaving completed W1 intact. Show why the second reading corrects N1. Without that evidence leave the link open. Keep unrelated notices with the same date separate. | Yes |
 | DEL-04-02 | 6 | DEL-04-01 network and Gauges resource availability, site rule and priorities. | A single kit in use at Inlet on day 4 pushes Outlet to day 5 and handover to day 7. Zero capacity exposes unserved work. | Yes |
 | DEL-06-03 | 6 | DEL-06-01 inventory, DEL-06-02 file identity, independent digest and binding, App verifier and installed desktop. | Reject changed bytes, missing digest, wrong Project or App revision and wrong desktop before loading. A pass still leaves the operator free to refuse. | Yes with samples |
 | DEL-03-03 | 7 | DEL-03-02 reconciled costs, DEL-04-02 checked bookings and Gauges hire terms. | Check four days at 100, then thirteen. Returning the kit costs 550 including one remobilisation, conditional on agreement. | Yes |
 | DEL-04-03 | 7 | DEL-04-02 trace, DEL-01-04 cases and two independent one-day tasks with one or two crews. | Adding a kit alone leaves day 7. On the independent tasks, two crews reduce two days to one. Compare priority separately. | Yes |
 | DEL-06-04 | 7 | DEL-06-03 verification, DEL-01-04 samples, operator and isolated desktops. For return to Project, a verified prior pair. | Restore bundled T3 and check restart before version change. Recover the old pair, then T3 alone when that desktop is unavailable. Preserve records and issues. | No, desktop trials |
-| DEL-05-03 | 8 | DEL-03-03 priced spans and purchases, DEL-05-01 order evidence and Gauges day 4 return. | Reconcile 2,750 and 3,050. A matching invoice replaces the accrual without changing 5,800. With one undivided purchase and no test accrual evidence retain the total but leave site and incurred splits open. | Yes |
+| DEL-05-03 | 8 | DEL-03-03 priced spans and purchases, DEL-05-01 order evidence and Gauges day 4 return. DEL-07-01 precedes the shared edit only. | Reconcile 2,750 and 3,050. A matching invoice replaces the accrual without changing 5,800. With one undivided purchase and no test accrual evidence retain the total but leave site and incurred splits open. | Yes |
 | DEL-06-05 | 8 | DEL-06-04 bundled recovery, DEL-06-02 supplied file, DEL-06-03 operator checks, App tasks and retained tasks for updates. | Compare the same tasks in App and Project on matching desktops. Without onboarding reopen the offline edit and use existing previews. Detect loss even if both candidates agree. | No, paired runs |
-| DEL-05-04 | 9 | DEL-01-04 cases, DEL-05-02 decisions, DEL-05-03 costs, DEL-04-02 bookings, DEL-03-03 hire and Gauges notice and actuals. | Day 14 access forecasts day 16, nine days after plan and eight after contract. A day 15 correction gives day 17 and 5,900. Reopen the hire terms and repeat exercise 6 through the assembled forecast. No permission, entitlement or new baseline follows. | Yes |
+| DEL-05-04 | 9 | DEL-01-04 cases, DEL-05-02 decisions, DEL-05-03 costs, DEL-04-02 bookings, DEL-03-03 hire and Gauges actuals. Add DEL-07-01 for the change trial. | Without a notice, P1 assumptions give day 7 and 4,900. Expected access on day 14 gives day 16 and 5,800, nine days after plan and eight after contract. Day 15 gives day 17 and 5,900. Reopen the hire terms and repeat exercise 6 through the assembled forecast. No permission, entitlement or new baseline follows. | Yes |
 | DEL-06-06 | 10 | DEL-06-05 comparison, DEL-02-06 choice, DEL-04-03 alternatives, DEL-05-04 forecast copies and prior results for all supported tasks. | Detect a swapped order, stale case or lost task. A missing comparison leaves adoption open. Retain the job edition, methods and issued results across a successful change. | No, paired runs |
 
 ### Who checks the combined result?
@@ -534,7 +557,7 @@ that each needs every other one.
 | OBJ-004 | Planning and estimating integration lead | With DEL-02-01, DEL-03-03 and DEL-04-03 compare independent orders, capacity and totals. Vary only access from day 6 to day 7 and recover finishes 8 and 9. |
 | OBJ-005 | Commercial lead | Compare the reasons and separate approvals in DEL-05-01. In the same offer sheet try P1 as a new case. Reference DEL-04-02 bookings and dates when ready, then DEL-03-03 costs without re-entry. Check Outlet on day 5, finish on day 7 and 4,900 including 400 hire. Change access to day 6. Expect day 8 and 5,000 with R1 and B1 intact. |
 | OBJ-006 | Evidence lead | After DEL-05-04 give a colleague both DEL-01-04 cases, the DEL-02-06 method choices and ordinary tools. Test stale evidence, switched replies, direct recalculation and recovery on a second machine. |
-| OBJ-007 | DEL-05-04 | Interrupt DEL-05-02 with an unrelated edit. Repeat the dated comparison with DEL-05-03 charges before and after confirmation. Keep the note and issued report. A pending extension changes no deadline. Count only the granted days from their effective date. |
+| OBJ-007 | DEL-05-04 | After correcting N1, reopen both forecasts. Recover the team's original question and change reference from DEL-07-01 with each issue's own source revision. Separately hold the 5,800 forecast and DEL-05-03 charges fixed. Interrupt DEL-05-02 with an unrelated edit. Keep the note and issued report. Two copies of C1 give budgets of 4,900 on day 4 and 5,300 on day 5. A pending extension changes no deadline. Count only the granted days from their effective date. |
 | OBJ-008 | DEL-06-06 | Use DEL-06-01 to DEL-06-05 outputs and the first-use orders. Compare the selected App improvement, offline Markdown round trip and delivery findings on saved copies. |
 | OBJ-009 | DEL-06-06 | With DEL-06-05 replay the earlier task despite its removal from both candidates and upstream checks. In a separate update with a changed Library edition check DEL-02-06 still finds the job's edition and issue. |
 | OBJ-010 | Desktop lead | Use DEL-06-03 evidence before selection, DEL-06-04 for both recoveries and DEL-06-06 to compare the saved job after each switch. |
@@ -577,6 +600,12 @@ the actual inputs leave the affected comparison open.
   and a supplied booking on a small example. DEL-04-02 supplies the finite
   bookings needed by DEL-03-03. Direct labour uses supplied effort earlier.
   Neither calculation has to wait for the other's final result.
+- The change lead tests DEL-07-01 against supplied records before the
+  forecast is available and after each later edit to MOD-09. For
+  OBJ-007 the controls lead follows the selected revision through the
+  actual bookings and hire calculation. Correcting N1 adds one hire
+  day. Confirming C1 instead leaves the dates and hire alone. Check
+  that neither supplies the missing written access.
 - For DEL-05-04 at day 14 access, follow the actual worksheet ranges
   into the saved forecast. Remove the specialist split and accrual
   evidence. The 1,500 order and 5,800 total stand. Site, incurred and
@@ -610,15 +639,15 @@ the actual inputs leave the affected comparison open.
 
 ## Coverage & Telemetry
 
-**Revision G2.3 · 2027-01-01 UTC · Proposed**
+**Revision G2.4 · 2027-01-01 UTC · Proposed**
 
 | Measure | Value |
 | --- | --- |
 | ScopeItemCount | 70 · 58 IN, 5 OUT, 7 TBD |
-| PackageCount / DeliverableCount / ObjectiveCount | 6 / 26 / 10 |
+| PackageCount / DeliverableCount / ObjectiveCount | 7 / 27 / 10 |
 | UnassignedScopeItems / ScopeItemsWithoutDeliverableMapping (IN) / UnmappedObjectives | 0 / 0 / 0 |
-| ContextEnvelopeCounts | S 4, M 22, L 0, XL 0 |
-| ModuleCount / InterfaceCount | 13 (3 external, 10 proposed) / 25 |
+| ContextEnvelopeCounts | S 5, M 22, L 0, XL 0 |
+| ModuleCount / InterfaceCount | 13 (3 external, 10 proposed) / 26 |
 | ModulesWithoutSteward / InterfacesWithoutOneDefiner | None / none |
 | ContendedModules | 9, detailed in [Shared edits](#shared-edits) |
 | ContendedModulesWithoutTreatment | None under the proposed orders |
@@ -645,11 +674,15 @@ and a file comparison. Keep general App behaviour and delivery checks
 separately examinable. Use explicit orders for small shared edits and
 retain no parallel implementation of a calculation. The owner can change
 the division, order, costs and open choices before further work.
-The two examinations led to one worksheet value convention, earlier
-checks of invoice matches and offer references, and planned trials on the
-first App build. [PR #9](https://github.com/sgttomas/chirality-project/pull/9)
-records both rounds and the follow-up checks. The Group 2 decision
-remains open.
+
+The two independent examinations in [PR #9](https://github.com/sgttomas/chirality-project/pull/9)
+covered earlier revisions. Their repairs through G2.3 stand. At the
+owner's request G2.4 gives change management its own package so one
+change can be followed across forecasts. Use the existing case and
+file methods. The proposal adds no change register, compulsory form,
+Workflow or automatic action. Dedicated software for disposition,
+implementation and verification stays deferred under P14. The Group 2
+decision remains open.
 
 ## Companion inventory
 
