@@ -1,6 +1,6 @@
 # What should Chirality Project help a team do?
 
-**Group 1 accepted · Group 2 proposed for examination and owner decision.**
+**Group 1 accepted · Group 2 proposed for owner decision.**
 
 The owner accepted the [Group 1 proposal in PR #7](https://github.com/sgttomas/chirality-project/pull/7)
 at `b20d66ededa8196b165c74d89fff931d6708084a`. Its vocabulary, scope and
@@ -349,12 +349,12 @@ decisions. No connection to a budget service is proposed.
 | IF-06 | MOD-03 | stored format | App frontend, offline HTML, Markdown Skill and saved file selections | Compare the supplied outputs. A quoted cell or passage is a snapshot. | A | in step | exists |
 | IF-07 | MOD-04 | stored format | Labelled worksheet value and basis | VALUE includes explicit zero. UNKNOWN lacks support. ABSENT confirms no item. Require a valid state and a nonblank entry for VALUE. Before reuse check version and applicable job, case, selection, owner, source revision, units, method, refresh and recalculation. Separate trials from saved inputs. | DEL-01-01 | versioned | proposed |
 | IF-08 | MOD-04 | stored format | Editable case and retained evidence | Preserve IF-07 and its version, prior inputs, calculation version, result and replay limits. A chat trial needs no file. | DEL-01-04 | versioned | proposed |
-| IF-09 | MOD-05 | in-process | Coverage and assignment findings | Use IF-07 and independent literal keys, units and portions both ways. Missing or ambiguous matches qualify the answer. | DEL-02-01 | free | proposed |
+| IF-09 | MOD-05 | in-process | Coverage, assignment and charge matches | Use IF-07 and independent literal keys, units and portions both ways. Missing or ambiguous matches qualify the answer. | DEL-02-01 | free | proposed |
 | IF-10 | MOD-05 | in-process | Activity release and reason | Name supplier, use, timing and evidence. Keep need, promise, receipt, adequacy and permission distinct. | DEL-02-05 | free | proposed |
 | IF-11 | MOD-06 | in-process | Logic dates, resource bookings, spans and waits | Carry IF-07 and IF-10 conditions. Show unserved work and capacity conflicts separately from precedence. | DEL-04-01 | free | proposed |
 | IF-12 | MOD-07 | in-process | Line contributions and cost totals | Carry IF-07 and relevant IF-09 findings. Count each purchase and duration charge once. | DEL-03-01 | free | proposed |
 | IF-13 | MOD-07 | in-process | Charge on a checked span | Use IF-07, IF-11 dates and one stated hire rule, including idle days where applicable. | DEL-03-03 | free | proposed |
-| IF-14 | MOD-08 | stored format | Offer, award and basis comparison | Reference supplied IF-07 records or calculated results directly (IF-11 dates and bookings, IF-12 costs). Keep IF-09 findings, issued versions, team judgments and separate evidence for each effective baseline. | DEL-05-01 | versioned | proposed |
+| IF-14 | MOD-08 | stored format | Offer, award and basis comparison | Use the same IF-07 labelled references for supplied records and calculated results (IF-11 dates and bookings, IF-12 costs). Keep IF-09 findings, issued versions, team judgments and separate evidence for each effective baseline. | DEL-05-01 | versioned | proposed |
 | IF-15 | MOD-08 | in-process | Decision as of a date | Use IF-09 findings and apply supplied confirmation once per decision from its effective date. No submission or retry. | DEL-05-02 | free | proposed |
 | IF-16 | MOD-09 | in-process | Incurred and remaining amounts | Use IF-07 and IF-09 to count each charge once against IF-12. Keep totals distinct from their splits. | DEL-05-03 | free | proposed |
 | IF-17 | MOD-09 | stored format | Dated forecast and alternatives | Preserve IF-07 states and version, IF-08 evidence, IF-11 bookings, IF-12 costs with IF-13 hire rule and charge, IF-15 decisions and IF-16 splits. Leave issues intact. | DEL-05-04 | versioned | proposed |
@@ -495,7 +495,7 @@ different machine.
 | DEL-02-02 | 1 | P10–P11 and two disposable revisions with stated authority, target and recovery copy. | Create one requested folder. Refuse stale or occupied targets. Report actual effects. Only a verified requested transfer changes the working source. Unknown authority leaves files alone. | Yes |
 | DEL-01-02 | 2 | DEL-01-01 basis, DEL-02-02 copy rules and the two organisations in PRD lines 455–457. | Start in conversation. Correct an unfamiliar record's use. Copy a practice and change its review requirement. The first bid keeps its basis and the copy confers no appointment. | Yes |
 | DEL-01-04 | 2 | DEL-01-01 source fields, an eight-hour estimate and an editable copy in the chosen tool. | Change hours, then rate independently. Restore the original, read its IF-07 version and flag a stale cache. Repeat on another machine for OBJ-006. | Yes locally |
-| DEL-02-01 | 2 | DEL-01-01 basis and independent site orders from Gauges, exercise 1. | Swap equal-cost orders, reorder correct rows, omit and duplicate a portion. Neither `w1` nor `W*` matches `W1`. Return the affected keys, units and gaps both ways. | Yes |
+| DEL-02-01 | 2 | DEL-01-01 basis, Gauges site orders and a sample invoice citing the undivided 1,500 order in exercise 6. | Swap equal-cost orders, reorder correct rows, omit and duplicate a portion. Neither `w1` nor `W*` matches `W1`. Return keys, units and gaps both ways. Match the invoice to the order by its literal key. With no site breakdown, leave each site's share unknown. Change the key alone and flag the mismatch. | Yes |
 | DEL-02-03 | 2 | DEL-02-02 file operations, Library layout and two selected deliverables from PRD lines 451–452. | Repeat after checkout. Restore folders, retain edits, flag missing work. Historical copies never enter the reader. Ambiguous live paths leave the answer incomplete. | Yes |
 | DEL-03-01 | 2 | DEL-01-01 labelled values, Gauges offer hours and independent rate arithmetic. | Eight hours at 75 USD per hour gives 600. Removing the rate leaves hours supported and cost open. Distinguish an absent purchase from an unpriced one. | Yes |
 | DEL-01-03 | 3 | DEL-01-02 practice, DEL-01-01 basis, DEL-03-01 price and DEL-02-02 file operation. | Show 600 USD for design alone, two drafts without file edits and a late reply naming its case. Withhold IF-18 and retain only the draft. Repeat on the host for OBJ-001. | Yes locally |
@@ -503,7 +503,7 @@ different machine.
 | DEL-02-06 | 3 | DEL-02-03 current paths, Library packages, a job choice, a local namesake and a sample listing for another edition. | Find the adopted edition with Workflows off. No silent fallback or execution. Recheck the source after a wait. Repeat with a real edition change for OBJ-009. | Yes locally |
 | DEL-02-05 | 4 | DEL-02-04 scoped work and P03's preliminary dimensions and certification example. | Layout remains supported while issue waits. Show the blocked activity and reason. A new reading can satisfy the same need. A changed purpose calls for authorised reconciliation. | Yes |
 | DEL-03-02 | 4 | DEL-03-01 cost basis, DEL-02-04 checked assignments and the two versions of testing terms in Gauges. | Two tests under one 1,500 order count once. Without split evidence the total stands and site costs and labour remain unknown. | Yes |
-| DEL-05-01 | 4 | DEL-01-01 basis, DEL-02-04 checked scope and supplied Gauges records R1, A1, P1 and B1. | Assemble from references. Find the replaced demonstration, later specialist choice and unchanged deadline. Without B1, A1 alone approves neither budget nor schedule. Repeat with calculations for OBJ-005. | Yes |
+| DEL-05-01 | 4 | DEL-01-01 basis, DEL-02-04 checked scope, DEL-03-01 design cost and supplied Gauges records R1, A1, P1 and B1. | In a separate offer trial, reference the calculated cost of eight design hours through IF-07. Remove the rate and restore it. The line goes from 600 to unknown and back without re-entry. R1 stays intact. Find the replaced demonstration, later specialist choice and unchanged deadline. Without B1, A1 alone approves neither budget nor schedule. Repeat with bookings and full costs for OBJ-005. | Yes |
 | DEL-06-01 | 4 | Pinned App, T3, Library and build tools. Try a sample from phase 1. DEL-01-03 supplies the real example for the full check. | Rebuild separately with each addition. Run applicable App checks from the first output. Verify both entries and their provenance. Change the App reference for the update trial. | No, full builds |
 | DEL-04-01 | 5 | DEL-02-05 release records, labelled durations and the Gauges calendar and precedence. | With access on day 4 and without resource or site sequencing limits the earliest handover is day 6. Flag a missing condition or circular chain. | Yes |
 | DEL-05-02 | 5 | DEL-05-01 baseline record, DEL-02-02 file protection and Gauges B1 and C1. | Interrupt the inquiry and add a note. Reopen without confirmation, preserving the note and pending state. Two copies of C1 give 4,900 on day 4 and 5,300 on day 5 with no budget write. | Yes |
@@ -610,7 +610,7 @@ the actual inputs leave the affected comparison open.
 
 ## Coverage & Telemetry
 
-**Revision G2.2 · 2027-01-01 UTC · Proposed**
+**Revision G2.3 · 2027-01-01 UTC · Proposed**
 
 | Measure | Value |
 | --- | --- |
@@ -645,10 +645,11 @@ and a file comparison. Keep general App behaviour and delivery checks
 separately examinable. Use explicit orders for small shared edits and
 retain no parallel implementation of a calculation. The owner can change
 the division, order, costs and open choices before further work.
-The first independent examination led to the shared value convention,
-explicit offer and forecast trials and earlier App checks. See the
-[round 1 reconciliation in PR #9](https://github.com/sgttomas/chirality-project/pull/9).
-Recheck and the Group 2 decision remain pending.
+The two examinations led to one worksheet value convention, earlier
+checks of invoice matches and offer references, and planned trials on the
+first App build. [PR #9](https://github.com/sgttomas/chirality-project/pull/9)
+records both rounds and the follow-up checks. The Group 2 decision
+remains open.
 
 ## Companion inventory
 
