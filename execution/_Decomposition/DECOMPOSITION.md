@@ -551,6 +551,31 @@ different machine.
 | DEL-05-04 | 9 | DEL-01-04 cases, DEL-05-02 decisions, DEL-05-03 costs, DEL-04-02 bookings, DEL-03-03 hire and Gauges actuals. Add DEL-07-01 for the change trial. | Without a notice, P1 assumptions give day 7 and 4,900. Expected access on day 14 gives day 16 and 5,800, nine days after plan and eight after contract. Day 15 gives day 17 and 5,900. Reopen the hire terms and repeat exercise 6 through the assembled forecast. No permission, entitlement or new baseline follows. | Yes |
 | DEL-06-06 | 10 | DEL-06-05 comparison, DEL-02-06 choice, DEL-04-03 alternatives, DEL-05-04 forecast copies and prior results for all supported tasks. | Detect a swapped order, stale case or lost task. A missing comparison leaves adoption open. Retain the job edition, methods and issued results across a successful change. | No, paired runs |
 
+### Three checks using the team's own records
+
+- **DEL-02-01 · Match across groupings.** In the [gauge offer and plan](../../docs/TWO_GAUGES.md#what-survived-award),
+  R1 groups design by task and P1 by site. Give the three rows distinct
+  local keys. Keep each key literal. Use the team's explanation that the
+  same 16 hours were split equally between Inlet and Outlet. Return the
+  correspondence and its grounds in both directions. Withhold the
+  explanation. The rows still total 16 hours on each side, but the
+  attribution of the offer hours to the sites is now unverified.
+- **DEL-02-04 · Check the combined responsibility.** In the
+  [generator example](../../docs/PROJECT_ONTOLOGY.md#who-checks-that-the-engine-can-come-out),
+  start with the brief and two extracts. Ask who checks clearance.
+  Confirm the gap with the leads. Try assigning the same combined check
+  twice and flag the overlap. With one agreed coordination scope, retain
+  both discipline checks. Have both recipients cite the same room model.
+  Revise the lift envelope. Recheck the tray route and clearance against
+  that revision while preserving the evidence for the earlier issue.
+- **DEL-05-04 · Join the job at day 4.** Use the [day 4 records](../../docs/ONBOARDING.md#joining-a-project-in-progress)
+  to reconcile Inlet test report I1, its T1 order line and the D4 accrual.
+  Withhold the order reference and flag the uncertain match. Distinguish
+  the issued offer R1, the B1 approvals, work performed through day 4,
+  the forecast based on N1 and the proposed budget increase. With only
+  the forecast and funding decision, leave entry permission, technical
+  acceptance of the work and commercial entitlement open.
+
 ### Who checks the combined result?
 
 Each carrier repeats the [accepted objective](#objectives-to-challenge)
@@ -583,10 +608,27 @@ Project input list and use the DEL-06-01 recipe to update the
 of `discoveryText.ts`. Check the actual writes, including any recipe
 edit. Leave upstream sources, the original choices and working build intact.
 
-From the first candidate and on every update run App's applicable
+From the first candidate and on every update run App's
 [direct checks](https://github.com/sgttomas/chirality-app/blob/43d2b9b5e4f375e594c3914a5d7bf4f2aebc6cac/package.json#L10-L18)
-(type checking, tests, offline build and browser tests) and frontend checks on
-the Project candidate, including the composed web sources. App's
+(type checking, tests, offline build and browser tests) and full frontend
+checks on Project, including the composed web sources. At A, use
+[`--full`](https://github.com/sgttomas/chirality-app/blob/43d2b9b5e4f375e594c3914a5d7bf4f2aebc6cac/tools/frontend.mjs#L162-L194)
+for chat, right panel, command palette, Office and PDF previews and the
+[restart and restore tests](https://github.com/sgttomas/chirality-app/blob/43d2b9b5e4f375e594c3914a5d7bf4f2aebc6cac/tools/frontend.mjs#L217-L252).
+Record skips as missing comparisons, including the three scroll tests
+when `availableParallelism()` is below eight. Run them on a suitable
+host before claiming coverage. Keep the actual desktop trials separate.
+
+For DEL-06-05 the compatibility lead derives the first set of tasks
+from [App's responsibilities and active requirements](https://github.com/sgttomas/chirality-app/blob/43d2b9b5e4f375e594c3914a5d7bf4f2aebc6cac/docs/PRD.md#L222-L400)
+(at A, sections 3 and 4, REQ-05 through REQ-11) and checks them against
+the capabilities actually supplied. Identify a task and observable result
+for each capability, including offline work. A missing task is a gap.
+Keep that comparison independent of the candidate's test list. Retain
+earlier tasks when App changes and cover additions in the selected revision.
+If App changes the commands, check which tests the new commands run.
+
+App's
 [offline test](https://github.com/sgttomas/chirality-app/blob/43d2b9b5e4f375e594c3914a5d7bf4f2aebc6cac/tests/offline.mjs#L11-L20)
 opens `dist/Chirality.html`. Compare the inventoried file byte for byte
 with that test input and App's standalone output. Run the browser checks
@@ -649,7 +691,7 @@ the actual inputs leave the affected comparison open.
 
 ## Coverage & Telemetry
 
-**Revision G3.1 · 2027-01-01 UTC · Prepared for independent audit**
+**Revision G3.2 · 2027-01-01 UTC · Prepared for independent audit**
 
 | Measure | Value |
 | --- | --- |
@@ -717,7 +759,9 @@ selection authorised for setup.
 - Keep [Product Structure](#product-structure), [Interface Register](#interface-register)
   and [Allocation](#allocation) together in the structure file named
   by the project's entry instructions. Retain stewards, interface
-  conditions and coarse roots.
+  conditions and coarse roots. Identify `tools/job/` and `tools/verify/`
+  as product sources for MOD-10 and MOD-13 in the entry instructions.
+  Keep development-only checks outside those two roots.
 - Match each selected deliverable's ID across its register row, folder,
   `deliverable_id` in `ScopeOfWork.md` and `id` in `deliverable.yaml`.
   Carry scope and objective references, anticipated outputs and
@@ -730,6 +774,17 @@ selection authorised for setup.
   into the receiving declarations. Check each applicable pair and its
   phase hints. A module dependency alone creates no deliverable need.
   A need commits no supplier.
+
+The integration lead named for DEL-06-06 coordinates the combined
+examinations throughout development. The [objective carriers](#who-checks-the-combined-result)
+remain responsible for their own comparisons. At setup, reference the
+check by objective ID in the carrier deliverable's verification entries.
+For a role, use DEL-01-03 for OBJ-001, DEL-04-03 for OBJ-004, DEL-05-01
+for OBJ-005, DEL-01-04 for OBJ-006 and DEL-06-04 for OBJ-010. The
+planning and estimating integration lead carries OBJ-004 across both
+packages. A reference identifies where to find the check. Run each
+stage when its inputs are ready and report the evidence on the PR
+that exercises it. Later trials stay open after an earlier local check.
 
 ## Companion inventory
 

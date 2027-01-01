@@ -88,8 +88,10 @@ and two drawing extracts.
 > a section showing the clearance? Who checks the two designs together?
 
 The manager and both leads confirm that nobody has taken on the combined
-check. They agree with the project engineer to include it in the
-engineer's scope of work for design coordination.
+check. On this job the project management package includes a design
+coordination deliverable. The project engineer agrees with the manager
+and leads to include the clearance check in that scope. Each discipline
+retains responsibility for its own design.
 
 Mechanical marks the space needed for the lift in the room model.
 Electrical uses it to adjust the tray route and sends back the revised
