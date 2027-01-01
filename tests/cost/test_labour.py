@@ -4,6 +4,7 @@ from pathlib import Path
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
+import unicodedata
 import unittest
 
 from openpyxl import load_workbook
@@ -108,6 +109,15 @@ class LabourEstimate(unittest.TestCase):
                    "H15": "UNKNOWN", "I15": "UNKNOWN", "J15": "Enter scope"})
             trial("space_in_unit", {"C14": " \t\u00a0 "}, {**missing, "J14": "Enter unit"})
             trial("text_with_space", {"B8": "Two\u00a0gauges", "B14": "Inlet\u00a0design"}, design)
+            invisible = "".join(c for c in map(chr, range(32, sys.maxunicode + 1))
+                                if c.isspace() or unicodedata.category(c) == "Cf")
+            for field, value in (("B8", "\u2003"), ("C8", "\ufeff"), ("F8", "\u2060"),
+                                 ("I8", "\u00ad"), ("C9", invisible + "\t\n ")):
+                trial("format-" + field, {field: value}, {**missing, "D10": "UNKNOWN", "H10": "UNKNOWN"})
+            trial("empty_description", line(15, "\u3000", "gauge", 1, 8, 0, 75),
+                  {"B5": 8, "C5": 600, "F5": "OPEN", "I15": "UNKNOWN", "J15": "Enter scope"})
+            trial("format_unit", {"C14": "\u200b\u2009"}, {**missing, "J14": "Enter unit"})
+            trial("local_names", {"B8": "موقع", "B14": "\u200b設計", "C14": "台"}, design)
             trial("other_work", {"B14": "Hand over data", "C14": "job"},
                   {**design, "H2": "EDITED EXAMPLE   /   RECHECK BASIS"})
             trial("purchase", {"J10": "UNKNOWN"}, {**design, "F5": "OPEN"})
@@ -152,7 +162,7 @@ class LabourEstimate(unittest.TestCase):
             edit(original, rate, {"G14": 80})
             edit(saved / "missing-rate.xlsx", restore, {"G14": 75})
             blank_job = folder / "blank-job-reopened.xlsx"
-            edit(original, blank_job, {"B8": "\u00a0"})
+            edit(original, blank_job, {"B8": "\u00a0\u2003\u200b\ufeff"})
             filled = folder / "filled.xlsx"
             edit(saved / starter.name, filled, {
                 "B8": "Test job", "C8": "Option A", "F8": "Notes · A1", "I8": "Team",

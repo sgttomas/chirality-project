@@ -5,7 +5,10 @@ import json
 from pathlib import PurePosixPath
 
 
-ENTRY_FILES = {"agents.md", "agents.override.md", "claude.md", "gemini.md", "init-prompt.md"}
+ENTRY_FILES = {
+    "agent.md", "agents.md", "agents.override.md", "claude.md", "claude.local.md",
+    "gemini.md", "init-prompt.md", "qwen.md",
+}
 
 
 def fingerprint(data):

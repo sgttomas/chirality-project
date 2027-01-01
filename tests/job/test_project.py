@@ -1,18 +1,24 @@
 """Try the extracted kit from outside the software checkout."""
 
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 from zipfile import ZipFile
 
 from openpyxl import load_workbook
 
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "tools"))
+import pack_project
+
+
 SITE = "execution/PKG-01/DEL-01-01"
 PLAN = "execution/PKG-02/DEL-02-01"
 REGISTER = "execution/_Decomposition/Deliverables.csv"
@@ -78,14 +84,17 @@ class StartProject(unittest.TestCase):
         companion.unlink()
         self.assertIn("contract.md", self.command("methods", refuse=True))
 
-    def test_packer_refuses_an_existing_archive_before_building(self):
+    def test_packer_checks_the_destination_before_building(self):
         destination = self.job.parent / "Prior.zip"
         destination.write_bytes(b"prior version")
-        result = subprocess.run([sys.executable, "-B", "tools/pack_project.py", destination],
-                                cwd=ROOT, capture_output=True, timeout=30)
-        self.assertNotEqual(result.returncode, 0)
-        self.assertIn(b"already exists", result.stderr)
-        self.assertEqual(result.stdout, b"")
+        library = Path(os.environ["CHIRALITY_LIBRARY"]).resolve()
+        with patch.object(pack_project, "estimates") as build:
+            with self.assertRaisesRegex(FileExistsError, "already exists"):
+                pack_project.pack(library, destination)
+            with self.assertRaisesRegex(NotADirectoryError, "existing folder"):
+                pack_project.pack(library, self.job / "Missing" / "Kit.zip")
+            build.assert_not_called()
+        self.assertFalse((self.job / "Missing").exists())
         self.assertEqual(destination.read_bytes(), b"prior version")
 
     def test_two_drafts_one_requested_save(self):
@@ -131,7 +140,8 @@ class StartProject(unittest.TestCase):
         self.command(*save, *args, data=data, refuse=True)
         for name in ("../escape.md", ".git/config.md", "skills/method.md",
                      "workflows/draft.yaml", "AGENTS.md", "Elsewhere/CLAUDE.md",
-                     "GEMINI.md", "Agents.Override.md", "init-prompt.md"):
+                     "GEMINI.md", "Agents.Override.md", "init-prompt.md",
+                     "CLAUDE.local.md", "Folder/AGENT.md", "QWEN.md"):
             self.command("save", self.job, name, *RECIPIENT, data=data, refuse=True)
         error = self.command("save", self.job, "Brief 2.md", *RECIPIENT, data=b"\xff", refuse=True)
         self.assertIn("UTF-8", error)

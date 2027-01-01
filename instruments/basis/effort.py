@@ -2,7 +2,7 @@
 
 from openpyxl.worksheet.datavalidation import DataValidation
 
-from instruments.basis.labels import name_cell, nonblank_text
+from instruments.basis.labels import define_blank_characters, name_cell, nonblank_text
 
 
 def number(ref):
@@ -19,6 +19,7 @@ def choices(sheet, address, items):
 
 def bind_basis(sheet, rows):
     """Expose the checked state and the original fields together by name."""
+    define_blank_characters(sheet.parent)
     labels = {
         "B8": "Job", "C8": "Case", "F8": "SourceRevision", "I8": "Estimator",
         "C9": "Basis", "C10": "EffortSupport", "D10": "EffortState",

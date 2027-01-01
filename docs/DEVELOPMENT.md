@@ -89,6 +89,14 @@ packages that parser and its licence, and supplies the Library's
 methods, roles, tools, supporting documentation and notices alongside
 the jobs. It never installs a Skill or enables a Workflow.
 
+In both workbooks a required label, key or unit needs some text beyond
+whitespace and formatting controls. The generator uses Python's Unicode
+data for separators, controls and format characters. The workbook keeps
+the resulting list in the `BlankCharacters` name and recalculates the
+presence check after edits. Literal comparisons use the original cells.
+For example, a space alone cannot identify an order, and an extra space
+inside an order number still matters.
+
 Run `python3 -B tests/job/test_project.py -v` to build and exercise a
 fresh copy outside the repository. Use Python 3.10+ with PyYAML on
 a POSIX system for the helper. It assumes a trusted local tool, an
