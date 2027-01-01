@@ -48,8 +48,9 @@ own scope, objectives and identifiers.
 ## Structured scope of work
 
 `SourceRef` cites the pinned PRD by line and the decision where relevant.
-`IN` covers outcomes in the proposal, including the required Project build.
-Ordinary tools or Skills may already meet individual delivery needs.
+`IN` covers outcomes within the accepted basis, including the Project
+build. Ordinary tools or Skills may already meet individual delivery
+needs. Which additional software they warrant remains open.
 `OUT` records first-scope exclusions. `TBD` leaves further software undecided.
 Profiles and jobs stay outside the product repository.
 
@@ -64,7 +65,7 @@ Profiles and jobs stay outside the product repository.
 | SOW-005 | IN | From a brief, show supported work, exclusions, assumptions, constraints and decisions needed for an estimate or date. | P01 192–204 |
 | SOW-006 | IN | Join an existing job at the date in question. Reconcile identifiers and distinguish issued, authorised, performed, forecast and proposed work. | P01 192–208 |
 | SOW-007 | IN | Preserve the basis of retained work in the job root, including responsible people, source revisions and retrievable profile revision or practices used. Explain a chat-only answer's basis in chat without changing files. | 67, P01 192–200, P10 328–335, 343–346 |
-| SOW-008 | IN | Support the five Skills of the selected Library edition from design basis to agreed breakdown and requested setup within their role limits. Recheck sources on return with or without a T3 Workflow. | 42–45, P01 210–214 |
+| SOW-008 | IN | Support the five Skills in the Library edition the team adopted for the job, from design basis to agreed breakdown and requested setup. Respect role limits and recheck sources on return with or without a T3 Workflow. | 42–45, 109–110, P01 210–214 |
 | SOW-009 | IN | On request for a new engineering job, provide `Work/` beside each deliverable's `ScopeOfWork.md` and `deliverable.yaml`, plus `skills/`, `tools/` and `workflows/` at the job root. | P01 216–222 |
 | SOW-010 | IN | Repeat setup to restore omitted folders, preserving local files and flagging conflicts or missing work. | P01 200, 224–225 |
 | SOW-011 | IN | Exclude examples and archives from queries and checks of current work, even with matching identifiers. | P01 226–227, 452 |
@@ -116,14 +117,14 @@ Profiles and jobs stay outside the product repository.
 
 | ScopeItemID | InOutStatus | Statement | SourceRef |
 | --- | --- | --- | --- |
-| SOW-057 | IN | Provide a Project-specific build of App's custom frontend for T3 Code. Extend that build where a delivery task warrants a new interaction. | 28–33, 57–62, P10 337–341 |
-| SOW-058 | IN | Retain all general App capabilities, including the standalone offline method workspace. Let people develop instruments without setting up an organisation or job. | 33–36, 447 |
+| SOW-057 | IN | Provide a Project-specific build of App's custom frontend for T3 Code. | 28–33, P10 337–341 |
+| SOW-058 | IN | Retain all general App capabilities. Provide the standalone method workspace as a separate file usable offline without T3. Let people develop instruments without setting up an organisation or job. | 33–36, 447 |
 | SOW-059 | IN | Take updates by changing a versioned reference to App source. Keep Project additions separate so maintainers can rebuild without copying changes by hand. | 82–85, P10 337–338 |
-| SOW-060 | IN | Identify each build's Project and App revisions, matching T3 Code version and Library edition selected by App. | 85–87 |
+| SOW-060 | IN | Identify the Project revision, App revision and Library edition for both the frontend and the offline file. Identify the matching T3 Code version for the frontend. | 33–36, 85–87 |
 | SOW-061 | IN | Compare proposed and current App, desktop and Library versions. Build in a new location. Test desktop changes in a separate environment, keeping the working combination available. | 90–94, 449 |
-| SOW-062 | IN | On the first build and every update, run App's general checks on Project and compare identical tasks in the selected App and Project builds on their matching desktop. | 87–88, 95–97 |
-| SOW-063 | IN | Exercise Project additions on copies of saved work. Compare updates with the last working combination, each on its matching desktop. | 97–99, 447–448 |
-| SOW-064 | IN | Adopt only when App and Project checks pass for new and existing capabilities. Losing a general capability fails the update even if App dropped it. Only the Project owner can change this requirement. | 100–104, 448 |
+| SOW-062 | IN | On the first build and every update, run App's general checks on Project, including offline checks on the file Project supplies. Compare identical tasks in App and Project, using the matching desktop for hosted tasks. | 33–36, 87–88, 95–97, 447 |
+| SOW-063 | IN | Exercise Project additions on copies of saved work. Repeat the last adopted version's general App and delivery tasks on the candidate, even if App dropped a check. Compare results across versions, each frontend on its matching desktop. | 95–104, 447–448 |
+| SOW-064 | IN | Adopt only when App and Project checks pass for new capabilities and those previously supported. Losing a general capability fails the update even if App dropped it. Only the Project owner can change this requirement. | 100–104, 448 |
 | SOW-065 | IN | Preserve each job's recorded basis across Library updates. Its team decides whether to adopt a different method or edition. | 109–110 |
 | SOW-066 | IN | Show the build's source, version, builder, access and who can change it. Keep host reporting and sharing choices visible. The person responsible for the desktop decides whether to trust and select Project separately from App. | 114–121 |
 | SOW-067 | IN | Before asking for trust, check the build against an independently retained inventory digest and verify installed desktop identity and version. Refuse mismatches without loading. | 114–121, 449 |
@@ -139,11 +140,11 @@ Profiles and jobs stay outside the product repository.
 | SOW-046 | OUT | Run simulations. | 431–433 |
 | SOW-047 | OUT | Optimise a roster. | 431–433 |
 | SOW-055 | OUT | Impose a fixed intake, catalogue of relationships, execution path or reporting cycle. Teams may develop their own. | PR #8, Excluded portions, 134–139, P01 187–190, P08 316–317 |
-| SOW-056 | OUT | Require changes to App itself, a new Project panel, separate desktop, new editor, automated approval service, shared server or database, purchasing suite, dashboard catalogue, embedded dashboard, live selection or unsaved workbook state for the first job. | PR #8, Excluded portions, 57–59, 155–157, P10 337–341, 438–441 |
+| SOW-056 | OUT | Require changes to App itself, a new Project panel, a dedicated Project desktop application, new editor, automated approval service, shared server or database, purchasing suite, dashboard catalogue, embedded dashboard, live selection or unsaved workbook state for the first job. | PR #8, Excluded portions, 57–59, 155–157, P10 337–341, 438–441 |
 | SOW-048 | TBD | Dedicated software for recurring controls and reporting. | P13 388–398 |
 | SOW-049 | TBD | Software to administer a change through disposition. | P14 400–410 |
 | SOW-050 | TBD | Dedicated closure and handover software. | P15 412–417 |
-| SOW-051 | TBD | A dedicated interaction in the Project build if users repeatedly lose the examined revision. Try it with them before a separate decision. | 57–62, P10 337–341, 501–506 |
+| SOW-051 | TBD | A delivery-specific interaction in the Project build, such as showing which forecast revision a planner examined. Demonstrate the gap, try the change with practitioners and obtain a separate decision before committing to it. | PR #8, Not accepted, 57–62, P10 337–341, 501–506 |
 | SOW-052 | TBD | Additional calendars. | 507–511 |
 | SOW-053 | TBD | Additional currencies. | 507–511 |
 | SOW-054 | TBD | New risk models. | 507–511 |
@@ -162,9 +163,9 @@ scope items. The examples exercise selected conditions within them.
 | OBJ-005 | Recover the offer. Identify the handover replacing the demonstration despite equal hours, the separate choice of specialist and the evidence for baseline approval. | SOW-028–SOW-030 |
 | OBJ-006 | Save a local Skill, tool and workflow. A colleague finds the chosen versions through job instructions despite a namesake. Neither step starts a run. Switch hire rules, identify the earlier reply's case, reject a stale result and reproduce 5,800 versus a conditional 5,050 USD without App. | SOW-031–SOW-039 |
 | OBJ-007 | Join the gauge job at day 4 and recover the interrupted assessment from records effective then. Reconcile 2,750 incurred and 3,050 remaining. Forecast day 16 against days 7 and 8 while access remains unconfirmed. Given duplicate evidence of one 400 USD increase effective day 5, compare against 4,900 on day 4 and 5,300 on day 5. | SOW-006, SOW-039–SOW-044 |
-| OBJ-008 | Change the App source reference and rebuild. Try the improvement in both products. Without onboarding, edit a Skill offline, save Markdown and reopen it in Project. Compare copies of two saved forecasts and catch swapped site assignments against the orders. | SOW-027, SOW-035, SOW-057–SOW-063 |
-| OBJ-009 | Remove offline editing from both candidates. Compare with the last working version and reject the update despite agreement between candidates. After a separate update that changes the Library edition, recover the job's original method and issued result. | SOW-062–SOW-065, SOW-070 |
-| OBJ-010 | Test a desktop upgrade in isolation. Refuse the old build on the new desktop without loading it. Let the operator inspect and decide whether to select the candidate. Check the bundled frontend after restart. Recover the verified old pairing or, without the old desktop, T3 access alone. Check saved work after each switch. | SOW-060–SOW-061, SOW-066–SOW-070 |
+| OBJ-008 | Change the App source reference and rebuild. Try the improvement in both products. With T3 closed and no organisation or job set up, edit a Skill in the identified offline file supplied with Project. Save the Markdown and reopen it in the Project frontend. Compare copies of two saved forecasts and catch swapped site assignments against the orders. | SOW-027, SOW-035, SOW-057–SOW-063 |
+| OBJ-009 | Remove offline editing from both candidates and its check from the new App revision. Repeat the earlier editing task and reject the update. After a separate update that changes the Library edition, recover the job's original method and issued result. | SOW-062–SOW-065, SOW-070 |
+| OBJ-010 | Test a desktop upgrade in isolation. Restore the bundled frontend before upgrading. Refuse the old build on the new desktop without loading it. Let the operator inspect and decide whether to select the candidate. Recover the verified old pairing. In a separate trial without the old desktop, restore T3's bundled frontend and check access after restart. Check saved work after each switch. | SOW-060–SOW-061, SOW-066–SOW-070 |
 
 ## Evidence and open choices
 
@@ -177,8 +178,9 @@ The owner can reconsider SOW-048–SOW-054 with evidence from use.
   frontend. Project maintains its additions and verifies each combination.
   By agreement, shared improvements can return through App updates.
   Project maintainers still need to choose how to bring in source,
-  apply additions and repeat checks. The examined App supplies no Project
-  plug-in interface (PRD lines 106–110, 485–489).
+  apply additions and repeat checks. Whether Project supplies App's
+  offline file unchanged or extends it remains open. The examined App
+  supplies no Project plug-in interface (PRD lines 33–36, 106–110, 485–489).
 - **Update evidence** (OBJ-008–OBJ-010). PR #8 reports that App's verifiers
   rejected mismatched T3 versions in a synthetic comparison across 0.1.17
   and 0.1.18. The combined Project build, preservation of capabilities,
