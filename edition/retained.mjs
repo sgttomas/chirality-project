@@ -82,6 +82,7 @@ export function destinations(args, sources) {
       assert(relative(root, target).startsWith(".." + sep), "Build outside source trees: " + path);
     }
     for (let dir = dirname(target); dir !== dirname(dir); dir = dirname(dir)) {
+      assert(!dir.toLowerCase().endsWith(".app"), "Build outside application bundles: " + path);
       assert(!lstatSync(join(dir, "inventory.json"), { throwIfNoEntry: false }),
         "Build outside existing inventories: " + path);
     }

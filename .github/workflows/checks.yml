@@ -75,13 +75,13 @@ jobs:
           /usr/bin/python3 -B tools/test_setup.py
           if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]] ||
              ! git diff --quiet "$BASE_COMMIT...HEAD" -- edition tests/edition tools/verify tools/check_edition.mjs .github/workflows/checks.yml; then
-            echo "Run the disposable App build for the selected revision"
+            echo "Run the paired build and verification in temporary storage"
             echo "edition=true" >> "$GITHUB_OUTPUT"
           else
             echo "No edition input changed. Fast comparisons only."
           fi
 
-      # Warrant: Exercise the guide change in the bundled web client and the original standalone application.
+      # Warrant: Exercise both outputs, then verify the sealed pair against the build receipt.
       - name: Build and test both outputs from pinned sources
         if: steps.checks.outputs.edition == 'true'
         timeout-minutes: 35
@@ -91,13 +91,22 @@ jobs:
           APP_VERIFIER: ${{ runner.temp }}/verified-app
           CHROME: /usr/bin/google-chrome
         run: |
+          set -eo pipefail
           tag="v$(node -p 'require("./edition/selection.json").t3.version')"
           [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
           git init --quiet --bare "$T3_SOURCE"
           git -C "$T3_SOURCE" fetch --no-tags --depth=1 https://github.com/pingdotgg/t3code.git "refs/tags/$tag:refs/tags/$tag"
           mkdir -p "$HOME/.cache"
           mkdir "$APP_VERIFIER"
-          git -C "$APP_SOURCE" archive "$(node -p 'require("./edition/selection.json").app')" | tar xf - -C "$APP_VERIFIER"
+          app=$(node -p 'require("./edition/selection.json").app')
+          git --no-replace-objects -C "$APP_SOURCE" archive "$app" | tar xf - -C "$APP_VERIFIER"
           (cd "$APP_VERIFIER" && npm ci --ignore-scripts --no-audit --no-fund)
           node --test tests/edition/verify.test.mjs
-          LIBRARY_SOURCE="$CHIRALITY_LIBRARY" node edition/trial.mjs
+          pair="$RUNNER_TEMP/pair"
+          evidence="$RUNNER_TEMP/evidence"
+          LIBRARY_SOURCE="$CHIRALITY_LIBRARY" node edition/trial.mjs --retain "$pair" "$evidence" CI | tee "$RUNNER_TEMP/build.log"
+          receipt="$(tail -1 "$RUNNER_TEMP/build.log")"
+          node tools/verify/project.mjs "$pair" "$evidence" --files \
+            --project "$HEAD_COMMIT" --app "$app" --builder CI \
+            --inventory "$(jq -er .inventorySha256 <<< "$receipt")" \
+            --binding "$(jq -er .bindingSha256 <<< "$receipt")"

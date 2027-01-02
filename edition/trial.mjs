@@ -168,7 +168,8 @@ function trial(work, args) {
   appRevision(app, APP_SOURCE, true);
   assert.equal(cleanProject(project), plan.project, "Project revision changed during build");
   const hashes = retain(plan, verified, readFileSync(join(app, "dist/edited.md")));
-  console.log("Retain these digests independently", { ...plan, ...hashes });
+  console.log("Retain these digests independently");
+  console.log(JSON.stringify({ ...plan, ...hashes }));
 }
 
 if (import.meta.main) {

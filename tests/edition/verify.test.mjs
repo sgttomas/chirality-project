@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
 import { hash } from "node:crypto";
 import {
-  chmodSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync,
+  chmodSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, renameSync, rmSync, writeFileSync,
 } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -77,10 +77,10 @@ test("operator command uses the selected App verifier, reads both outputs and le
     const { bindingSha256 } = retain({ output, evidence, project, builder },
       { output, app: selection.app, digest, edit: sha(saved) }, saved);
     const pins = { project, app: selection.app, inventory: digest, binding: bindingSha256, builder };
-    function run(changes = {}, desktop) {
+    function run(changes = {}, desktop, candidate = output) {
       const inputs = Object.entries({ ...pins, ...changes }).flatMap(([key, value]) =>
         value === undefined ? [] : ["--" + key, value]);
-      const result = spawnSync(process.execPath, ["tools/verify/project.mjs", output, evidence,
+      const result = spawnSync(process.execPath, ["tools/verify/project.mjs", candidate, evidence,
         ...inputs, ...(desktop ? ["--desktop", desktop] : ["--files"])], { encoding: "utf8" });
       assert.equal(result.signal, null);
       return result;
@@ -98,6 +98,15 @@ test("operator command uses the selected App verifier, reads both outputs and le
     reject({ binding: undefined }, /independent binding/);
     reject({ app: "0".repeat(40) }, /Different selected App/);
     reject({ project: "0".repeat(40) }, /binding disagrees/);
+    const tree = execFileSync("git", ["rev-parse", "HEAD^{tree}"], { encoding: "utf8" }).trim();
+    const bindingFile = join(evidence, "binding.json");
+    const originalBinding = readFileSync(bindingFile);
+    const changed = JSON.stringify({ ...JSON.parse(originalBinding), project: tree });
+    chmodSync(bindingFile, 0o600);
+    writeFileSync(bindingFile, changed);
+    reject({ project: tree, binding: sha(changed) }, /Select a Project commit/);
+    writeFileSync(bindingFile, originalBinding);
+    chmodSync(bindingFile, 0o400);
     for (const [path, reason] of [
       [join(output, "web/skills.js"), /Inventory mismatch/],
       [join(output, "Chirality.html"), /binding disagrees/],
@@ -129,9 +138,18 @@ test("operator command uses the selected App verifier, reads both outputs and le
       bundle("com.t3tools.t3code", "0.0.1");
       reject({}, /Desktop changed/, desktop);
       bundle("com.t3tools.t3code", version);
-      const matching = run({}, desktop);
+      const matching = run({}, desktop + "/");
       assert.equal(matching.status, 0, matching.stderr);
       assert.match(matching.stdout, /No frontend was loaded or selected/);
+      const nested = join(contents, "pair");
+      renameSync(output, nested);
+      try {
+        const refused = run({}, desktop, nested);
+        assert.equal(refused.status, 1);
+        assert.match(refused.stderr, /outside the build/);
+      } finally {
+        renameSync(nested, output);
+      }
     } else {
       reject({}, /requires macOS/, desktop);
     }

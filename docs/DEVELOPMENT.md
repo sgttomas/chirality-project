@@ -280,8 +280,11 @@ and on manual dispatch. The fast comparison has a ten-minute timeout
 and no path exclusions. It obtains the public Library archive and App
 revision on a fresh runner with read-only repository access.
 
-Changes to `edition/`, its tests, its import check or the workflow also
-run the disposable build. Manual dispatch always includes it. The job's
+Changes to `edition/`, its tests, `tools/verify/`, the import check or
+the workflow also run the retained build in temporary storage. The
+runner uses the printed digests to check the sealed pair and its binding
+before discarding the build. This exercises the handoff only. The operator
+needs independent evidence. Manual dispatch always includes it. The job's
 45-minute limit includes setup and both comparisons. The build step can
 use up to 35 minutes of the remaining time. A push without a usable base
 requires a separate comparison against a known revision. A failed fetch

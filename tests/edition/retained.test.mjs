@@ -8,7 +8,7 @@ import {
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
-import { appRevision, destinations, retain } from "../../edition/retained.mjs";
+import { appRevision, cleanProject, destinations, retain, snapshotEdition } from "../../edition/retained.mjs";
 import selection from "../../edition/selection.json" with { type: "json" };
 import { driver } from "../../edition/trial.mjs";
 
@@ -26,6 +26,7 @@ test("preserve the trial and refuse existing, aliased or nested destinations bef
   const previous = join(folder, "previous");
   mkdirSync(sources);
   mkdirSync(previous);
+  mkdirSync(join(folder, "Desktop.app/Contents"), { recursive: true });
   writeFileSync(join(previous, "inventory.json"), "prior");
   symlinkSync(sources, join(folder, "alias"), "dir");
   symlinkSync(output, join(folder, "dangling"), "dir");
@@ -33,7 +34,8 @@ test("preserve the trial and refuse existing, aliased or nested destinations bef
     destinations(["--retain", out, records, builder], [sources]);
   assert.equal(destinations([], [sources]), null);
   assert.deepEqual(locate(output), { output, evidence, builder: "test" });
-  for (const path of ["pair", sources, join(folder, "dangling"), join(sources, "new"),
+  for (const path of ["pair", sources, join(folder, "Desktop.app/Contents/build"),
+    join(folder, "dangling"), join(sources, "new"),
     join(folder, "alias/new"), join(previous, "next")]) {
     assert.throws(() => locate(path));
     assert.throws(() => locate(output, path));
@@ -43,6 +45,27 @@ test("preserve the trial and refuse existing, aliased or nested destinations bef
   assert.throws(() => destinations([output], [sources]), /--retain/);
   assert(!existsSync(output) && !existsSync(evidence));
   assert.equal(readFileSync(join(previous, "inventory.json"), "utf8"), "prior");
+});
+
+test("only a clean Project commit can supply the retained recipe", (t) => {
+  const folder = scratch(t);
+  const project = join(folder, "checkout");
+  const snapshot = join(folder, "snapshot");
+  mkdirSync(project);
+  mkdirSync(snapshot);
+  const head = execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim();
+  const git = (...args) => execFileSync("git", ["-C", project, ...args]);
+  git("init", "-q");
+  git("fetch", "-q", "--depth=1", "--no-tags", process.cwd(), head);
+  git("checkout", "-q", "--detach", head);
+  assert.equal(cleanProject(project), head);
+  const recipe = join(project, "edition/trial.mjs");
+  const copy = snapshotEdition(project, head, snapshot);
+  assert.deepEqual(readFileSync(join(copy, "trial.mjs")), readFileSync(recipe));
+  writeFileSync(join(project, "unexpected"), "untracked");
+  assert.throws(() => cleanProject(project), /clean Project/);
+  writeFileSync(recipe, "// changed");
+  assert.throws(() => snapshotEdition(project, head, folder), /input changed/);
 });
 
 function fixture(t) {

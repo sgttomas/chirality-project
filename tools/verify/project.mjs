@@ -9,7 +9,7 @@ import { parseArgs } from "node:util";
 import { appRevision } from "../../edition/retained.mjs";
 import selection from "../../edition/selection.json" with { type: "json" };
 
-const source = resolve(import.meta.dirname, "../..");
+const source = realpathSync(resolve(import.meta.dirname, "../.."));
 const sha = (bytes) => hash("sha256", bytes);
 const oid = /^[a-f0-9]{40}$/;
 const digest = /^[a-f0-9]{64}$/;
@@ -54,8 +54,11 @@ export async function inspect(output, evidence, pins, desktop) {
   checkBinding(bytes, pins, read(join(folder, "Chirality.html")));
   assert.equal(read(join(records, "inventory.sha256")).toString(), pins.inventory + "\n",
     "Retained inventory digest differs");
-  const chosen = execFileSync("git", ["--no-replace-objects", "-C", source, "show",
-    pins.project + ":edition/selection.json"], { env: { PATH: process.env.PATH } });
+  const git = (...args) => execFileSync("git", ["--no-replace-objects", "-C", source, ...args],
+    { env: { PATH: process.env.PATH } });
+  assert.equal(git("cat-file", "-t", pins.project).toString().trim(), "commit",
+    "Select a Project commit");
+  const chosen = git("show", pins.project + ":edition/selection.json");
   assert.deepEqual(JSON.parse(chosen), selection, "Use the Project selection for this build");
   const inventory = read(join(folder, "inventory.json"));
   assert.equal(sha(inventory), pins.inventory, "Inventory changed");
@@ -72,9 +75,12 @@ export async function inspect(output, evidence, pins, desktop) {
   let installed;
   if (desktop !== undefined) {
     assert(process.platform === "darwin", "Installed desktop verification requires macOS");
-    assert(isAbsolute(desktop) && desktop.endsWith(".app"), "Supply an absolute installed .app path");
+    assert(isAbsolute(desktop), "Supply an absolute installed .app path");
     const path = realpathSync(desktop);
+    assert(path.endsWith(".app"), "Supply an installed .app bundle");
     independent(path, folder);
+    independent(folder, path);
+    independent(records, path);
     installed = { path, bundle: upstream.bundleId, version: installedVersion(path) };
   }
   const checked = verify(folder, installed ? installed.version : version, pins.inventory);
