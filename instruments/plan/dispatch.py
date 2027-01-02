@@ -50,10 +50,13 @@ def _ordered(sheet):
         why = f'IF(COUNTIF({eligibility},"Order")>0,"Sequence",IF(Plan!D6>0,"Cut day","Check links"))'
         for state, label in reversed(causes):
             why = f'IF(COUNTIF({states},"{state}")>0,"{label}",{why})'
+        # If no day has supported limits, even an activity waiting on an
+        # earlier booking cannot be diagnosed as a precedence delay alone.
+        unknown = f'OR(COUNTIF({states},"Unknown")>0,COUNTIF($S$10:$S$40,"VALUE")=0)'
         show(54, f'IF(COUNTIF({states},"Conflict")>0,"Check actual",'
              f'IF(COUNTIF({eligibility},"Open")>0,"Check predecessor",IF({col}50>0,"Actual",'
              f'IF(ISNUMBER({col}53),IF({col}53={source("Plan","O")},"On logic date","Wait · "&{why}),'
-             f'IF(COUNTIF({states},"Unknown")>0,"Capacity unknown","Unserved by 31 · "&{why})))))')
+             f'IF({unknown},"Capacity unknown","Unserved by 31 · "&{why})))))')
 
 
 def _working(sheet):
@@ -104,6 +107,10 @@ def _daily_slot(sheet, day, col, left):
     sheet[f"{col}{DONE+t}"] = f'=IF(AND({col}$45>0,{col}{WORKED+t}={col}$8),1,0)'
 
 
+def _unspecified(ref):
+    return f'OR(ISBLANK({ref}),EXACT({ref},"UNKNOWN"))'
+
+
 def _daily_limits(sheet, day):
     t = day - 10
     put(sheet, f"A{day}", t+1, PALE, MUTED, bold=True)
@@ -111,7 +118,10 @@ def _daily_limits(sheet, day):
     ready = f"D{READY+t}:M{READY+t}"
     for col, demand, used, top, qty in (("B", "P", "N", CREWS, 6), ("C", "Q", "O", KITS, 7)):
         default = f"Plan!${col}$6"
-        put(sheet, f"{col}{day}", f'=IF({whole(default)},{default},"UNKNOWN")', INPUT, BLUE)
+        # An unused resource can have an unknown limit. Carry malformed
+        # defaults through to the same check as malformed daily overrides.
+        put(sheet, f"{col}{day}", f'=IFERROR(IF({whole(default)},{default},'
+            f'IF({_unspecified(default)},"UNKNOWN","Check limit")),"Check limit")', INPUT, BLUE)
         sheet[f"C{top+t}"] = 0
         put(sheet, f"{used}{day}", f'=M{top+t}', MINT, TEAL, bold=True)
         put(sheet, f"{demand}{day}", f'=SUMPRODUCT(({ready}="Ready")+({ready}="Order"),D${qty}:M${qty})', PALE)
@@ -119,8 +129,7 @@ def _daily_limits(sheet, day):
 
     def capacity(limit, demand):
         ref = f"{limit}{day}"
-        return (f'OR({whole(ref)},AND({demand}{day}=0,'
-                f'OR(ISBLANK({ref}),EXACT({ref},"UNKNOWN"))))')
+        return f'OR({whole(ref)},AND({demand}{day}=0,{_unspecified(ref)}))'
 
     check = f'AND({prior}CapacityState="VALUE",{capacity("B","P")},{capacity("C","Q")})'
     put(sheet, f"S{day}", f'=IFERROR(IF({check},"VALUE","UNKNOWN"),"UNKNOWN")', PALE, MUTED)

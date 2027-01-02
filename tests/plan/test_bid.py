@@ -130,6 +130,8 @@ class CombinedCase(unittest.TestCase):
         self.compare(self.saved / "Blank.xlsx", {"TotalCost": "OPEN", "BookingState": "UNKNOWN"})
         cut = {"Plan!D6": 4, "Plan!L10": 1, "Plan!L11": 2, "Plan!L12": 3, "Plan!L14": 4}
         delayed = {**cut, "Releases!C13": 14}
+        no_kit = {**{f"Plan!H{r}": 0 for r in range(10, 17)}, "Estimate!F23": "ABSENT",
+                  "Estimate!H23": None, "Estimate!J23": None}
         common = {"BookedFinish": 16, "KitDays": 4, "KitIdle": 9, "Plan!Q14": 4, "Overview!K14": "A",
                   "Overview!N6": 16, "Plan!P13": 14, "Releases!M13": "No", "PreHire": 4500}
         output = self.recalculate("P1.xlsx", {
@@ -150,6 +152,10 @@ class CombinedCase(unittest.TestCase):
                             "PreHire": 4500, "HireCharge": "OPEN", "TotalCost": "OPEN"}),
             "invalid_override": ({"Dispatch!B15": -1}, {"LogicFinish": 6, "BookingState": "UNKNOWN",
                                 "Dispatch!I15": "Unknown", "HireCharge": "OPEN", "TotalCost": "OPEN"}),
+            "unused_limit": ({**no_kit, "Plan!C6": None}, {"BookedFinish": 7, "HireCharge": 0,
+                              "TotalCost": 4500}),
+            "invalid_default": ({**no_kit, "Plan!C6": -1}, {"LogicFinish": 6, "BookedFinish": "UNKNOWN",
+                                 "PreHire": 4500, "HireCharge": "OPEN", "TotalCost": "OPEN"}),
             "blank_release": ({"Releases!M13": None}, {"Releases!D13": "UNKNOWN", "BookedFinish": "UNKNOWN",
                              "HireCharge": "OPEN", "TotalCost": "OPEN", "PreHire": 4500}),
             "internal_on_purchase": ({"Plan!G14": 1}, {"PurchaseCrewHours": 8,

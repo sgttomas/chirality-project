@@ -165,6 +165,15 @@ def trials(folder):
          {"LogicFinish": 6, "P12": 3, "Q12": 5, "R12": "Wait · Kit", "KitIdle": 1})
 
     independent = {**_clear(12, 19), "C11": None}
+    supplier_only = {**_clear(10, 13), **_clear(15, 19), "C14": None}
+    for resource, col, inputs, finish in (("kit", "C", independent, 2), ("crew", "B", supplier_only, 1)):
+        for tag, limit in (("blank", None), ("unknown", "UNKNOWN"), ("zero", 0)):
+            case(f"unused_{resource}_{tag}", {**inputs, col+"6": limit},
+                 {"BookingState": "VALUE", "BookedFinish": finish, "Dispatch!S10": "VALUE"})
+        for tag, limit in (("negative", -1), ("text", "bad"), ("fraction", 1.5), ("logical", True)):
+            case(f"bad_{resource}_{tag}", {**inputs, col+"6": limit},
+                 {**OPEN, "LogicFinish": 1, "Dispatch!"+col+"10": "Check limit",
+                  "Dispatch!S10": UNKNOWN, "Dispatch!R10": "Check capacity"})
     for name, changes, days in (("one_crew", {}, (1, 2)), ("reverse", {"I11": 1, "I10": 2}, (2, 1)),
                                 ("two_crews", {"B6": 2}, (1, 1)),
                                 ("ordered", {"B6": 2, "E11": "DI"}, (1, 2))):
