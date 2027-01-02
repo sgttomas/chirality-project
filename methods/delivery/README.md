@@ -77,7 +77,9 @@ python3 -IB "$KIT/Project.pyz" status "$JOB" --select DEL-02-01
 - `guide` works from an empty job or a selection. It identifies relevant
   methods, missing records and questions to revisit. Repeat `--using`
   for named job inputs. Check changed revisions against the basis of the
-  earlier answer. A missing input leaves dependent claims open.
+  earlier answer. A missing input leaves dependent claims open. The
+  scope carries its accepted references. Coverage hints in the register
+  can be incomplete. Resolve any material disagreement with the team.
 - `status` checks selected live scopes and declarations. It reports
   distinct uses and missing folders. Omit `--select` here only to check
   the whole register. A read error invalidates a combined answer.
@@ -143,12 +145,16 @@ an empty declaration.
    stay intact. An empty list of needs means none have been declared yet.
 2. Have an eligible contributor author the actual scope. Use `save`
    for the requested new `ScopeOfWork.md`. Check the saved scope with
-   the Library and against the agreed work.
+   the Library and against the agreed work. The helper checks the
+   selected document's structure. A placeholder cannot support authoring
+   needs. The team checks that the scope actually describes the result.
 3. Examine the recipient's actual uses and inputs. For the first needs
    of a pristine scaffold, verify a separate, permitted recovery copy
    of its exact original bytes. A requested new `.txt` copy can use
    `save` separately. The edit takes just the `needs:` section on
-   standard input. If there are no needs, leave the empty list intact.
+   standard input. Keep distinct uses and omit exact duplicates. Examine
+   any flagged self-reference before applying. If there are no needs,
+   leave the empty list intact.
 4. Check `status` and preview `prepare` for the selected work. This
    restores omitted `Work/` folders and the job's `skills/`, `tools/`
    and `workflows/`. Check expected files separately with `--using`.
@@ -168,3 +174,13 @@ The agent can supply the same bytes directly. Include any other inputs
 relied on with `--using`. Repeat setup only for the affected work.
 For later edits, nonstandard layouts, transfers or unavailable operations,
 return a draft and identify the remaining action in the owning tool.
+
+### If setup stops partway
+
+Inspect the selected folder, including hidden files, before retrying.
+An interrupted write can leave a temporary `.deliverable-` or `.needs-`
+file. The helper names it and stops. Compare it with the intended content,
+the current target and any recovery copy. Keep the last usable revision.
+Have the person responsible resolve the interrupted write before a fresh
+preview. Never treat a temporary file as current or replace a partially
+written original on the strength of its name.

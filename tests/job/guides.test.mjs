@@ -15,6 +15,10 @@ const T3 = {
     guides.set(name, body);
   },
   *ask(name, options) {
+    assert.deepEqual(Object.keys(options).sort(), ["choices", "data", "title"]);
+    assert.equal(typeof options.data.body, "string");
+    assert(options.data.body.trim() && options.title.trim());
+    assert.equal(new Set(options.choices).size, options.choices.length);
     return yield { name, ...options };
   },
   *stop(reason) {

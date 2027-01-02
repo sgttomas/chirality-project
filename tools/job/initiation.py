@@ -3,7 +3,7 @@
 import yaml
 
 from tools.job.current import (
-    BASIS, REGISTER, FOLDERS, breakdown, check_scope, declaration, locate, read_record,
+    BASIS, REGISTER, FOLDERS, breakdown, check_proposed_needs, check_scope, declaration, locate, read_record,
 )
 from tools.job.request import fingerprint, new_file
 
@@ -65,7 +65,7 @@ def guide(root, plan, selected, library):
                 "scope": scope, "declaration": source}
         gaps = [p for p in (scope, source) if root.kind(p) == "missing"]
         if scope not in gaps:
-            check_scope(read_record(root, plan, scope), key, row, scope)
+            item.update(check_scope(read_record(root, plan, scope), key, row, scope))
         if source not in gaps:
             record = declaration(read_record(root, plan, source), source, key, rows)
             item["needs"] = record["needs"]
@@ -125,6 +125,7 @@ def first_needs(root, plan, key, recovery, data):
     record = declaration(updated.decode("utf8"), source, key, rows)
     if set(record) != {"id", "name", "needs"} or not record["needs"]:
         raise ValueError("Only a nonempty list of initial needs can be added.")
+    check_proposed_needs(plan, record)
     plan["initial_needs"] = {"path": source, "recovery": recovery, "sha256": fingerprint(updated),
                              "count": len(record["needs"])}
     return original, updated

@@ -24,6 +24,11 @@ who has checked the host, version, storage and access should load the
 single block below as `project-guides.ts` on a Workflows-enabled host.
 Keep version 1 available for unfinished runs. Use a new version for edits.
 
+When checking a different T3 version, compare the
+[injected globals](https://github.com/pingdotgg/t3code/blob/54edf6af83e72fefa86c2977afdd762b9075101c/apps/server/src/workflows/WorkflowRuntime.ts#L167-L189),
+[question options and answer](https://github.com/pingdotgg/t3code/blob/54edf6af83e72fefa86c2977afdd762b9075101c/apps/server/src/workflows/workflowAgent.ts#L614-L667)
+and [inbox reading of `data.body`](https://github.com/pingdotgg/t3code/blob/54edf6af83e72fefa86c2977afdd762b9075101c/packages/client-runtime/src/workflows.ts#L59-L79).
+
 Select either guide in T3, or use one of these commands on that host.
 Choose a fresh, non-identifying key each time you want a new run.
 A reused key returns the original run.

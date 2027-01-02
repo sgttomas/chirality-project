@@ -33,6 +33,7 @@ def launcher(library):
     files = ["skills/index.json", "LICENSE.md", "agents/registry.json",
              "tools/scaffolding/current_locality.py", "tools/deliverables/cli.py",
              "tools/deliverables/graph.py", "tools/scope_of_work/common.py",
+             "tools/scope_of_work/id_catalog.json", "tools/scope_of_work/derive_review_checklist.py",
              "tools/scope_of_work/validate_scope_of_work.py",
              "tools/validation/check_min_viable_fileset.sh"]
     methods = []
@@ -46,11 +47,12 @@ def launcher(library):
     buffer = BytesIO()
     with ZipFile(buffer, "w", compression=ZIP_DEFLATED) as package:
         package.writestr("__main__.py", "from tools.job.project import main\nraise SystemExit(main())\n")
-        for folder in ("tools", "tools/job", "tools/deliverables"):
+        for folder in ("tools", "tools/job", "tools/deliverables", "tools/scope_of_work"):
             package.writestr(f"{folder}/__init__.py", "")
         for file in ("current.py", "request.py", "files.py", "initiation.py", "project.py"):
             package.write(ROOT / "tools/job" / file, f"tools/job/{file}")
-        for file in ("tools/deliverables/cli.py", "tools/deliverables/graph.py", "LICENSE.md"):
+        for file in ("tools/deliverables/cli.py", "tools/deliverables/graph.py",
+                     "tools/scope_of_work/common.py", "tools/scope_of_work/id_catalog.json", "LICENSE.md"):
             package.write(library / file, file)
         package.writestr("sources.json", json.dumps(sources))
     return buffer.getvalue()

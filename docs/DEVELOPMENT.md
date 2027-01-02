@@ -82,10 +82,10 @@ edition build adds start, resume and sample guidance to App's web client.
 
 The packer selects job instructions, onboarding and initiation guides,
 the two-contribution extract, and two editable XLSX files recalculated
-with a disposable LibreOffice profile. The job helper uses the
-verified Library's declaration parser on selected files only. It
-packages that parser and its licence, and supplies the Library's
-methods, roles, tools, supporting documentation and notices alongside
+with a disposable LibreOffice profile. The job helper uses the verified
+Library's declaration parser and scope document validator on selected
+bytes only. It bundles both with the ID catalogue and licence, and
+supplies the Library's methods, roles, tools and documentation alongside
 the jobs. It never installs a Skill or enables a Workflow.
 The [inbox guides](../methods/delivery/Workflows.md) are manual T3
 0.1.18 question sequences delivered as Markdown. Run
@@ -107,7 +107,9 @@ existing physical job directory, a single writer and a caller able to
 verify authority and an unwatched destination. It can create new
 documents, their named parents and missing work areas. It can also
 fill the first needs of an unchanged Library scaffold with a verified
-recovery copy. The trial compares that scaffold to the Library helpers,
+recovery copy. Publishing a new scope or declaration requires same-folder
+hard link support. A surviving staging name stops the selected operation
+for inspection. The trial compares that scaffold to the Library helpers,
 checks the saved scope and reopens the job in a fresh process. General
 editing, issue, transfer, control of other host writes and multi-folder
 rollback remain outside the helper. Job permissions, profile

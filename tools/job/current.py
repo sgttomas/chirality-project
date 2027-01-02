@@ -1,19 +1,21 @@
 """Select engineering localities from an agreed register before reading any scope."""
 
 import csv
+from importlib.resources import files
 from io import StringIO
 import json
+from pathlib import Path
 import re
 
-import yaml
-
-from tools.deliverables.cli import UniqueLoader, parse
+from tools.deliverables.cli import parse
 from tools.job.request import fingerprint, missing_folder
+from tools.scope_of_work.common import load_catalog, parse_sow_text, validate_document
 
 
 BASIS = "execution/_Decomposition/DECOMPOSITION.md"
 REGISTER = "execution/_Decomposition/Deliverables.csv"
 FOLDERS = ("skills", "tools", "workflows")
+CATALOG = load_catalog(files("tools.scope_of_work").joinpath("id_catalog.json"))
 
 
 def register(text):
@@ -49,33 +51,33 @@ def locate(root, rows, selected, *, creating=False):
             if parent not in names:
                 names[parent] = [] if creating and root.kind(parent) == "missing" else root.names(parent)
             matches = [n for n in names[parent] if re.fullmatch(part + r"(?:[ _-].*)?", n, re.I)]
-            if (matches or not creating) and (
-                    matches != [part] or root.kind(f"{parent}/{part}") != "directory"):
+            if not matches and not creating:
+                raise ValueError(f"Missing current folder {parent}/{part}. Check the agreed selection. "
+                                 "For a partially set up job use --select with the intended deliverable ID.")
+            if matches and (matches != [part] or root.kind(f"{parent}/{part}") != "directory"):
                 raise ValueError(f"Expected one current folder {parent}/{part}. Found {sorted(matches)}")
             parent += "/" + part
+        if root.kind(parent) == "directory":
+            pending = [n for n in root.names(parent) if re.fullmatch(r"\.(?:deliverable|needs)-[0-9a-f]{32}", n)]
+            if pending:
+                raise ValueError(f"Possible interrupted setup in {parent}: {pending}. "
+                                 "Inspect the declaration and recovery copy before retrying.")
         paths[key] = parent
     return paths
 
 
 def check_scope(text, key, row, name):
-    lines = text.splitlines()
-    if not lines or lines[0] != "---" or "---" not in lines[1:]:
-        raise ValueError(f"Missing scope header in {name}")
-    end = lines.index("---", 1)
-    meta = yaml.load("\n".join(lines[1:end]), Loader=UniqueLoader)
-    if (not isinstance(meta, dict) or meta.get("schema") != "chirality-deliverable-sow/v1"
-            or meta.get("deliverable_id") != key or meta.get("package_id") != row["PackageID"]
-            or meta.get("decomposition_basis") != BASIS
-            or not any(line.strip() for line in lines[end+1:])):
-        raise ValueError(f"Missing scope or wrong identity in {name}")
-    for field, column in (("project_scope_refs", "CoversScopeItems"),
-                          ("package_objective_refs", "SupportsObjectives")):
-        if row.get(column):
-            refs = meta.get(field)
-            expected = {v.strip() for v in row[column].split(";") if v.strip()}
-            if (not isinstance(refs, list) or not all(isinstance(v, str) for v in refs)
-                    or set(refs) != expected):
-                raise ValueError(f"Check {field} against {REGISTER} for {key}")
+    # Validate the selected bytes, without letting a path-based reader search the job.
+    # Coverage hints in the register are best-effort. The scope carries its own refs.
+    doc = parse_sow_text(Path(name), text, CATALOG)
+    meta = doc.frontmatter
+    if (meta.get("deliverable_id") != key or meta.get("package_id") != row["PackageID"]
+            or meta.get("decomposition_basis") != BASIS):
+        raise ValueError(f"Wrong scope identity or basis in {name}")
+    issues = validate_document(doc, CATALOG)
+    if issues:
+        raise ValueError(f"Check {name} before use: " + "; ".join(issues))
+    return {field: meta[field] for field in ("project_scope_refs", "package_objective_refs")}
 
 
 def read_record(root, plan, name):
@@ -102,6 +104,17 @@ def declaration(text, path, key, rows):
     # The selection and its preview must be able to show every proposed use.
     json.dumps(record["needs"], allow_nan=False)
     return record
+
+
+def check_proposed_needs(plan, record):
+    seen = set()
+    for need in record["needs"]:
+        identity = json.dumps(need, sort_keys=True, allow_nan=False)
+        if identity in seen:
+            raise ValueError("Repeated identical need. Keep distinct uses and conditions separate.")
+        seen.add(identity)
+        if need["from"] == record["id"]:
+            plan["review"] = "Self-reference. Check which earlier result the same deliverable needs and when."
 
 
 def inspect(root, plan, selected, *, prepare_folders=True):
@@ -143,6 +156,7 @@ def check_work_destination(root, plan, destination, data):
             check_scope(text, key, rows[key], destination)
         else:
             record = declaration(text, destination, key, rows)
+            check_proposed_needs(plan, record)
             if record["needs"]:
                 scope = f"{paths[key]}/ScopeOfWork.md"
                 check_scope(read_record(root, plan, scope), key, rows[key], scope)

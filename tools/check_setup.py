@@ -189,7 +189,7 @@ def check_instrument_imports(product, dependencies):
             for name in names:
                 if name.split(".")[0] in sys.stdlib_module_names:
                     continue
-                if owner == "MOD-10" and name in {"yaml", "tools.deliverables.cli"}:
+                if owner == "MOD-10" and name in {"yaml", "tools.deliverables.cli", "tools.scope_of_work.common"}:
                     continue
                 if path.parts[0] == "instruments" and name.split(".")[0] == "openpyxl":
                     continue

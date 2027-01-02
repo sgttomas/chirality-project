@@ -63,6 +63,20 @@ class JobFiles(unittest.TestCase):
                 self.assertEqual(first.read("note"), b"first")
                 self.assertEqual(second.kind("note"), "missing")
 
+    def test_setup_only_publishes_complete_files_and_preserves_collisions(self):
+        with Root(self.job) as root:
+            for name in ("deliverable.yaml", "ScopeOfWork.md"):
+                path = self.job / name
+                for operation in ("fsync", "link"):
+                    with patch.object(os, operation, side_effect=OSError("interrupted")), self.assertRaises(OSError):
+                        root.create(name, b"complete")
+                    self.assertFalse(path.exists())
+                    self.assertFalse(any(p.name.startswith(".deliverable-") for p in self.job.iterdir()))
+                root.create(name, b"complete")
+                with self.assertRaises(FileExistsError):
+                    root.create(name, b"other")
+                self.assertEqual(root.read(name), b"complete")
+
     def test_interrupted_or_stale_initial_fill_preserves_the_declaration(self):
         path = self.job / "deliverable.yaml"
         original = b"prepared"

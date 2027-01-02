@@ -43,6 +43,23 @@ def _open_file(parent, name, mode):
     return open(name, mode, opener=opener)
 
 
+@contextmanager
+def _staged(parent, prefix, data, mode):
+    temporary = prefix + secrets.token_hex(16)
+    fd = os.open(temporary, os.O_CREAT | os.O_EXCL | os.O_WRONLY, mode, dir_fd=parent)
+    try:
+        with os.fdopen(fd, "wb") as target:
+            target.write(data)
+            target.flush()
+            os.fsync(target.fileno())
+        yield temporary
+    finally:
+        try:
+            os.unlink(temporary, dir_fd=parent)
+        except FileNotFoundError:
+            pass  # A completed replacement consumed the temporary name.
+
+
 class Root:
     """Open an existing job directory without following links in its path."""
 
@@ -118,6 +135,11 @@ class Root:
         if not isinstance(data, bytes):
             raise ValueError("Expected file contents as bytes")
         with self._parent(path) as (parent, name):
+            if name in {"deliverable.yaml", "ScopeOfWork.md"}:
+                # Publish only complete setup records, without overwriting an intervening file.
+                with _staged(parent, ".deliverable-", data, 0o666) as temporary:
+                    os.link(temporary, name, src_dir_fd=parent, dst_dir_fd=parent, follow_symlinks=False)
+                return
             with _open_file(parent, name, "xb") as target:
                 target.write(data)
 
@@ -128,18 +150,8 @@ class Root:
             if (name != "deliverable.yaml" or not _regular(before)
                     or before.st_uid != os.geteuid() or not before.st_mode & stat.S_IWUSR):
                 raise ValueError("Expected an owned, writable prepared declaration.")
-            temporary = ".needs-" + secrets.token_hex(16)
-            fd = os.open(temporary, os.O_CREAT | os.O_EXCL | os.O_WRONLY,
-                         before.st_mode & 0o666, dir_fd=parent)
-            try:
-                with os.fdopen(fd, "wb") as target:
-                    target.write(data)
-                    target.flush()
-                    os.fsync(target.fileno())
+            with _staged(parent, ".needs-", data, before.st_mode & 0o666) as temporary:
                 if (self.read(path) != original
                         or not os.path.samestat(before, os.stat(name, dir_fd=parent, follow_symlinks=False))):
                     raise ValueError(f"Prepared declaration changed: {path}")
                 os.replace(temporary, name, src_dir_fd=parent, dst_dir_fd=parent)
-            except BaseException:
-                os.unlink(temporary, dir_fd=parent)
-                raise

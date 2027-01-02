@@ -170,6 +170,7 @@ class StartProject(unittest.TestCase):
                          ["execution/PKG-02/", PLAN + "/", source])
         self.command(*scaffold, refuse=True)
         self.assertFalse((job / SITE).exists())
+        self.assertIn("--select", self.command("status", job, refuse=True))
 
         library = self.kit / "Library/tools"
         reference = self.job.parent / "Reference"
@@ -189,9 +190,9 @@ class StartProject(unittest.TestCase):
         needs = (self.job / source).read_bytes().split(b"needs:", 1)[1]
         self.assertIn("ScopeOfWork.md", self.command(*edit, data=b"needs:" + needs, refuse=True))
         scope = PLAN + "/ScopeOfWork.md"
-        for old, replacement in [(b"SOW-0002", b"SOW-0001"), (b"OBJ-002", b"OBJ-001")]:
+        for old, replacement in [(b"DEL-02-01", b"DEL-01-01"), (b"PKG-02", b"PKG-01")]:
             changed = (self.job / scope).read_bytes().replace(old, replacement)
-            self.assertIn("refs", self.command("save", job, scope, *RECIPIENT, data=changed, refuse=True))
+            self.assertIn("identity", self.command("save", job, scope, *RECIPIENT, data=changed, refuse=True))
         self.requested("save", job, scope, *RECIPIENT, data=(self.job / scope).read_bytes())
         current("validation/check_min_viable_fileset.sh", job / PLAN, "DEL-02-01")
         subprocess.run([sys.executable, "-B", library / "scope_of_work/validate_scope_of_work.py",
@@ -210,6 +211,49 @@ class StartProject(unittest.TestCase):
         status = self.command("status", job, "--select", "DEL-02-01")
         self.assertEqual(result["needs"], status["selection"]["records"][0]["needs"])
         self.assertEqual(sum(n["from"] == "DEL-01-01" for n in result["needs"]), 2)
+
+    def test_register_coverage_is_advisory_when_reopening_a_scope(self):
+        register = self.job / REGISTER
+        original = register.read_text()
+        selected = ["--select", "DEL-02-01"]
+        for hints in ["SOW-0002;SOW-0003", "TBD", '"SOW-0002, SOW-0003"']:
+            with self.subTest(hints=hints):
+                register.write_text(original.replace("SOW-0002", hints).replace("OBJ-002", "TBD"))
+                before = files(self.job)
+                result, = self.command("guide", self.job, *selected)["contributions"]
+                self.assertEqual(result["project_scope_refs"], ["SOW-0002"])
+                self.assertEqual(result["package_objective_refs"], ["OBJ-002"])
+                self.command("status", self.job, *selected)
+                self.command("save", self.job, PLAN + "/Work/Draft.md", *RECIPIENT, data=b"Draft")
+                self.assertEqual(files(self.job), before)
+
+    def test_placeholder_and_interrupted_writes_leave_the_job_recoverable(self):
+        place = self.job / PLAN
+        scope = place / "ScopeOfWork.md"
+        valid = scope.read_bytes()
+        blank = b"id: DEL-02-01\nname: Design bid plan\nneeds: []\n"
+        (place / "deliverable.yaml").write_bytes(blank)
+        (self.job / "Copy.txt").write_bytes(blank)
+        edit = ["initial-needs", self.job, "DEL-02-01", "--recovery", "Copy.txt", *RECIPIENT]
+        needs = b"needs: [{from: DEL-01-01, condition: Confirm mount before pricing}]"
+        approved = apply(self.command(*edit, data=needs))
+        scope.write_bytes(valid.split(b"\n---\n", 1)[0] + b"\n---\nTBD\n")
+        selected = ["--select", "DEL-02-01"]
+        before = files(self.job)
+        self.assertIn("headings", self.command(*edit, data=needs, refuse=True))
+        self.assertIn("headings", self.command("guide", self.job, *selected, refuse=True))
+        self.assertEqual(files(self.job), before)
+        scope.write_bytes(valid)
+        for prefix in [".needs-", ".deliverable-"]:
+            residue = place / (prefix + "ab" * 16)
+            residue.write_bytes(needs)
+            before = files(self.job)
+            for action in (["guide", self.job, *selected], ["status", self.job, *selected],
+                           ["prepare", self.job, *selected, *RECIPIENT], [*edit, *approved]):
+                self.assertIn(residue.name, self.command(*action, data=needs, refuse=True))
+            self.assertEqual(files(self.job), before)
+            residue.unlink()
+        self.assertEqual(self.command(*edit, *approved, data=needs)["edited"], [PLAN + "/deliverable.yaml"])
 
     def test_incomplete_handoff_and_bounded_discovery(self):
         (self.job / SITE / "deliverable.yaml").write_text("unreadable: [")
@@ -241,7 +285,10 @@ class StartProject(unittest.TestCase):
                 "--using", "Brief.md", *RECIPIENT]
         start = files(self.job)
         ok = apply(self.command(*edit, data=needs))
+        cycle = self.command(*edit, data=needs.replace(b"DEL-01-01", b"DEL-02-01"))
+        self.assertIn("Self-reference", cycle["preview"]["review"])
         for broken in [b"needs: []", b"needs: []\nneeds: []", needs + b"\nname: Other",
+                       b"needs: [&one {from: DEL-01-01, condition: Compare mounts}, *one]",
                        needs + b"\ncode_paths: []", needs.replace(b"DEL-01-01", b"DEL-99-01"),
                        needs + b"\n    evidence_date: 2026-12-22",
                        b"needs: [{from: 'doc:../Elsewhere', condition: Read drawings}]"]:
