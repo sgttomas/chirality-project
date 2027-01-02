@@ -13,10 +13,10 @@ identify what changed, which parts of the proposal still apply and which
 commitments it can make. Later, the same work should explain a forecast
 or the consequences of a change.
 
-Project will build on [Chirality App](https://github.com/sgttomas/chirality-app),
-a custom frontend for T3 Code. The Project build will keep App's general
-capabilities in full and add interactions where project delivery calls
-for them. A practitioner should be able to develop an instrument, use
+Project builds on [Chirality App](https://github.com/sgttomas/chirality-app),
+a custom frontend for T3 Code. The Project build adds starting points for
+engineering work. Each update must preserve App's general capabilities
+in full. A practitioner should be able to develop an instrument, use
 it on a bid and keep working in their usual tools after closing Project.
 See [how Project will take App updates](docs/PRD.md#taking-an-app-update).
 
@@ -68,6 +68,8 @@ The total is still 1,200 USD. [Try the Excel workbook](docs/DEVELOPMENT.md#try-t
 to see which site was assigned the wrong order. Correct the entries,
 then duplicate a row to see why the comparison needs both directions.
 
-The [App build trial](edition/README.md) exercises starting a job,
-resuming and trying the bid in a disposable web build. It leaves the installed
-desktop and the upstream sources alone.
+You can [build the Project frontend](edition/README.md) alongside a working
+installation and [check both outputs](tools/verify/README.md) before
+deciding whether to use it. The operator chooses what to trust. The
+[update comparison](docs/FRONTEND_TRIALS.md) covers both App and
+Project work.

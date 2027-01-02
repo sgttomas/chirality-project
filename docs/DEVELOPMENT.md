@@ -280,8 +280,11 @@ and on manual dispatch. The fast comparison has a ten-minute timeout
 and no path exclusions. It obtains the public Library archive and App
 revision on a fresh runner with read-only repository access.
 
-Changes to `edition/`, its tests, its import check or the workflow also
-run the disposable build. Manual dispatch always includes it. The job's
+Changes to `edition/`, its tests, `tools/verify/`, the import check or
+the workflow also run the retained build in temporary storage. The
+runner uses the printed digests to check the sealed pair and its binding
+before discarding the build. This exercises the handoff only. The operator
+needs independent evidence. Manual dispatch always includes it. The job's
 45-minute limit includes setup and both comparisons. The build step can
 use up to 35 minutes of the remaining time. A push without a usable base
 requires a separate comparison against a known revision. A failed fetch
@@ -292,7 +295,14 @@ Entry files, guides, tests, development checks and the execution documents
 sit outside the application. The [evidence sheet](../instruments/basis/labels.py)
 provides named cells for the [order comparison](../instruments/work/orders.py).
 The check examines their static Python imports against the module order.
-The [App trial](../edition/README.md) uses a separate source tree.
+The [App build](../edition/README.md) uses a separate source tree.
+The [preselection check](../tools/verify/README.md) reads a separately
+prepared export of the selected App and checks Project's binding. Set
+`APP_VERIFIER` as described there to include the real App verifier in
+local tests. With no prepared export that integration reports a skip.
+The full build job prepares the export and runs the comparison explicitly.
+The command checks installed bundles only on macOS. Software checks
+cannot decide desktop trust.
 When another module gains product files, extend the coverage with its
 actual instrument or build system. Preserve the
 [interface conditions](../execution/PRODUCT_STRUCTURE.md#interface-register).
