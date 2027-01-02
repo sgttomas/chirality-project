@@ -2,7 +2,7 @@
 
 from openpyxl.styles import Alignment
 
-from instruments.basis.case import AMBER, MINT, PALE, ROWS, field, headings, page, put
+from instruments.basis.case import AMBER, MINT, PALE, ROWS, field, headings, numeric_input, page, put
 from instruments.basis.effort import choices
 from instruments.basis.labels import MUTED, NAVY, TEAL, WHITE, name_cell
 from instruments.plan.dispatch import add_dispatch
@@ -42,6 +42,12 @@ def _plan(book, example):
                         "Release", "Logic start", "Logic end", "Booked start", "Booked end", "Timing / check",
                         "Supplied", "Release finding"))
     choices(sheet, "J10:J19", "ABSENT,UNKNOWN,VALUE")
+    for address in ("B6:C6", "G10:H19"):
+        numeric_input(sheet, address, integer=True)
+    for address in ("F10:F19", "I10:I19", "K10:K19"):
+        numeric_input(sheet, address, integer=True, minimum=1)
+    numeric_input(sheet, "D6", integer=True, maximum=31)
+    numeric_input(sheet, "L10:L19", integer=True, minimum=1, maximum=31)
     for row in ROWS:
         values = P1[row-10] + ("ABSENT", None, None) if example and row-10 < len(P1) else (None,)*11
         for col, value in zip("BCDEFGHIJKL", values):

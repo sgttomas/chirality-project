@@ -2,6 +2,7 @@
 
 from openpyxl.styles import Alignment, Font, PatternFill
 from openpyxl.utils import get_column_letter
+from openpyxl.worksheet.datavalidation import DataValidation
 from openpyxl.worksheet.page import PageMargins
 
 from instruments.basis.effort import choices, number
@@ -32,6 +33,19 @@ def field(sheet, ref, value, *, numeric=False, name=None):
     if not numeric:
         cell.number_format = "@"
     return cell
+
+
+def numeric_input(sheet, cells, *, integer=False, minimum=0, maximum=None):
+    """Prompt at entry. Formulas still check values after paste or import."""
+    rule = DataValidation(type="whole" if integer else "decimal", allow_blank=True,
+                          operator="between" if maximum is not None else "greaterThanOrEqual",
+                          formula1=str(minimum), formula2=None if maximum is None else str(maximum),
+                          showErrorMessage=True)
+    kind = "whole number" if integer else "number"
+    limits = f"from {minimum} to {maximum}" if maximum is not None else f"of {minimum} or more"
+    rule.error = f"Use a {kind} {limits}. Leave an unknown input blank."
+    sheet.add_data_validation(rule)
+    rule.add(cells)
 
 
 def page(book, title, heading, hint, widths, last_row):
@@ -79,6 +93,7 @@ def add_case(book, example=False):
     ):
         field(sheet, f"{col}6", value if example else None, name=label, numeric=col == "F")
     choices(sheet, "G6", "current,stale,missing")
+    numeric_input(sheet, "F6", integer=True, minimum=1)
     put(sheet, "B8", "Practices", PALE, MUTED, bold=True)
     field(sheet, "C8:F8", "P1 · consecutive eight-hour days, cost in USD, no entitlement assumed."
           if example else None, name="CasePractice")
@@ -102,10 +117,10 @@ def add_case(book, example=False):
                   name=f"{key}Source" if col == "C" else None)
         test = (f'AND(CaseState="VALUE",{nonblank_text(f"C{row}")},{nonblank_text(f"D{row}")},'
                 f'ISTEXT(E{row}),EXACT(D{row},E{row}),EXACT(G{row},"current"),'
-                f'OR(EXACT(F{row},"Supplied"),EXACT(F{row},"Assumed"),EXACT(F{row},"Calculated")))')
+                f'OR(EXACT(F{row},"Supplied"),EXACT(F{row},"Observed"),EXACT(F{row},"Assumed"),EXACT(F{row},"Calculated")))')
         put(sheet, f"H{row}", f'=IFERROR(IF({test},"VALUE","UNKNOWN"),"UNKNOWN")',
             MINT, TEAL, bold=True, name=f"{key}State")
-    choices(sheet, "F11:F15", "Supplied,Assumed,Calculated")
+    choices(sheet, "F11:F15", "Supplied,Observed,Assumed,Calculated")
     choices(sheet, "G11:G15", "current,stale,missing,ambiguous")
     put(sheet, "B17:C17", "Checked deadline · day", NAVY, WHITE, bold=True)
     put(sheet, "D17", f'=IFERROR(IF(AND(CaseState="VALUE",{number("DueInput")},'

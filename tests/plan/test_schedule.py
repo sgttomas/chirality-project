@@ -130,6 +130,14 @@ def trials(folder):
     case("timed_limit", {"Dispatch!C14": 0}, {**P1, "KitIdle": 1, "KitLast": 7, "P13": 6,
                                                "BookedFinish": 8, "Dispatch!H14": "Kit"})
     case("wrong_limit", {"C6": True}, {**OPEN, "R12": "Capacity unknown"})
+    for name, addr, value in (("crew", "B15", -1), ("kit", "C10", -5),
+                              ("after", "C16", -1), ("text", "B17", "bad"), ("fraction", "B15", 1.5)):
+        day = addr[1:]
+        case("override_" + name, {"Dispatch!" + addr: value},
+             {**OPEN, "LogicFinish": 6, "Dispatch!S" + day: UNKNOWN, "Dispatch!R" + day: "Check capacity"})
+    case("unused_blank", {"Dispatch!B15": None, "Dispatch!C10": None}, P1)
+    case("bad_link", {"I10": 0}, {**OPEN, "R10": "Check priority", "R11": "Check predecessor"})
+    case("cut_reason", CUT, {**P1, "R13": "Wait · Sequence"})
     case("missing_demand", {"H13": None}, {**OPEN, "R13": "Check demand"})
     case("tie", {"I13": 4}, {**OPEN, "LogicFinish": 6, "R13": "Priority tied"})
     case("both", {"E13": None, "G14": 1}, {**P1, "Dispatch!H13": "Both", "Dispatch!R13": "Crew and kit"})

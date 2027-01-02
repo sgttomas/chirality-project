@@ -70,6 +70,21 @@ class SetupChecks(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Unallocated import"):
                 setup.check_instrument_imports(modules, edges)
 
+    def test_booking_cannot_depend_on_what_it_costs(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.object(setup, "ROOT", Path(tmp)):
+            plan = Path("instruments/plan/schedule.py")
+            cost = Path("instruments/cost/estimate.py")
+            modules = {plan: "MOD-06", cost: "MOD-07"}
+            for path in modules:
+                (setup.ROOT / path.parent).mkdir(parents=True)
+            (setup.ROOT / plan).write_text("import openpyxl")
+            (setup.ROOT / cost).write_text("from instruments.plan.schedule import add_schedule")
+            deps = {"MOD-06": {"MOD-04", "MOD-05"}, "MOD-07": {"MOD-04", "MOD-05", "MOD-06"}}
+            setup.check_instrument_imports(modules, deps)
+            (setup.ROOT / plan).write_text("import instruments.cost.estimate")
+            with self.assertRaisesRegex(ValueError, "Unallocated import"):
+                setup.check_instrument_imports(modules, deps)
+
     def test_job_reads_the_selected_parser_and_cannot_load_the_estimator(self):
         with tempfile.TemporaryDirectory() as tmp, patch.object(setup, "ROOT", Path(tmp)):
             reader = Path("tools/job/current.py")

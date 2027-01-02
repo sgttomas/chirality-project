@@ -12,7 +12,7 @@ needs:
     condition: Extend the preceding MOD-07 edit with its reconciled IF-12 labour and purchase contributions. Keep the checked labels, IF-09 findings and limits on site shares when adding hire once. Pricing a span alone requires no purchase.
     when: Before changing MOD-07 and when reconciling the charge to the full estimate.
   - from: DEL-04-02
-    condition: IF-11 provides checked bookings for the selected case with release conditions, calendar, activity dates, kit use and idle days through the last test. Distinguish logic dates and unserved demand from booked work.
+    condition: IF-11 provides checked bookings for the selected case with release conditions, calendar, activity dates, kit use and idle days through the last test. Distinguish logic dates and unserved demand from booked work. Identify internal crew time reserved on purchased activities so that unpriced work cannot disappear from the combined estimate.
     when: Applying the hire terms and repricing after a booking change.
   - from: doc:docs/TWO_GAUGES.md
     condition: P1 and the day 4 return give continuous hire at 100 USD per day from day 3 through the last test inclusive. Count the shared kit days by hand before and after the delay, including idle days and excluding handover.

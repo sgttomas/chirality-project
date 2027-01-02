@@ -366,6 +366,9 @@ class StartProject(unittest.TestCase):
 
     def test_packaged_plan_and_estimate(self):
         guide = (self.kit / "Estimate.md").read_text(encoding="utf8")
+        entry = (self.kit / "New project/AGENTS.md").read_text(encoding="utf8")
+        for name in ("Estimate.md", "Labour.xlsx", "Estimate and schedule.xlsx"):
+            self.assertIn(name, entry)
         for path, total, finish in (("Estimate and schedule.xlsx", "OPEN", "UNKNOWN"),
                                     ("Examples/Two gauges P1.xlsx", 4900, 7)):
             self.assertIn(path, guide)

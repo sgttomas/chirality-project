@@ -17,17 +17,22 @@ from instruments.work.scope import add_scope, lookup, span
 
 
 def overview(book, example):
-    sheet = page(book, "Overview", "Estimate and schedule",
-                 "The dates use the assumptions on Releases. Confirm permission separately. Save a copy before trying a change.",
-                 (13, 26, 13, 13, 13, 24, *([4.4]*31)), 29)
+    title = ('=IF(CaseState="VALUE",CaseJob&"    /    "&CaseLabel&"    ·    "&CaseSource,'
+             '"Estimate and schedule    /    Check the case on Basis")')
+    hint = ('=IF(EXACT(HireRule,"Return"),"Conditional return. Supplier agreement required.   ","")&'
+            '"Expected access grants no permission. Recalculate in the spreadsheet and save a copy before trying a change."')
+    sheet = page(book, "Overview", title, hint, (13, 26, 13, 13, 13, 24, *([4.4]*31)), 29)
     sheet.freeze_panes = "H10"
     sheet.sheet_view.zoomScale = 75
     sheet.row_dimensions[6].height = 36
     sheet.row_dimensions[4].height = 9
     sheet.row_dimensions[7].height = 8
     sheet.row_dimensions[21].height = 9
-    put(sheet, "B2:AL2", '=IF(CaseState="VALUE",CaseJob&"    /    "&CaseLabel&"    ·    "&CaseSource,'
-        '"Estimate and schedule    /    Check the case on Basis")', NAVY, WHITE, bold=True, size=19)
+    sheet.conditional_formatting.add("B3:AL3", FormulaRule(formula=['EXACT(HireRule,"Return")'],
+        fill=PatternFill("solid", fgColor=AMBER), font=Font(color="874611", bold=True)))
+    sheet.conditional_formatting.add("Z6:AL6", FormulaRule(
+        formula=["AND(COUNT(BookedFinish,Deadline)=2,BookedFinish>Deadline)"],
+        fill=PatternFill("solid", fgColor=AMBER), font=Font(color="874611", bold=True)))
     for first, last, title, expression in (
         ("B", "C", "Total cost   /   USD", "TotalCost"),
         ("D", "F", "Before hire   /   USD", "PreHire"),
@@ -79,8 +84,9 @@ def overview(book, example):
         fill=PatternFill("solid", fgColor=NAVY), font=Font(color=WHITE, bold=True)))
     put(sheet, "B20:G20", '=IF(BookingState="VALUE","Booked work follows the selected rules.",'
         '"Incomplete bookings. Use partial dates only to investigate.")', PALE, MUTED)
-    put(sheet, "H20:AL20", '=IF(WorkMatches="VALUE","Work matches in both directions. Inspect order shares on Estimate.",'
-        '"Check scope and assignments in both directions.")', PALE, MUTED)
+    put(sheet, "H20:AL20", '=IF(WorkMatches<>"VALUE","Check scope and assignments in both directions.",'
+        'IF(AND(CountPurchases>0,SplitState<>"VALUE"),"Purchase split open. Check individual areas on Estimate.",'
+        '"Work matches in both directions. Inspect the costs on Estimate."))', PALE, MUTED)
     put(sheet, "B22:G22", "How to read this case", NAVY, WHITE, bold=True)
     put(sheet, "H22:AL22", "Try one change on a copy" if example else "Add the detail you need", NAVY, WHITE, bold=True)
     notes = (

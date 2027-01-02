@@ -1,6 +1,6 @@
 """Compare the selected scope with actual assignments in both directions."""
 
-from instruments.basis.case import MINT, PALE, ROWS, field, headings, page, put
+from instruments.basis.case import MINT, PALE, ROWS, field, headings, numeric_input, page, put
 from instruments.basis.effort import choices, number
 from instruments.basis.labels import MUTED, NAVY, TEAL, WHITE, nonblank_text
 from instruments.work.orders import count_matches
@@ -22,7 +22,7 @@ def lookup(key, keys, values):
     rank = f'SUMPRODUCT(--EXACT({keys},{key}),ROW({keys}))-ROW(INDEX({keys},1))+1'
     value = f'INDEX({values},{rank})'
     return (f'IFERROR(IF(AND({nonblank_text(key)},{count_matches([(keys, key)])}=1,'
-            f'NOT(ISBLANK({value}))),{value},"UNKNOWN"),"UNKNOWN")')
+            f'NOT(ISBLANK({value})),LEN({value})>0),{value},"UNKNOWN"),"UNKNOWN")')
 
 
 def span(col, tab=""):
@@ -34,6 +34,8 @@ def valid_entry(row, expected):
     if expected:
         required.extend(("K", "L", "M", "N"))
     terms = [nonblank_text(f"{col}{row}") for col in required]
+    if expected:
+        terms.append(f'OR(EXACT(D{row},"Purchase"),ISBLANK(H{row}))')
     terms += [f'OR(EXACT(D{row},"Labour"),EXACT(D{row},"Purchase"))', number(f"F{row}"),
               f'{count_matches([(span("B"), f"B{row}")])}=1',
               f'{count_matches([(span("E"), f"E{row}")])}=1', 'ScopeState="VALUE"']
@@ -58,6 +60,9 @@ def add_scope(book, example=False):
         labels += ["Contribution", "Owner", "Package / result", "Criterion", "Coverage"] if expected else ["Finding"]
         headings(sheet, 9, labels)
         choices(sheet, "D10:D19", "Labour,Purchase")
+        numeric_input(sheet, "F10:F19")
+        if expected:
+            numeric_input(sheet, "H10:H19")
         for row in ROWS:
             item = GAUGES[row-10] if example and row-10 < len(GAUGES) else None
             for i, col in enumerate("BCDEFG"):
@@ -76,7 +81,7 @@ def add_scope(book, example=False):
                 source = lookup(f"B{row}", span("B", "Scope"), span("I", "Scope"))
                 valid = f'AND({valid},J{row}=1,{complete}=1,{source}="VALUE")'
                 share = lookup(f"B{row}", span("B", "Scope"), span("H", "Scope"))
-                put(sheet, f"H{row}", f'=IFERROR(IF(OR({used}=0,D{row}="Labour"),"",'
+                put(sheet, f"H{row}", f'=IFERROR(IF(OR({used}=0,EXACT(D{row},"Labour")),"",'
                     f'IF(AND(OrderState="VALUE",I{row}="VALUE",{number(share)}),{share},"UNKNOWN")),"UNKNOWN")',
                     PALE, TEAL)
             put(sheet, f"I{row}", f'=IFERROR(IF({used}=0,"",IF({valid},"VALUE","UNKNOWN")),"UNKNOWN")',
@@ -98,14 +103,24 @@ def add_scope(book, example=False):
     field(scope, "B24", "T" if example else None, name="ScopeOrder")
     put(scope, "C24:O24", "Required order reference for purchased portions. Compare with the priced order on Estimate. "
         "Leave blank if there is no purchase.", PALE, MUTED)
+    # All declared prices matter, even for a portion whose assignment failed.
+    # An unknown split never invalidates the independently evidenced order price.
+    portions = [f'OR(ISBLANK(H{r}),AND(EXACT(D{r},"Purchase"),{number(f"H{r}")}))' for r in ROWS]
+    put(scope, "B23", f'=IFERROR(IF(AND(OrderState="VALUE",ScopeState="VALUE",COUNT(H10:H19)>0,{",".join(portions)}),'
+        'SUM(H10:H19),"UNKNOWN"),"UNKNOWN")', MINT, TEAL, bold=True, name="StatedShares")
+    put(scope, "C23:O23", "Sum of stated purchase shares, including unmatched portions. Leave the share empty on labour rows. "
+        "Estimate checks this sum against the independent order.", PALE, MUTED)
     # Both populations must agree. A missing share alone does not invalidate the order.
     for col, kind in (("B", "Labour"), ("E", "Purchase")):
         tests = []
         for tab, finding in (("Scope", "O"), ("Assignments", "K")):
             tests.append(f'SUMPRODUCT(--EXACT({span("D",tab)},"{kind}"),'
                          f'--({span(finding,tab)}<>"Matched"))=0')
-            tests.append(f'SUMPRODUCT(--({span("I",tab)}<>""),--({span("D",tab)}<>"Purchase"),'
-                         f'--({span("D",tab)}<>"Labour"))=0')
+            # Excel <> ignores case. Every populated row needs one exact type,
+            # including unexpected rows that match no member of the other list.
+            kinds = span("D", tab)
+            tests.append(f'SUMPRODUCT(--({span("I",tab)}<>""))=SUMPRODUCT(--EXACT({kinds},"Labour"))'
+                         f'+SUMPRODUCT(--EXACT({kinds},"Purchase"))')
         end = "D" if kind == "Labour" else "G"
         put(assigned, f"{col}7:{end}7", kind + " matches", TEAL, WHITE, bold=True)
         put(assigned, f"{col}8:{end}8", f'=IFERROR(IF(AND(ScopeState="VALUE",{",".join(tests)}),'

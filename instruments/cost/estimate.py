@@ -3,7 +3,7 @@
 from openpyxl.formatting.rule import FormulaRule
 from openpyxl.styles import Alignment, Font, PatternFill
 
-from instruments.basis.case import AMBER, MINT, PALE, ROWS, field, headings, page, put
+from instruments.basis.case import AMBER, MINT, PALE, ROWS, field, headings, numeric_input, page, put
 from instruments.basis.effort import choices, number
 from instruments.basis.labels import MUTED, NAVY, TEAL, WHITE, nonblank_text
 from instruments.cost.labour import ROWS as LABOUR_ROWS
@@ -42,7 +42,7 @@ def link_labour(sheet, example):
 def totals(sheet):
     # Counting every entered row also catches an orphan rate or an extra obsolete activity.
     entered = ",".join(f"--(COUNTA(Labour!B{r}:G{r})>0)" for r in LABOUR_ROWS)
-    required = 'COUNTIF(D10:D19,"Labour")'
+    required = 'SUMPRODUCT(--EXACT(D10:D19,"Labour"))'
     complete = (f'AND(LabourMatches="VALUE",COUNTIF(Scope!I10:I19,"VALUE")>0,'
                 f'SUM({entered})={required},COUNT(G10:G19)={required})')
     cost = f'IF({complete},IF({required}=0,0,PricedLabour),"OPEN")'
@@ -62,7 +62,8 @@ def totals(sheet):
          'IF(AND(ISNUMBER(ChargedDays),ISNUMBER(ReturnCharge)),'
          'IF(ChargedDays=0,0,ROUND(ChargedDays*DayRate+ReturnCharge,2)),"OPEN")'),
         ("J", "K", "Total cost", "TotalCost",
-         'IF(AND(ISNUMBER(PreHire),ISNUMBER(HireCharge)),ROUND(PreHire+HireCharge,2),"OPEN")'),
+         'IF(AND(ISNUMBER(PreHire),ISNUMBER(HireCharge),ISNUMBER(PurchaseCrewHours),PurchaseCrewHours=0),'
+         'ROUND(PreHire+HireCharge,2),"OPEN")'),
     )
     for start, end, title, name, expression in cards:
         put(sheet, f"{start}4:{end}4", title + "   /   USD", NAVY, WHITE, bold=True)
@@ -93,18 +94,19 @@ def contributions(sheet):
         matches = count_matches([(LABOUR_KEYS, key)])
         checked = f'AND(Scope!I{r}="VALUE",{assigned}="VALUE")'
         valid_hours = f'AND(ISNUMBER(F{r}),EXACT(Scope!G{r},"h"),F{r}=Scope!F{r})'
-        put(sheet, f"F{r}", f'=IF(D{r}="Labour",{hours},"")', stripe, name=f"ActivityHours_{r}")
+        put(sheet, f"F{r}", f'=IF(EXACT(D{r},"Labour"),{hours},"")', stripe, name=f"ActivityHours_{r}")
         amount = f'IF(AND({checked},{valid_hours}),{cost},"UNKNOWN")'
-        put(sheet, f"G{r}", f'=IFERROR(IF(D{r}="Labour",{amount},""),"UNKNOWN")',
+        put(sheet, f"G{r}", f'=IFERROR(IF(EXACT(D{r},"Labour"),{amount},""),"UNKNOWN")',
             stripe, TEAL, bold=True, name=f"ActivityLabour_{r}").number_format = "#,##0.00####"
-        put(sheet, f"H{r}", f'=IF(D{r}="Purchase",IF(ISNUMBER(AllocatedCost),{share},"UNKNOWN"),"")',
+        put(sheet, f"H{r}", f'=IF(EXACT(D{r},"Purchase"),IF(AND(ISNUMBER(AllocatedCost),'
+            f'ISNUMBER({share})),{share},"UNKNOWN"),"")',
             stripe, TEAL, bold=True, name=f"ActivityShare_{r}").number_format = "#,##0.00####"
         labour_check = (f'IF({matches}=0,"Missing labour",IF({matches}>1,"Duplicate labour",'
                         f'IF(NOT({valid_hours}),"Check hours / unit",IF(ISNUMBER(G{r}),"Priced","Check rate"))))')
         order_check = (f'IF(NOT(ISNUMBER(PurchaseCost)),"Check order",'
                        f'IF(ISNUMBER(H{r}),"Allocated","Check split"))')
         finding = (f'IF(Scope!I{r}="","",IF(Scope!O{r}<>"Matched",Scope!O{r},'
-                   f'IF(NOT({checked}),"Check assignment",IF(D{r}="Labour",{labour_check},{order_check}))))')
+                   f'IF(NOT({checked}),"Check assignment",IF(EXACT(D{r},"Labour"),{labour_check},{order_check}))))')
         put(sheet, f"I{r}", f'=IFERROR({finding},"Check inputs")', stripe, MUTED,
             size=10, bold=True, name=f"CostFinding_{r}")
         first = count_matches([(f"$C$10:C{r}", f"C{r}")])
@@ -115,9 +117,11 @@ def contributions(sheet):
         formula = (f'=IFERROR(IF(OR(C{r}="",{first}<>1),"",IF({supported}=SUMPRODUCT({area}),'
                    f'ROUND({total},2),"UNKNOWN")),"UNKNOWN")')
         put(sheet, f"J{r}:K{r}", formula, stripe, TEAL, bold=True, name=f"AreaCost_{r}").number_format = USD
-    put(sheet, "B20:K20", '=IF(NOT(ISNUMBER(LabourCost)),'
+    put(sheet, "B20:K20", '=IF(AND(ISNUMBER(PurchaseCrewHours),PurchaseCrewHours>0),'
+        '"Unpriced internal crew on purchased work. Separate the internal activity and its hours before using a total.",'
+        'IF(NOT(ISNUMBER(LabourCost)),'
         '"Check Labour and Assignments. Price each required activity once, match hours and remove any extra lines.",'
-        '"Labour matches Scope. See Labour for effort, allowances and rates. Supplier hours remain unknown.")',
+        '"Labour matches Scope. See Labour for effort, allowances and rates. Supplier hours remain unknown."))',
         PALE, MUTED)
 
 
@@ -132,22 +136,27 @@ def terms(sheet, example):
         put(sheet, f"{start}22:{end}22", title, TEAL, WHITE, size=10, bold=True)
         field(sheet, f"{start}23:{end}23", value if example else None, numeric=start in "DHJ", name=name)
     choices(sheet, "F23", "Continuous,Return,ABSENT")
+    for cell in ("D23", "H23", "J23"):
+        numeric_input(sheet, cell)
     put(sheet, "B24:K24", '="Order    /    "&OrderSource&"  ·  "&OrderState&"        Scope key    /    "&ScopeOrder&'
         '"        One order covers all purchases. Never add the shares again."',
         PALE, MUTED)
     put(sheet, "B25", "Portions", NAVY, WHITE, size=10, bold=True)
-    put(sheet, "C25", '=COUNTIF(D10:D19,"Purchase")', PALE, name="CountPurchases")
+    put(sheet, "C25", '=SUMPRODUCT(--EXACT(D10:D19,"Purchase"))', PALE, name="CountPurchases")
     put(sheet, "D25", "Order split", NAVY, WHITE, size=10, bold=True)
     # A supported portion can stand alone. Never infer another share from the balance.
     count = "COUNT(Assignments!H10:H19)"
     amount = "ROUND(SUM(Assignments!H10:H19),2)"
+    # A missing assignment cannot make conflicting source prices disappear.
+    supported = ('AND(ISNUMBER(StatedShares),ROUND(StatedShares,2)<=PurchaseCost,'
+                 'OR(COUNT(Scope!H10:H19)<CountPurchases,ROUND(StatedShares,2)=PurchaseCost))')
     put(sheet, "E25", '=IFERROR(IF(NOT(ISNUMBER(PurchaseCost)),"UNKNOWN",IF(CountPurchases=0,"ABSENT",'
         f'IF(AND(PurchaseMatches="VALUE",{count}=CountPurchases,AllocatedCost=PurchaseCost),'
         '"VALUE","UNKNOWN"))),"UNKNOWN")',
         MINT, TEAL, size=10, bold=True, name="SplitState")
     put(sheet, "F25", "Split USD", NAVY, WHITE, size=10, bold=True)
     put(sheet, "G25", '=IFERROR(IF(AND(ISNUMBER(PurchaseCost),CountPurchases=0),"ABSENT",'
-        f'IF(AND(ISNUMBER(PurchaseCost),{count}>0,{amount}<=PurchaseCost,'
+        f'IF(AND(ISNUMBER(PurchaseCost),{supported},{count}>0,{amount}<=PurchaseCost,'
         f'OR({count}<CountPurchases,AND({count}=CountPurchases,{amount}=PurchaseCost))),'
         f'{amount},"UNKNOWN")),"UNKNOWN")', PALE, TEAL, bold=True, name="AllocatedCost").number_format = USD
     put(sheet, "H25:K25", '=IFERROR(IF(NOT(EXACT(OrderKey,ScopeOrder)),"Order key differs from Scope.",'
@@ -179,8 +188,9 @@ def hire(sheet):
         f'IF(AND({span_ok},{rates_ok}),IF(EXACT(HireRule,"Continuous"),'
         'KitDays+KitIdle,IF(EXACT(HireRule,"Return"),KitDays,"UNKNOWN")),"UNKNOWN")),"UNKNOWN")',
         MINT, TEAL, bold=True, name="ChargedDays")
-    put(sheet, "H28", '=IFERROR(IF(ISNUMBER(ChargedDays),IF(AND(EXACT(HireRule,"Return"),KitIdle>0),'
-        f'IF({number("ReturnFee")},ReturnFee,"UNKNOWN"),0),"UNKNOWN"),"UNKNOWN")',
+    put(sheet, "H28", '=IFERROR(IF(ISNUMBER(ChargedDays),IF(EXACT(HireRule,"Return"),'
+        f'IF({number("ReturnFee")},IF(KitIdle>0,ReturnFee,0),'
+        'IF(AND(KitIdle=0,ISBLANK(ReturnFee)),0,"UNKNOWN")),0),"UNKNOWN"),"UNKNOWN")',
         MINT, TEAL, bold=True, name="ReturnCharge").number_format = USD
     put(sheet, "I28:K28", '=IFERROR(IF(BookingState<>"VALUE","Need checked bookings",'
         'IF(EXACT(HireRule,"ABSENT"),IF(ISNUMBER(ChargedDays),"No hire","Check kit absence, terms and blank charges"),'

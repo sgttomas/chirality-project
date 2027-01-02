@@ -1,6 +1,6 @@
 """One use per activity, with expected timing separate from permission to proceed."""
 
-from instruments.basis.case import MINT, PALE, ROWS, field, headings, page, put
+from instruments.basis.case import MINT, PALE, ROWS, field, headings, numeric_input, page, put
 from instruments.basis.effort import choices, number
 from instruments.basis.labels import MUTED, NAVY, TEAL, WHITE, nonblank_text
 from instruments.work.scope import GAUGES, count_matches, lookup, span
@@ -20,6 +20,7 @@ def add_releases(book, example=False):
     for col in "JKLM":
         choices(sheet, f"{col}10:{col}19", "Yes,No,Unknown")
     choices(sheet, "N10:N19", "None,Forecast,Required")
+    numeric_input(sheet, "C10:C19", integer=True, minimum=1)
     for row in ROWS:
         item = GAUGES[row-10] if example and row-10 < len(GAUGES) else None
         key = item[0] if item else None
@@ -44,6 +45,8 @@ def add_releases(book, example=False):
             (f'NOT(EXACT(N{row},"None"))', "No external condition"),
             (f'AND({nonblank_text(f"F{row}")},{nonblank_text(f"H{row}")})', "Need supplier or condition"),
             (f'OR(EXACT(N{row},"Required"),EXACT(N{row},"Forecast"))', "Select use"),
+            *((f'OR(EXACT({col}{row},"Yes"),EXACT({col}{row},"No"),EXACT({col}{row},"Unknown"))',
+               f"Check {label} state") for col, label in zip("JKLM", ("promise", "receipt", "adequacy", "permission"))),
             (f'EXACT(K{row},"Yes")', "Await receipt"),
             (f'EXACT(L{row},"Yes")', "Await adequacy"),
             (f'EXACT(M{row},"Yes")', "Await permission"),
@@ -58,8 +61,8 @@ def add_releases(book, example=False):
                  f'LEFT(E{row},8)="Forecast")')
         put(sheet, f"D{row}", f'=IFERROR(IF({empty},"",IF({ready},C{row},"UNKNOWN")),"UNKNOWN")',
             MINT, TEAL, bold=True)
-    put(sheet, "B21:N21", "A promise supplies neither receipt nor permission. Change the recorded use only after checking "
-        "whether the scope or design basis also needs revision.", PALE, MUTED)
+    put(sheet, "B21:N21", "For external conditions select Yes, No or Unknown in each of J to M. A promise alone gives no permission. "
+        "Check the scope and design basis if a use changes.", PALE, MUTED)
     put(sheet, "B22:N22", "For distinct uses of the same input give each activity its own row. Reordering the inputs "
         "must preserve the activity key and its evidence together.", PALE, MUTED)
     return sheet

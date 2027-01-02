@@ -3,7 +3,7 @@
 from openpyxl.formatting.rule import CellIsRule
 from openpyxl.styles import PatternFill
 
-from instruments.basis.case import AMBER, MINT, PALE, headings, page, put
+from instruments.basis.case import AMBER, MINT, PALE, headings, numeric_input, page, put
 from instruments.basis.labels import INPUT, BLUE, MUTED, NAVY, TEAL, WHITE
 from instruments.plan.network import whole
 
@@ -46,12 +46,14 @@ def _ordered(sheet):
         causes = (("Unknown", "Capacity unknown"), ("Both", "Crew and kit"),
                   ("Kit", "Kit"), ("Crew", "Crew"), ("Order", "Sequence"),
                   ("After", "Predecessor"), ("Release", "Release"))
-        why = '"Cut day"'
+        eligibility = f"{col}{READY}:{col}{READY+30}"
+        why = f'IF(COUNTIF({eligibility},"Order")>0,"Sequence",IF(Plan!D6>0,"Cut day","Check links"))'
         for state, label in reversed(causes):
             why = f'IF(COUNTIF({states},"{state}")>0,"{label}",{why})'
-        show(54, f'IF(COUNTIF({states},"Conflict")>0,"Check actual",IF({col}50>0,"Actual",'
+        show(54, f'IF(COUNTIF({states},"Conflict")>0,"Check actual",'
+             f'IF(COUNTIF({eligibility},"Open")>0,"Check predecessor",IF({col}50>0,"Actual",'
              f'IF(ISNUMBER({col}53),IF({col}53={source("Plan","O")},"On logic date","Wait · "&{why}),'
-             f'IF(COUNTIF({states},"Unknown")>0,"Capacity unknown","Unserved by 31 · "&{why}))))')
+             f'IF(COUNTIF({states},"Unknown")>0,"Capacity unknown","Unserved by 31 · "&{why})))))')
 
 
 def _working(sheet):
@@ -78,12 +80,13 @@ def _daily_slot(sheet, day, col, left):
     previous = f"$D{DONE+t-1}:$N{DONE+t-1}"
     ready = f"{col}{READY+t}"
     sheet[ready] = (
-        f'=IFERROR(IF(OR({col}$45=0,{col}{DONE+t-1}=1),"",IF({col}$46<>"VALUE","Open",'
+        f'=IFERROR(IF(OR({col}$45=0,{col}{DONE+t-1}=1),"",'
+        f'IF(OR({col}$46<>"VALUE",COUNT({col}$47:{col}$49)<>3),"Open",'
         f'IF($A{day}<{col}$51,"Release",'
         f'IF(OR(INDEX({previous},1,{col}$47)<>1,INDEX({previous},1,{col}$48)<>1),"After",'
         f'IF(INDEX({previous},1,{col}$49)<>1,"Order","Ready"))))),"Open")')
-    crew_short = f'{left}{CREWS+t}+{col}$6>$B{day}'
-    kit_short = f'{left}{KITS+t}+{col}$7>$C{day}'
+    crew_short = f'AND({col}$6>0,{left}{CREWS+t}+{col}$6>$B{day})'
+    kit_short = f'AND({col}$7>0,{left}{KITS+t}+{col}$7>$C{day})'
     decision = (f'IF({crew_short},IF({kit_short},"Both","Crew"),'
                 f'IF({kit_short},"Kit","Book"))')
     # Completed entries are fixed observations. A conflict with the reconstructed
@@ -113,9 +116,15 @@ def _daily_limits(sheet, day):
         put(sheet, f"{used}{day}", f'=M{top+t}', MINT, TEAL, bold=True)
         put(sheet, f"{demand}{day}", f'=SUMPRODUCT(({ready}="Ready")+({ready}="Order"),D${qty}:M${qty})', PALE)
     prior = '' if day == 10 else f'S{day-1}="VALUE",'
-    check = (f'AND({prior}CapacityState="VALUE",OR(P{day}=0,{whole(f"B{day}")}),'
-             f'OR(Q{day}=0,{whole(f"C{day}")}))')
+
+    def capacity(limit, demand):
+        ref = f"{limit}{day}"
+        return (f'OR({whole(ref)},AND({demand}{day}=0,'
+                f'OR(ISBLANK({ref}),EXACT({ref},"UNKNOWN"))))')
+
+    check = f'AND({prior}CapacityState="VALUE",{capacity("B","P")},{capacity("C","Q")})'
     put(sheet, f"S{day}", f'=IFERROR(IF({check},"VALUE","UNKNOWN"),"UNKNOWN")', PALE, MUTED)
+
     def exceeds(demand, limit):
         return f'IF({demand}{day}>0,{demand}{day}>{limit}{day},FALSE())'
 
@@ -136,6 +145,7 @@ def add_dispatch(book):
     sheet.column_dimensions["A"].width = 8
     sheet.row_dimensions[9].height = 36
     sheet.row_dimensions[54].height = 56
+    numeric_input(sheet, "B10:C40", integer=True)
     headings(sheet, 9, ["Crews", "Kits"] + [""] * 10 +
              ["Crew used", "Kit used", "Crew need", "Kit need", "Conflict", "Support", "Kit day"])
     put(sheet, "A9", "Day", TEAL, WHITE, bold=True)

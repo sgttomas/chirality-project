@@ -1,4 +1,4 @@
-"""Drive the saved workbooks as a user would, with no formula changes between jobs."""
+"""Drive the saved workbooks through their editable fields and daily overrides."""
 
 from hashlib import sha256
 from pathlib import Path
@@ -30,7 +30,10 @@ def change(book, edits):
     for position, value in edits.items():
         name, address = position.split("!")
         cell = book[name][address]
-        if cell.data_type == "f":
+        # The blue daily inputs normally inherit the Plan defaults. The
+        # override exercise deliberately replaces a link on a separate copy.
+        daily = name == "Dispatch" and cell.column in (2, 3) and 10 <= cell.row <= 40
+        if cell.data_type == "f" and not daily:
             raise AssertionError(f"Trial would replace a formula in {position}")
         cell.value = value
 
@@ -139,17 +142,26 @@ class CombinedCase(unittest.TestCase):
             "alternate": ({**delayed, "Estimate!F23": "Return"}, {
                 **common, "HireCharge": 550, "TotalCost": 5050, "Estimate!I28": "Conditional return"}),
             "unsplit": ({**delayed, "Scope!H14": None, "Scope!H15": None},
-                        {**common, "TotalCost": 5800, "Estimate!J10": "UNKNOWN", "Estimate!J11": "UNKNOWN"}),
+                        {**common, "TotalCost": 5800, "Estimate!J10": "UNKNOWN", "Estimate!J11": "UNKNOWN",
+                         "Overview!H20": "Purchase split open. Check individual areas on Estimate."}),
             "revised": ({**cut, "Releases!C13": 15}, {"BookedFinish": 17, "HireCharge": 1400, "TotalCost": 5900}),
             "rate_only": ({"Labour!G14": 80}, {"BookedFinish": 7, "HireCharge": 400, "TotalCost": 4940}),
             "no_capacity": ({"Plan!C6": 0}, {"LogicFinish": 6, "BookingState": "UNKNOWN",
                             "PreHire": 4500, "HireCharge": "OPEN", "TotalCost": "OPEN"}),
+            "invalid_override": ({"Dispatch!B15": -1}, {"LogicFinish": 6, "BookingState": "UNKNOWN",
+                                "Dispatch!I15": "Unknown", "HireCharge": "OPEN", "TotalCost": "OPEN"}),
+            "blank_release": ({"Releases!M13": None}, {"Releases!D13": "UNKNOWN", "BookedFinish": "UNKNOWN",
+                             "HireCharge": "OPEN", "TotalCost": "OPEN", "PreHire": 4500}),
+            "internal_on_purchase": ({"Plan!G14": 1}, {"PurchaseCrewHours": 8,
+                                    "BookingState": "VALUE", "TotalCost": "OPEN"}),
             "swap": ({"Assignments!E12": "W2", "Assignments!E13": "W1"}, {
                 "Assignments!J12": 0, "Assignments!J13": 0, "Scope!J12": 0, "Scope!J13": 0,
                 "Labour!I16": 600, "Labour!I17": 600, "WorkMatches": "UNKNOWN", "LabourCost": "OPEN"}),
             "stale": ({"Basis!G6": "stale"}, {"BookingState": "UNKNOWN", "TotalCost": "OPEN"}),
         })
         restored = load_workbook(output / "alternate.xlsx")
+        self.assertIn("Supplier agreement required", load_workbook(
+            output / "alternate.xlsx", data_only=True)["Overview"]["B3"].value)
         change(restored, {"Estimate!F23": "Continuous"})
         path = self.root / "restored.xlsx"
         restored.save(path)

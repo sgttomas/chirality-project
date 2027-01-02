@@ -25,7 +25,7 @@ def trial_book(example):
     bookings = book.create_sheet("Bookings")
     for row, (label, value) in enumerate((
         ("BookingState", "VALUE"), ("KitFirst", 3), ("KitLast", 6),
-        ("KitDays", 4), ("KitIdle", 0), ("KitPeak", 1),
+        ("KitDays", 4), ("KitIdle", 0), ("KitPeak", 1), ("PurchaseCrewHours", 0),
     ), 1):
         bookings.cell(row, 1, label)
         name_cell(book, label, bookings.cell(row, 2, value if example else None))
@@ -127,6 +127,8 @@ class Estimate(unittest.TestCase):
             "free": ({"Labour!G14": 0}, {"B5": 2400, "G10": 0, "J10": 1350, "J5": 4300}),
             "wrong_work": ({"Assignments!E12": "W2", "Assignments!E13": "W1"},
                            {**NO_LABOUR, "G12": "UNKNOWN", "G13": "UNKNOWN", "I12": "Unassigned"}),
+            "unexpected_type": ({"Assignments!D17": "labour"}, {**NO_LABOUR, "Assignments!H8": "UNKNOWN"}),
+            "stray_share": ({"Scope!H10": 500}, {**NO_LABOUR, "Scope!I10": "UNKNOWN"}),
         })
 
     def test_one_order(self):
@@ -140,6 +142,17 @@ class Estimate(unittest.TestCase):
             "reversed": ({"Assignments!E14": "T2", "Assignments!E15": "T1"},
                          {**UNALLOCATED, "I14": "Unassigned", "I15": "Unassigned"}),
             "repeated": ({"Assignments!E15": "T1"}, {**UNALLOCATED, "I15": "Unassigned"}),
+            "duplicated": ({f"Assignments!{c}15": source["Assignments"][f"{c}14"].value for c in "BCDEFG"},
+                           {**UNALLOCATED, "I14": "Overlap", "I15": "Unassigned"}),
+            "bad_type": ({f"{tab}!D{r}": "purchase" for tab in ("Scope", "Assignments") for r in (14, 15)},
+                         {"D5": "OPEN", "C25": 0, "J5": "OPEN", "Assignments!H8": "UNKNOWN"}),
+            "wrong_class": ({"Assignments!D14": "Labour"},
+                            {"H14": "UNKNOWN", "J10": "UNKNOWN", "H15": 750, "G25": 750}),
+            "unassigned_excess": ({"Scope!H14": 1000, "Scope!H15": 600, "Assignments!E15": "T99"},
+                                  {**UNALLOCATED, "Scope!B23": 1600}),
+            "unassigned_short": ({"Scope!H15": 200, "Assignments!E15": "T99"}, UNALLOCATED),
+            "negative_share": ({"Scope!H15": -25}, UNALLOCATED),
+            "bad_share": ({"Scope!H15": "bad price"}, UNALLOCATED),
             "missing": ({f"Assignments!{c}15": None for c in "BCDEFG"}, {**PARTIAL, "I15": "Unassigned"}),
             "unsplit": ({"Scope!H14": None, "Scope!H15": None}, {**UNALLOCATED, "I14": "Check split"}),
             "partial": ({"Scope!H15": None}, PARTIAL),
@@ -189,6 +202,7 @@ class Estimate(unittest.TestCase):
             "day15": ({"Bookings!B3": 16, "Bookings!B5": 10}, {**P1, "G28": 14, "H5": 1400, "J5": 5900}),
             "conditional": ({**DELAY, "F23": "Return"}, RETURN),
             "no_gap": ({"F23": "Return", "J23": None}, P1),
+            "invalid_return": ({"F23": "Return", "J23": -50}, NO_HIRE),
             "no_fee": ({**DELAY, "F23": "Return", "J23": None}, NO_HIRE),
             "no_rule": ({"F23": None}, NO_HIRE),
             "no_rate": ({"H23": None}, NO_HIRE),

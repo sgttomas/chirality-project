@@ -54,6 +54,17 @@ workbook preview. Identical copies show no file difference, yet both
 assignments fail against the independent orders. Quote the correct
 revision and range in an unsent draft. Repeat with corrected assignments.
 
+For the [combined workbook](../methods/delivery/Estimate.md), start
+with the kit's saved P1 copy. Quote **Overview B6** and **N6**. Check
+USD 4,900 with `=TotalCost` and day 7 with `=BookedFinish` before and
+after a preview resize. In the owning spreadsheet make a copy and change
+**Releases C13** from 4 to 7. Recalculate and save. Look for that
+entered change and the recalculated cost of USD 5,100 and finish on
+day 9. On a different copy exchange **Assignments E12** and **E13**.
+Compare against P1, then against another copy with the identical swap.
+Check the difference between the file comparison and the assignment
+finding on **Assignments H8**.
+
 Compare cases on saved copies. Vary staffing, access and hire independently.
 Pause after day 14 access, correct it to day 15 and reopen the current
 work. Expect day 17 and USD 5,900. Preserve the earlier day 16 and

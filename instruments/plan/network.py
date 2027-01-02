@@ -128,6 +128,11 @@ def _effort(sheet):
         fit = (f'OR(EXACT(C{r},"Purchase"),AND(EXACT(C{r},"Labour"),EXACT(E{r},"h"),'
                f'ISNUMBER(F{r}),ISNUMBER(D{r}),D{r}<=F{r}))')
         put(sheet, f"G{r}", f'=IF(B{r}="","",IFERROR(IF({fit},"VALUE","Check"),"Check"))', MINT, TEAL)
+    put(sheet, "H53:M53", "Internal crew hours reserved for purchased work", NAVY, WHITE, bold=True)
+    put(sheet, "H54:I54", '=IFERROR(IF(BookingState="VALUE",'
+        'SUMPRODUCT(--EXACT(C54:C63,"Purchase"),F54:F63),"UNKNOWN"),"UNKNOWN")',
+        MINT, TEAL, name="PurchaseCrewHours", bold=True)
+    put(sheet, "J54:M54", "Only internal crew demand. Supplier hours remain unknown.", PALE, MUTED)
 
 
 def add_network(book, plan):

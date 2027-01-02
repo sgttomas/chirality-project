@@ -57,9 +57,9 @@ No formula can confirm that a source you read earlier is still current.
 | Basis | Identify the job, selection, owner, source revision and practices. Compare required and observed revisions for each use. Set `current` only after checking the records and recalculation. Use an explicit source for a confirmed absence. |
 | Scope | Enter the required work from the agreed scope, one activity and unique portion per row. Give the package, deliverable, owner and criterion. Use `Labour` with hours in `h`, or `Purchase` with the order's quantity and unit. Put the required order key in B24. Leave unsupported shares blank. |
 | Assignments | Use the team's independently assigned portions. Match the same literal activity, area, type, portion, quantity and unit. Check both lists for gaps and overlaps. Two copies of the same error cannot validate each other. |
-| Releases | Give each activity its earliest day, use and evidence. `None` means no external condition. For `Forecast` or `Required`, identify the supplier and condition. Record promise, receipt, adequacy and permission separately. Only a forecast can proceed on an expected day while evidence is outstanding. |
+| Releases | Give each activity its earliest day, use and evidence. For `None`, leave the external supplier, condition and states empty. For `Forecast` or `Required`, identify the supplier and condition. Enter `Yes`, `No` or `Unknown` separately for promise, receipt, adequacy and permission. Only a forecast can use an expected day while evidence is outstanding. |
 | Plan | Specify daily crew and kit limits, whole working days, units demanded per day and distinct positive priorities. Lower numbers go first. C and D are finish predecessors. E adds an order for booking only. Leave unused links empty. A supplied start in J and K is a separate observation. |
-| Dispatch | Check each day's available units, bookings and waits. B and C normally follow Plan. Enter a day-specific exception only on a copy. Logic shows how missing links and circular chains affect dates. |
+| Dispatch | Check each day's available units, bookings and waits. B and C normally follow Plan. A daily override replaces that day's link, so use a copy and keep the original. Enter whole nonnegative limits, including zero when none is available. A blank cannot serve a demand. Logic shows how missing links and circular chains affect dates. |
 | Labour | Enter one line per internal activity using its exact key. Check the rate and effort sources, units, quantity, hours per unit and extra hours. Use zero explicitly. Leave an unknown rate blank. Set J10 to `VALUE`, `UNKNOWN` or `ABSENT` for the purchase. |
 | Estimate | One supported order covers all purchased portions. Enter its key and price once in B23 and D23. Enter hire terms in F23 through J23. Check the area totals and each finding. Shared hire belongs to the job. |
 
@@ -68,6 +68,12 @@ purchased work from both lists and choose `ABSENT` on Labour. For **no
 hire**, confirm the terms on Basis, use no kits in Plan, select `ABSENT`
 on Estimate and leave both hire charges empty. An open plan cannot
 confirm zero hire.
+
+A purchase does not price any internal crews reserved for it. If you
+need to book internal support, identify and price that work separately.
+The total stays open while a purchased activity consumes internal crew
+time. Check the stated shares on Scope even when a portion has no
+assignment. Removing an assignment cannot resolve conflicting prices.
 
 ## Where this example stops
 
