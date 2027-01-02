@@ -212,6 +212,22 @@ class StartProject(unittest.TestCase):
         self.assertEqual(result["needs"], status["selection"]["records"][0]["needs"])
         self.assertEqual(sum(n["from"] == "DEL-01-01" for n in result["needs"]), 2)
 
+    def test_new_scope_must_start_with_library_frontmatter_even_with_a_bom_in_the_register(self):
+        doc = self.job / PLAN / "ScopeOfWork.md"
+        good = doc.read_bytes()
+        doc.unlink()
+        register = self.job / REGISTER
+        marker = b"\xef\xbb\xbf"
+        register.write_bytes(marker + register.read_bytes())
+        save = ["save", self.job, PLAN + "/ScopeOfWork.md", *RECIPIENT]
+        original = files(self.job)
+        self.assertIn("byte order mark", self.command(*save, data=marker + good, refuse=True))
+        self.assertEqual(files(self.job), original)
+        self.requested(*save, data=good)
+        self.assertEqual(doc.read_bytes(), good)
+        subprocess.run([sys.executable, "-B", self.kit / "Library/tools/scope_of_work/validate_scope_of_work.py",
+                        doc, "--require-verification-kind"], cwd=self.job, check=True, timeout=15)
+
     def test_register_coverage_is_advisory_when_reopening_a_scope(self):
         register = self.job / REGISTER
         original = register.read_text()

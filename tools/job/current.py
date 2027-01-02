@@ -151,8 +151,11 @@ def check_work_destination(root, plan, destination, data):
         paths = locate(root, rows, [key], creating=True)
         if paths[key] != "/".join(parts[:3]):
             raise ValueError(f"Check the selected locality against {REGISTER}")
-        text = data.decode("utf-8-sig")
+        text = data.decode("utf-8")
         if parts[3] == "ScopeOfWork.md":
+            if text.startswith("\ufeff"):
+                raise ValueError("Save the proposed ScopeOfWork.md as UTF-8 without a byte order mark. "
+                                 "The Library expects the opening --- at the first byte.")
             check_scope(text, key, rows[key], destination)
         else:
             record = declaration(text, destination, key, rows)

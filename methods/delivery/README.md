@@ -144,7 +144,8 @@ an empty declaration.
    the registered name and the Library 5.4.0 format. Existing records
    stay intact. An empty list of needs means none have been declared yet.
 2. Have an eligible contributor author the actual scope. Use `save`
-   for the requested new `ScopeOfWork.md`. Check the saved scope with
+   for the requested new `ScopeOfWork.md`. Start it with `---` in UTF-8
+   without a byte order mark. Check the saved scope with
    the Library and against the agreed work. The helper checks the
    selected document's structure. A placeholder cannot support authoring
    needs. The team checks that the scope actually describes the result.
