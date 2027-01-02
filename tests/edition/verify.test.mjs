@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
 import { hash } from "node:crypto";
 import {
-  chmodSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, renameSync, rmSync, writeFileSync,
+  chmodSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync,
 } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -141,14 +141,14 @@ test("operator command uses the selected App verifier, reads both outputs and le
       const matching = run({}, desktop + "/");
       assert.equal(matching.status, 0, matching.stderr);
       assert.match(matching.stdout, /No frontend was loaded or selected/);
-      const nested = join(contents, "pair");
-      renameSync(output, nested);
+      const nested = join(contents, "check");
       try {
+        assert.equal(stage(nested, web, selection.app, "<html>Standalone</html>", "Notice"), digest);
         const refused = run({}, desktop, nested);
         assert.equal(refused.status, 1);
         assert.match(refused.stderr, /outside the build/);
       } finally {
-        renameSync(nested, output);
+        removeDisposable(contents);
       }
     } else {
       reject({}, /requires macOS/, desktop);
