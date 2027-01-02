@@ -2,8 +2,11 @@ id: DEL-03-01
 name: Price an effort
 code_paths:
   - instruments/cost/labour.py
+  - instruments/cost/estimate.py
 checks:
   - tests/cost/test_labour.py
+  - tests/cost/test_estimate.py
+  - tests/plan/test_bid.py
   - tests/job/test_project.py
 needs:
   - from: DEL-01-01

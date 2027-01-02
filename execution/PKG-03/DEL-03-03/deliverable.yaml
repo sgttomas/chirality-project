@@ -1,5 +1,12 @@
 id: DEL-03-03
 name: Reprice a hire
+code_paths:
+  - instruments/cost/estimate.py
+  - instruments/cost/bid.py
+checks:
+  - tests/cost/test_estimate.py
+  - tests/plan/test_bid.py
+  - tests/job/test_project.py
 needs:
   - from: DEL-03-02
     condition: Extend the preceding MOD-07 edit with its reconciled IF-12 labour and purchase contributions. Keep the checked labels, IF-09 findings and limits on site shares when adding hire once. Pricing a span alone requires no purchase.

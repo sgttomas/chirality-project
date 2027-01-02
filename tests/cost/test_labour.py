@@ -100,6 +100,10 @@ class LabourEstimate(unittest.TestCase):
             trial("lost_warning", {**line(15, "Review", "job", 1, 8, 0, None), "J15": None},
                   {"B5": 16, "C5": 600, "F5": "OPEN", "I5": "1 priced   /   1 open",
                    "I15": "UNKNOWN"})
+            trial("stray_value", {**line(15, "Review", "job", 1, 8, 0, None), "I16": 600},
+                  {"B5": 16, "C5": 600, "F5": "OPEN", "I5": "1 priced   /   1 open",
+                   "I15": "UNKNOWN"})
+            trial("stray_pair", {"H16": 8, "I16": 600}, {**design, "I5": "1 priced   /   0 open"})
             trial("overwritten_hours", {"H14": 10},
                   {"H2": "EDITED EXAMPLE   /   RECHECK BASIS"})
             trial("space_in_job", {"B8": "\u00a0"}, {**missing, "D10": "UNKNOWN", "H10": "UNKNOWN"})
@@ -124,6 +128,8 @@ class LabourEstimate(unittest.TestCase):
             trial("invalid_purchase", {"J10": "missing"}, {**design, "F5": "OPEN"})
             trial("allowance", {"D14": 2, "E14": 4, "F14": 1, "G14": 75.126},
                   {"H14": 9, "I14": 676.134, "C5": 676.13, "F5": 676.13})
+            trial("half_cent", {"E14": 1, "G14": 75.125},
+                  {"I14": 75.125, "C5": 75.13, "F5": 75.13})
             trial("round_once", {"E14": 1, "G14": 75.126,
                                  **line(15, "Review", "job", 1, 1, 0, 75.126),
                                  **line(16, "Issue", "job", 1, 1, 0, 75.126)},

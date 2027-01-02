@@ -59,14 +59,23 @@ def launcher(library):
 
 
 def estimates(folder):
-    for name, options in (("Labour.xlsx", []), ("Inlet.xlsx", ["--example"])):
-        subprocess.run([sys.executable, "-B", "-m", "instruments.cost.labour", folder / name, *options],
-                       cwd=ROOT, check=True)
+    workbooks = [
+        ("labour", "Labour.xlsx", False), ("labour", "Inlet.xlsx", True),
+        ("bid", "Estimate and schedule.xlsx", False), ("bid", "Two gauges P1.xlsx", True),
+    ]
+    sources = []
+    for module, name, example in workbooks:
+        target = folder / name
+        subprocess.run([sys.executable, "-B", "-m", f"instruments.cost.{module}", target,
+                        *(["--example"] if example else [])], cwd=ROOT, check=True)
+        sources.append(target)
     output = folder / "calculated"
     output.mkdir()
     subprocess.run(["libreoffice", f"-env:UserInstallation={(folder / 'profile').as_uri()}",
                     "--headless", "--convert-to", "xlsx", "--outdir", output,
-                    folder / "Labour.xlsx", folder / "Inlet.xlsx"], check=True, timeout=90)
+                    *sources], check=True, timeout=90)
+    if {p.name for p in output.iterdir()} != {p.name for p in sources}:
+        raise ValueError("Check the recalculation output before packaging the workbooks")
     return output
 
 
@@ -83,13 +92,15 @@ def pack(library, destination):
         output = estimates(work)
         with ZipFile(work / "trial.zip", "w", compression=ZIP_DEFLATED) as bundle:
             bundle.writestr("Project.pyz", launcher(library))
-            for name in ("README.md", "Start.md", "Organisation.md", "Initiation.md", "Workflows.md"):
+            for name in ("README.md", "Start.md", "Organisation.md", "Initiation.md", "Workflows.md", "Estimate.md"):
                 bundle.write(GUIDES / name, name)
             for job in ("New project", "Two gauges"):
                 bundle.write(GUIDES / "Job.md", f"{job}/AGENTS.md")
             for name in EXAMPLE_RECORDS:
                 bundle.write(EXAMPLE / name, "Two gauges/" + name.removesuffix(".example"))
             bundle.write(output / "Labour.xlsx", "Labour.xlsx")
+            bundle.write(output / "Estimate and schedule.xlsx", "Estimate and schedule.xlsx")
+            bundle.write(output / "Two gauges P1.xlsx", "Examples/Two gauges P1.xlsx")
             bundle.write(output / "Inlet.xlsx", "Two gauges/execution/PKG-02/DEL-02-01/Work/Inlet.xlsx")
             for path in sorted(library.rglob("*")):
                 relative = path.relative_to(library)

@@ -143,7 +143,7 @@ def check_paths(paths, roots):
         owners = [key for folder, key in roots.items() if path.is_relative_to(folder)]
         require(int(shared) + len(owners) == 1, f"Ambiguous or unallocated path: {path}")
         if owners:
-            require(owners[0] in {"MOD-04", "MOD-05", "MOD-07", "MOD-10", "MOD-11", "MOD-12", "MOD-13"},
+            require(owners[0] in {"MOD-04", "MOD-05", "MOD-06", "MOD-07", "MOD-10", "MOD-11", "MOD-12", "MOD-13"},
                     f"{path} enters {owners[0]}: add native product checks")
             product[path] = owners[0]
     return product
@@ -206,9 +206,13 @@ def check_trials(product, files):
     node = sorted(p for p in tests if p.match("*.test.mjs"))
     require(Path("tests/assignments/test_two_sites.py") in python, "Missing assignment check")
     require(Path("tests/assignments/test_recalculate.py") in python, "Missing workbook recalculation")
+    require(Path("tests/assignments/test_scope.py") in python, "Missing scope and release check")
     require(Path("tests/job/test_files.py") in python, "Missing local file checks")
     require(Path("tests/job/test_project.py") in python, "Missing packaged project check")
     require(Path("tests/cost/test_labour.py") in python, "Missing labour estimate check")
+    require(Path("tests/cost/test_estimate.py") in python, "Missing order and hire check")
+    require(Path("tests/plan/test_schedule.py") in python, "Missing scheduling check")
+    require(Path("tests/plan/test_bid.py") in python, "Missing combined workbook check")
     require(Path("tests/edition/trial.test.mjs") in node, "Missing composition check")
     require(Path("tests/edition/verify.test.mjs") in node, "Missing preselection check")
     print("Fast checks on every change:", *python, *node, flush=True)

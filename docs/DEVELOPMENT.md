@@ -81,7 +81,7 @@ worked example. Both work with the existing desktop. The separate
 edition build adds start, resume and sample guidance to App's web client.
 
 The packer selects job instructions, onboarding and initiation guides,
-the two-contribution extract, and two editable XLSX files recalculated
+the two-contribution extract, and four editable XLSX files recalculated
 with a disposable LibreOffice profile. The job helper uses the verified
 Library's declaration parser and scope document validator on selected
 bytes only. It bundles both with the ID catalogue and licence, and
@@ -92,7 +92,7 @@ The [inbox guides](../methods/delivery/Workflows.md) are manual T3
 `node --test tests/job/guides.test.mjs` for an isolated trace with
 stand-ins. A real host trial requires separate operator permission.
 
-In both workbooks a required label, key or unit needs some text beyond
+In the workbooks a required label, key or unit needs some text beyond
 whitespace and formatting controls. The generator uses Python's Unicode
 data for separators, controls and format characters. The workbook keeps
 the resulting list in the `BlankCharacters` name and recalculates the
@@ -115,6 +115,57 @@ editing, issue, transfer, control of other host writes and multi-folder
 rollback remain outside the helper. Job permissions, profile
 sharing, provision of setup, desktop qualification and professional
 reliance remain [open](../execution/_Decomposition/DECOMPOSITION.md#open-issues).
+
+## Recalculate the estimate and schedule
+
+The [worksheet guide](../methods/delivery/Estimate.md) describes the
+editable inputs, working calendar, equipment and staffing choices. In the
+kit, the worked P1 case lives separately from the early design-only bid.
+To generate the two files directly in a new location, run
+
+```sh
+python3 -B -m instruments.cost.bid "$HOME/Downloads/Estimate and schedule.xlsx"
+python3 -B -m instruments.cost.bid "$HOME/Downloads/Two gauges P1.xlsx" --example
+```
+
+Recalculate after opening. The direct generator writes formulas. The
+kit packer also calculates and saves the results in a disposable Calc
+profile. A preview can still show an earlier saved value.
+
+The [case](../instruments/basis/case.py) supplies labelled evidence and
+an editable source comparison. The [scope](../instruments/work/scope.py)
+and [release](../instruments/work/release.py) sheets check selected work,
+assignments and expected or required releases. The [network](../instruments/plan/network.py)
+uses successive passes over explicit finish predecessors. [Dispatch](../instruments/plan/dispatch.py)
+consumes each working day's finite units in priority order. The
+[estimate](../instruments/cost/estimate.py) uses those bookings, the
+existing labour lines and one independent order. A rate change cannot
+move a booking. Site shares cannot increase the order price.
+
+Repeat the comparisons on disposable copies.
+
+```sh
+python3 -B tests/assignments/test_scope.py -v
+python3 -B tests/cost/test_estimate.py -v
+python3 -B tests/plan/test_schedule.py -v
+python3 -B tests/plan/test_bid.py -v
+```
+
+The last check starts from recalculated, saved files. It exercises
+[the hand calculations](TWO_GAUGES.md), then enters an unrelated
+five-activity depot job in the blank copy. Two parallel panel jobs
+can share a day with two crews. An inspection must still wait for the
+shared lift. The expected costs use 24 paid hours at USD 50, eight
+hours at zero, a USD 625 order and four or three days at USD 80.
+The serial case costs USD 2,145 and the parallel case USD 2,065.
+
+Treat these as bounded trials under [Q-01 and Q-04](../execution/_Decomposition/DECOMPOSITION.md#open-issues).
+They use one literal key per activity and one purchased order.
+Rounding, defaults for missing rates, capacity policies and treatment
+of incomplete scope can differ between tools. Compare identical inputs,
+policies, contributions, dates and refusals before claiming equivalence.
+Native Excel, practitioner handover, more general networks, professional
+reliance and distribution require separate evidence or decisions.
 
 ## Try the two-site workbook
 

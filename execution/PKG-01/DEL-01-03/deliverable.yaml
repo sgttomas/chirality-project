@@ -2,6 +2,7 @@ id: DEL-01-03
 name: Answer a bid question
 code_paths:
   - methods/delivery/Start.md
+  - methods/delivery/Estimate.md
   - methods/delivery/README.md
   - methods/delivery/Job.md
   - methods/delivery/Initiation.md

@@ -38,6 +38,9 @@ with your existing App or T3 Code workspace. Follow the
 - [Try a fictional bid](methods/delivery/Start.md). The two-gauge example
   includes a working basis, two scopes, an editable estimate and a plan.
   Ask what changes if the second drawing is late or the mounting differs.
+- [Estimate and schedule selected work](methods/delivery/Estimate.md).
+  Change site access, priority, crews or hire terms. The kit includes a
+  blank workbook and a worked plan you can recalculate with Project closed.
 
 Keep drafts in conversation until you request a file. Two
 [optional T3 guides](methods/delivery/Workflows.md) can keep a question

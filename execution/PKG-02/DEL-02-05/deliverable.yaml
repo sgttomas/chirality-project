@@ -1,5 +1,10 @@
 id: DEL-02-05
 name: Explain a release
+code_paths:
+  - instruments/work/release.py
+checks:
+  - tests/assignments/test_scope.py
+  - tests/plan/test_schedule.py
 needs:
   - from: DEL-02-04
     condition: Use the earlier MOD-05 scope comparison to identify the recipient, agreed contribution and criteria against which each use and release is examined.

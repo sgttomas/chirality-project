@@ -1,5 +1,10 @@
 id: DEL-02-04
 name: Check a contribution
+code_paths:
+  - instruments/work/scope.py
+checks:
+  - tests/assignments/test_scope.py
+  - tests/cost/test_estimate.py
 needs:
   - from: DEL-02-01
     condition: Use the earlier MOD-05 assignment worksheet and IF-09 findings. Extend the same literal keys and portion checks to compare agreed scope with work in both directions. Repeat the assignment cases after the scope edit.
