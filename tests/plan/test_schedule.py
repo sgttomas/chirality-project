@@ -107,6 +107,33 @@ def trials(folder):
     case("sequence_cycle", {"E13": "TO"}, {**OPEN, "LogicFinish": 6, "R13": "Sequence cycle"})
     case("missing_order", {"E13": "Q"}, {**OPEN, "LogicFinish": 6, "R13": "Missing sequence"})
     case("stale_network", {"Basis!E12": "old"}, {**OPEN, "LogicFinish": UNKNOWN})
+    duration = dict(zip(("B32", "C32", "D32", "E32", "F32", "G32"),
+                        ("IO", "Outlet work sheet", "D2", "D2", "Supplied", "current")))
+    blocked = {**OPEN, "LogicFinish": UNKNOWN, "F13": 1, "M13": 4, "CheckedDays_13": UNKNOWN,
+               "R13": "Check duration source", "N13": UNKNOWN, "O13": UNKNOWN, "O15": UNKNOWN,
+               "O16": UNKNOWN, "Q13": UNKNOWN, "Q15": UNKNOWN, "Q16": UNKNOWN,
+               "O12": 3, "O14": 4, "Q12": 3, "Q14": 4, "Basis!H12": "VALUE"}
+    for tag, field, value in (
+        ("source", "C32", "\u200b"), ("required", "D32", None), ("revision", "E32", "d2"),
+        ("origin", "F32", "other"), ("stale", "G32", "stale"), ("missing", "G32", "missing"),
+        ("ambiguous", "G32", "ambiguous"),
+    ):
+        case("duration_" + tag, {**duration, field: value}, {**blocked, "H32": "Check source"})
+    case("partial_source", {"B32": "IO"}, blocked)
+    case("broken_source", {**duration, "C32": "=1/0"}, {**blocked, "H32": "Check source"})
+    case("duplicate_source", {**duration, "B33": "IO"}, {**blocked, "H32": "Duplicate source"})
+    for label, key in (("blank", None), ("typo", "io"), ("wild", "I*")):
+        case("source_key_" + label, {**duration, "B32": key},
+             {**OPEN, "H32": "Check activity", "LogicFinish": UNKNOWN, "O13": UNKNOWN})
+    # Reorder only the activity inputs. The source stays put and follows IO.
+    moved = _swap(book, "Plan", "BCDEFGHIJKL", 12, 13)
+    case("moved_duration", {**moved, **duration, "G32": "stale"}, {**OPEN, "B12": "IO", "B13": "II",
+         "R12": "Check duration source", "O12": UNKNOWN, "O13": 3, "O14": 4, "O15": UNKNOWN, "O16": UNKNOWN})
+    case("moved_source", {**{c[0]+"41": v for c, v in duration.items()}, "E41": "D1"}, blocked)
+    case("supplier_source", {**duration, "B32": "TO", "E32": "D1"},
+         {**OPEN, "O14": 4, "R15": "Check duration source", "Dispatch!I54": "Check duration source"})
+    case("global_stale", {**duration, "Basis!G12": "stale"}, {**OPEN, "O12": UNKNOWN, "O13": UNKNOWN})
+    case("duration_restored", duration, {**P1, "CheckedDays_13": 1, "O13": 4, "O15": 5, "O16": 6})
     case("stale_capacity", {"Basis!G13": "stale"}, {**OPEN, "LogicFinish": 6})
     case("missing_terminal", {col+"16": None for col in "BCDEFGHIJKL"},
          {**OPEN, "LogicFinish": UNKNOWN, "O6": UNKNOWN, "Logic!M16": "Check HD"})
@@ -207,7 +234,8 @@ class TestSchedule(unittest.TestCase):
                         self.assertEqual(cell(book, address).value, want, address)
                     for sheet in ("Plan", "Logic", "Dispatch"):
                         errors = [(c.coordinate, c.value) for r in book[sheet] for c in r if c.data_type == "e"]
-                        self.assertEqual(errors, [], sheet)
+                        injected = [("C32", "#DIV/0!")] if name == "broken_source" and sheet == "Plan" else []
+                        self.assertEqual(errors, injected, sheet)
                     if name in ("p1", "interleaved", "outlet_first", "two_kits"):
                         self.assertEqual([book["Dispatch"][f"O{r}"].value for r in range(12, 16)], [1]*4)
                     if name == "p1":

@@ -33,7 +33,7 @@ def _ordered(sheet):
             put(sheet, f"{col}{row}", formula, TEAL if row == 9 else PALE,
                 WHITE if row == 9 else NAVY, size=10, bold=row == 9)
 
-        for row, field in ((5, "I"), (6, "G"), (7, "H"), (8, "F"), (9, "B"), (50, "L"), (51, "M")):
+        for row, field in ((5, "I"), (6, "G"), (7, "H"), (8, "U"), (9, "B"), (50, "L"), (51, "M")):
             show(row, source("Plan", field))
         show(46, source("Logic", "J"))
         for row, field in enumerate("EFG", 47):
@@ -54,9 +54,9 @@ def _ordered(sheet):
         # earlier booking cannot be diagnosed as a precedence delay alone.
         unknown = f'OR(COUNTIF({states},"Unknown")>0,COUNTIF($S$10:$S$40,"VALUE")=0)'
         show(54, f'IF(COUNTIF({states},"Conflict")>0,"Check actual",'
-             f'IF(COUNTIF({eligibility},"Open")>0,"Check predecessor",IF({col}50>0,"Actual",'
+             f'IF({col}46<>"VALUE",{col}46,IF(COUNTIF({eligibility},"Open")>0,"Check predecessor",IF({col}50>0,"Actual",'
              f'IF(ISNUMBER({col}53),IF({col}53={source("Plan","O")},"On logic date","Wait · "&{why}),'
-             f'IF({unknown},"Capacity unknown","Unserved by 31 · "&{why})))))')
+             f'IF({unknown},"Capacity unknown","Unserved by 31 · "&{why}))))))')
 
 
 def _working(sheet):

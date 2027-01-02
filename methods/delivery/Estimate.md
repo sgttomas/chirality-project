@@ -63,6 +63,23 @@ No formula can confirm that a source you read earlier is still current.
 | Labour | Enter one line per internal activity using its exact key. Check the rate and effort sources, units, quantity, hours per unit and extra hours. Use zero explicitly. Leave an unknown rate blank. Set J10 to `VALUE`, `UNKNOWN` or `ABSENT` for the purchase. |
 | Estimate | One supported order covers all purchased portions. Enter its key and price once in B23 and D23. Enter hire terms in F23 through J23. Check the area totals and each finding. Shared hire belongs to the job. |
 
+**Does one duration come from a separate source?** By default the days
+in Plan F use the Plan record on Basis. If an activity uses another
+source, enter one record in **Plan B32:G41**. Give its exact activity
+key, source, required revision, revision read, basis and refresh state.
+The key follows the activity if the plan is reordered. Check column H
+for incomplete or duplicate records. Resolve any unidentified activity
+before relying on the shared plan. Only clear the six inputs together
+when that plan again supports the duration.
+
+Try this on a copy of P1. Keep **Plan F13** at one day. Enter
+`IO`, `Outlet installation note`, `D2`, `D1`, `Supplied` and `current`
+in **B32 through G32**. The revision mismatch withholds Outlet installation,
+its test and handover. Inlet still finishes its test on day 4. The
+USD 4,500 before hire stands. On a separate copy, after checking D2,
+change E32 to `D2`. Expect day 7 and USD 4,900 again. If the whole
+plan is stale, mark it on Basis. Local evidence cannot restore that plan.
+
 For **no purchase**, leave the two order keys and amount empty, omit
 purchased work from both lists and choose `ABSENT` on Labour. For **no
 hire**, confirm the terms on Basis, use no kits in Plan, select `ABSENT`

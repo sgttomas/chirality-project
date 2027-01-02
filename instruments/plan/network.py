@@ -40,7 +40,7 @@ def _passes(sheet, top, links, title):
             pending = ",".join(f'{p}="Wait"' for p in parents)
             latest = ",".join(f"{p}+1" for p in parents)
             formula = (f'=IF(C{row}="","",IFERROR(IF(OR(H{row}<>"VALUE",{bad}),"Open",'
-                       f'IF(OR({pending}),"Wait",MAX(Plan!M{row},{latest})+Plan!F{row}-1)),"Open"))')
+                       f'IF(OR({pending}),"Wait",MAX(Plan!M{row},{latest})+CheckedDays_{row}-1)),"Open"))')
             put(sheet, f"{get_column_letter(col)}{r}", formula, MINT if col == 13 else PALE, TEAL)
     put(sheet, f"B{top+10}", "No link", PALE, MUTED)
     for col in "CDEFGHIJKLM":
@@ -67,6 +67,7 @@ def _check_row(sheet, plan, row):
         (f'{count_matches([(keys, key)])}=1', "Duplicate key"),
         (f'D{row}="VALUE"', "Check scope"),
         (whole(f"Plan!F{row}", 1), "Check duration"),
+        (f'ISNUMBER(CheckedDays_{row})', "Check duration source"),
         (f'COUNT(E{row}:F{row})=2', "Missing predecessor"),
         (whole(f"Plan!M{row}", 1), "Check release"),
     ])
@@ -89,7 +90,7 @@ def _check_row(sheet, plan, row):
         (f'COUNTIF(Plan!$I$10:$I$19,{priority})=1', "Priority tied"),
         (f'AND({whole("Plan!D6")},Plan!D6<=31)', "Check cut day"),
         (f'OR(ISBLANK({actual}),AND({whole(actual, 1)},{actual}<=Plan!D6,'
-         f'{actual}>=Plan!F{row}))', "Check actual"),
+         f'{actual}>=CheckedDays_{row}))', "Check actual"),
     ])
     put(sheet, f"K{row}", f'=IF({used}=0,"",{demand})', PALE)
     put(sheet, f"L{row}", f'=IFERROR(IF(K{row}="VALUE",RANK({priority},Plan!$I$10:$I$19,1),""),"")', PALE)
@@ -102,7 +103,7 @@ def _check_row(sheet, plan, row):
     release = lookup(f"B{row}", span("B", "Releases"), span("D", "Releases"))
     why = lookup(f"B{row}", span("B", "Releases"), span("E", "Releases"))
     put(plan, f"M{row}", f'=IF(Logic!C{row}="","",{release})', PALE)
-    put(plan, f"N{row}", f'=IF(Logic!C{row}="","",IF(ISNUMBER(O{row}),O{row}-F{row}+1,"UNKNOWN"))', PALE)
+    put(plan, f"N{row}", f'=IF(Logic!C{row}="","",IF(ISNUMBER(O{row}),O{row}-CheckedDays_{row}+1,"UNKNOWN"))', PALE)
     put(plan, f"O{row}", f'=IF(Logic!C{row}="","",IF(Logic!I{row}="VALUE",Logic!{result},"UNKNOWN"))', PALE)
     supplied = (f'IF(AND(EXACT(J{row},"ABSENT"),ISBLANK(K{row})),"ABSENT",'
                 f'IF(AND(EXACT(J{row},"VALUE"),{whole(f"K{row}",1)}),K{row},"UNKNOWN"))')
@@ -124,7 +125,7 @@ def _effort(sheet):
             term = lookup(f"Plan!B{row}", span("B", "Scope"), span(source, "Scope"))
             put(sheet, f"{col}{r}", f'=IF(D{row}="VALUE",{term},"")', PALE)
         put(sheet, f"F{r}", f'=IFERROR(IF(AND(H{row}="VALUE",{whole(f"Plan!G{row}")}),'
-            f'Plan!G{row}*Plan!F{row}*$G$51,""),"")', PALE)
+            f'Plan!G{row}*CheckedDays_{row}*$G$51,""),"")', PALE)
         fit = (f'OR(EXACT(C{r},"Purchase"),AND(EXACT(C{r},"Labour"),EXACT(E{r},"h"),'
                f'ISNUMBER(F{r}),ISNUMBER(D{r}),D{r}<=F{r}))')
         put(sheet, f"G{r}", f'=IF(B{r}="","",IFERROR(IF({fit},"VALUE","Check"),"Check"))', MINT, TEAL)

@@ -2,11 +2,14 @@
 
 from openpyxl.styles import Alignment
 
-from instruments.basis.case import AMBER, MINT, PALE, ROWS, field, headings, numeric_input, page, put
+from instruments.basis.case import (
+    AMBER, MINT, PALE, ROWS, field, headings, numeric_input, page, put, source_choices, source_support,
+)
 from instruments.basis.effort import choices
-from instruments.basis.labels import MUTED, NAVY, TEAL, WHITE, name_cell
+from instruments.basis.labels import MUTED, NAVY, TEAL, WHITE, name_cell, nonblank_text
 from instruments.plan.dispatch import add_dispatch
-from instruments.plan.network import add_network
+from instruments.plan.network import add_network, whole
+from instruments.work.orders import count_matches
 
 
 # Activity, two finish predecessors, optional site order, days, crews, kits, priority.
@@ -21,11 +24,52 @@ P1 = (
 )
 
 
+def _duration_sources(sheet):
+    """Keep separate evidence with its activity even if the plan is reordered."""
+    put(sheet, "B30:U30", "Optional duration sources   /   Use the exact activity key. Unlisted durations use the Plan source on Basis.",
+        NAVY, WHITE, bold=True)
+    headings(sheet, 31, ("Activity", "Source / location", "Required rev.", "Revision read", "Basis", "Refresh"))
+    put(sheet, "H31:J31", "Source check", TEAL, WHITE, bold=True)
+    sheet.row_dimensions[31].height = 36
+    source_choices(sheet, "F32:F41", "G32:G41", optional=True)
+    keys = "$B$32:$B$41"
+    for row in range(32, 42):
+        sheet.row_dimensions[row].height = 34
+        for col in "BCDEFG":
+            field(sheet, f"{col}{row}", None)
+        key = f"B{row}"
+        attached = count_matches([("$B$10:$B$19", key)])
+        matches = count_matches([(keys, key)])
+        evidence = source_support(*(f"{col}{row}" for col in "CDEFG"))
+        put(sheet, f"H{row}:J{row}", f'=IFERROR(IF(COUNTA(B{row}:G{row})=0,"",'
+            f'IF(NOT(AND({nonblank_text(key)},{attached}=1)),"Check activity",'
+            f'IF({matches}<>1,"Duplicate source",IF(IFERROR({evidence},FALSE()),"VALUE","Check source")))),'
+            '"Check activity")', MINT, TEAL, bold=True)
+    put(sheet, "K31:U31", "Days in column F above stay with the activity. Move a source record as one row.", TEAL, WHITE, bold=True)
+    for r, text in enumerate((
+        "A separate source must match one activity. Resolve missing or mistyped keys before using the plan.",
+        "Use one record per activity. Enter both revisions as text and confirm the basis and refresh state.",
+        "If only one source is stale, mark its Refresh here. Check the affected dates and hire before relying on them.",
+        "Clear all six inputs on a row only if the shared plan again supports that duration.",
+    ), 32):
+        put(sheet, f"K{r}:U{r}", text, PALE, MUTED)
+    # An unassigned record might belong to any activity. Do not silently
+    # inherit the common basis until its intended use can be identified.
+    for row in ROWS:
+        key = f"B{row}"
+        matches = count_matches([(keys, key)])
+        supported = count_matches([(keys, key), ("$H$32:$H$41", '"VALUE"')])
+        valid = (f'AND(PlanState="VALUE",{nonblank_text(key)},{whole(f"F{row}", 1)},'
+                 f'IF({matches}=0,COUNTIF($H$32:$H$41,"Check activity")=0,{supported}=1))')
+        put(sheet, f"U{row}", f'=IFERROR(IF(COUNTA(B{row}:L{row})=0,"",'
+            f'IF({valid},F{row},"UNKNOWN")),"UNKNOWN")', MINT, TEAL, bold=True, name=f"CheckedDays_{row}")
+
+
 def _plan(book, example):
     sheet = page(book, "Plan", "When can we finish?",
                  "Blue cells are editable. Match each Scope activity once. Use consecutive eight-hour working days from day 1. "
                  "Follow the keys to Releases for conditions and permission.",
-                 (12, 11, 11, 13, 12, 14, 12, 12, 14, 12, 12, 12, 12, 13, 12, 12, 29, 14, 29), 28)
+                 (13, 23, 14, 14, 15, 16, 12, 12, 14, 12, 12, 12, 12, 13, 12, 12, 29, 14, 29, 14), 41)
     sheet.freeze_panes = "C10"
     sheet.row_dimensions[5].height = 36
     sheet.row_dimensions[9].height = 38
@@ -35,12 +79,13 @@ def _plan(book, example):
     for col in "BC":
         field(sheet, f"{col}6", 1 if example else None, numeric=True)
     field(sheet, "D6", 0, numeric=True)
-    put(sheet, "B8:L8", "Plan inputs   /   Use keys for links. A smaller priority number goes first.", NAVY, WHITE, bold=True)
-    put(sheet, "M8:T8", "Checked dates   /   Forecasts do not grant permission to start.", NAVY, WHITE, bold=True)
+    put(sheet, "B8:L8", "Plan inputs   /   Lower numbers go first. Separate duration sources start at row 32.", NAVY, WHITE, bold=True)
+    put(sheet, "M8:U8", "Checked dates   /   Forecasts do not grant permission to start.", NAVY, WHITE, bold=True)
     headings(sheet, 9, ("Activity", "After 1", "After 2", "Extra order", "Days", "Crews per day",
                         "Kits per day", "Priority", "Supplied state", "Supplied start", "Actual end",
                         "Release", "Logic start", "Logic end", "Booked start", "Booked end", "Timing / check",
-                        "Supplied", "Release finding"))
+                        "Supplied", "Release finding", "Checked days"))
+    _duration_sources(sheet)
     choices(sheet, "J10:J19", "ABSENT,UNKNOWN,VALUE")
     for address in ("B6:C6", "G10:H19"):
         numeric_input(sheet, address, integer=True)
@@ -53,19 +98,20 @@ def _plan(book, example):
         for col, value in zip("BCDEFGHIJKL", values):
             field(sheet, f"{col}{row}", value, numeric=col in "FGHIKL")
         sheet.row_dimensions[row].height = 35
-    put(sheet, "P5:T5", '="Plan    /    "&PlanSource&"        Capacity    /    "&CapacitySource&'
+    put(sheet, "P5:U5", '="Plan    /    "&PlanSource&"        Capacity    /    "&CapacitySource&'
         '"        Case    /    "&CaseLabel', TEAL, WHITE, bold=True)
-    put(sheet, "P6:T6", '=IF(O6<>"VALUE","Check Scope against Plan in Logic and verify the releases.",'
+    put(sheet, "P6:U6", '=IF(COUNTIF(H32:H41,"Check activity")>0,"Check duration keys in rows 32 to 41.",'
+        'IF(O6<>"VALUE","Check activity findings and the scope, releases and duration sources.",'
         'IF(BookingState<>"VALUE","Open plan. Check row findings and daily limits in Dispatch.",'
         'IF(NOT(ISNUMBER(M6)),"Check the due day.",IF(N6>0,"Late against the selected deadline.",'
-        '"Within the selected deadline on these assumptions."))))', PALE, MUTED, bold=True)
+        '"Within the selected deadline on these assumptions.")))))', PALE, MUTED, bold=True)
     return sheet
 
 
 def _summary(sheet):
     # Both populations must be complete even if an omitted task has no successors.
     total = 'COUNTIF(Logic!H10:H19,"VALUE")'
-    coverage = (f'AND({total}>0,{total}=COUNTIF(Logic!M10:M19,"VALUE"),'
+    coverage = (f'AND({total}>0,{total}=COUNTIF(Logic!M10:M19,"VALUE"),COUNTIF(H32:H41,"Check activity")=0,'
                 'SUMPRODUCT(--(Logic!H10:H19<>""),--(Logic!H10:H19<>"VALUE"))=0,'
                 'SUMPRODUCT(--(Logic!M10:M19<>""),--(Logic!M10:M19<>"VALUE"))=0)')
     state = (f'AND(O6="VALUE",COUNT(Q10:Q19)={total},CapacityState="VALUE",'

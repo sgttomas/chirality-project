@@ -2,12 +2,16 @@
 
 from hashlib import sha256
 from pathlib import Path
+import posixpath
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
 import unittest
+from xml.etree import ElementTree
+from zipfile import ZipFile
 
 from openpyxl import load_workbook
+from openpyxl.worksheet.cell_range import MultiCellRange
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -175,6 +179,48 @@ class CombinedCase(unittest.TestCase):
         self.compare(result / path.name, {**common, "TotalCost": 5800})
         self.compare(output / "alternate.xlsx", {"TotalCost": 5050})
         self.compare(self.saved / "P1.xlsx", p1)
+
+    def test_optional_source_lists_in_saved_files(self):
+        # openpyxl 3.1.2 resets allowBlank on read. Inspect the workbook
+        # delivered by Calc before a test edit can rewrite its validation.
+        for path in (self.saved / "Blank.xlsx", self.saved / "P1.xlsx"):
+            with self.subTest(file=path.name), ZipFile(path) as archive:
+                workbook = ElementTree.fromstring(archive.read("xl/workbook.xml"))
+                sheet = workbook.find(".//{*}sheet[@name='Plan']")
+                rel = sheet.get("{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id")
+                links = ElementTree.fromstring(archive.read("xl/_rels/workbook.xml.rels"))
+                target = links.find(f"{{*}}Relationship[@Id='{rel}']").get("Target")
+                member = posixpath.normpath(posixpath.join("xl", target)).lstrip("/")
+                plan = ElementTree.fromstring(archive.read(member))
+                rules = plan.findall(".//{*}dataValidation")
+                for col, rows, optional in (("F", range(32, 42), True), ("G", range(32, 42), True),
+                                            ("J", range(10, 20), False)):
+                    for row in rows:
+                        cell = f"{col}{row}"
+                        found = [r for r in rules if cell in MultiCellRange(r.get("sqref"))]
+                        self.assertEqual(len(found), 1, cell)
+                        self.assertEqual(found[0].get("type"), "list", cell)
+                        self.assertIn(found[0].get("allowBlank", "0"),
+                                      ("true", "1") if optional else ("false", "0"), cell)
+
+    def test_same_duration_new_revision_and_recovery(self):
+        # The drawings, access assumption and price stay the same throughout.
+        source = {"Plan!B32": "IO", "Plan!C32": "Outlet installation note", "Plan!D32": "D2",
+                  "Plan!E32": "D1", "Plan!F32": "Supplied", "Plan!G32": "current"}
+        unchanged = {"Plan!F13": 1, "Plan!M13": 4, "Plan!O12": 3, "Plan!O14": 4,
+                     "Plan!Q12": 3, "Plan!Q14": 4, "PreHire": 4500, "WorkMatches": "VALUE"}
+        blocked = {**unchanged, "Plan!R13": "Check duration source", "Plan!O13": "UNKNOWN",
+                   "Plan!O15": "UNKNOWN", "Plan!O16": "UNKNOWN", "BookedFinish": "UNKNOWN",
+                   "HireCharge": "OPEN", "TotalCost": "OPEN", "Overview!Z6": "OPEN"}
+        output = self.recalculate("P1.xlsx", {"old": (source, blocked)})
+        book = load_workbook(output / "old.xlsx")
+        change(book, {"Plan!E32": "D2"})
+        path = self.root / "corrected.xlsx"
+        book.save(path)
+        saved = calculate(self.root, "checked", [path])
+        self.compare(saved / path.name, {**unchanged, "CheckedDays_13": 1, "Plan!O13": 4,
+                     "Plan!O15": 5, "LogicFinish": 6, "BookedFinish": 7, "HireCharge": 400, "TotalCost": 4900})
+        self.compare(output / "old.xlsx", blocked)
 
     def test_unrelated_job_from_the_blank_copy(self):
         # With one crew both panels consume a day. With two, both fit on day 2.
