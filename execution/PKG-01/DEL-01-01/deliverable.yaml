@@ -1,9 +1,12 @@
 id: DEL-01-01
 name: Ground a result
 code_paths:
+  - instruments/basis/case.py
   - instruments/basis/effort.py
   - instruments/basis/labels.py
 checks:
+  - tests/assignments/test_scope.py
+  - tests/plan/test_bid.py
   - tests/cost/test_labour.py
   - tests/assignments/test_recalculate.py
 needs:

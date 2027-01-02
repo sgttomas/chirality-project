@@ -1,5 +1,12 @@
 id: DEL-04-02
 name: Book finite capacity
+code_paths:
+  - instruments/plan/dispatch.py
+  - instruments/plan/network.py
+  - instruments/plan/schedule.py
+checks:
+  - tests/plan/test_schedule.py
+  - tests/plan/test_bid.py
 needs:
   - from: DEL-04-01
     condition: Extend the preceding MOD-06 network. Use its IF-11 activities, precedence, calendar, logic dates and release reasons with IF-07 support and IF-10 conditions intact. Distinguish these dates from supplied bookings.

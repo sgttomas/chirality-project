@@ -1,5 +1,11 @@
 id: DEL-04-03
 name: Compare staffing choices
+code_paths:
+  - instruments/plan/schedule.py
+checks:
+  - tests/plan/test_schedule.py
+  - tests/plan/test_bid.py
+  - tests/job/test_project.py
 needs:
   - from: DEL-04-02
     condition: Follow the MOD-06 capacity edit. Use IF-11 logic dates, actual resource demand, dated bookings, waits, conflicts and unserved work for each supplied alternative to identify the limiting condition.

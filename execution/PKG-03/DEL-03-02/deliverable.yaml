@@ -1,5 +1,10 @@
 id: DEL-03-02
 name: Count a purchase once
+code_paths:
+  - instruments/cost/estimate.py
+checks:
+  - tests/cost/test_estimate.py
+  - tests/plan/test_bid.py
 needs:
   - from: DEL-03-01
     condition: Extend the preceding MOD-07 edit using IF-12 contributions and totals with IF-07 support and coverage intact. Reuse the labour lines for the combined estimate. A purchase alone needs no labour profile.

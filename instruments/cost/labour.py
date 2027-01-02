@@ -92,17 +92,21 @@ def lines(sheet, example):
 
 def summary(sheet):
     entered = ",".join(f"--(COUNTA(B{row}:G{row})>0)" for row in ROWS)
-    open_lines = f"(SUM({entered})-COUNT(I14:I23))"
+    # A number pasted into an unused row cannot complete a different, unpriced line.
+    hours = "--ISTEXT(B14:B23),--ISNUMBER(H14:H23)"
+    costs = f"{hours},--ISNUMBER(I14:I23)"
+    priced = f"SUMPRODUCT({costs})"
+    open_lines = f"(SUM({entered})-{priced})"
     cards = (
         ("B", "Supported hours", "SupportedHours",
-         '=IF(COUNT(H14:H23),SUM(H14:H23),"—")'),
+         f'=IF(SUMPRODUCT({hours}),SUMPRODUCT({hours},H14:H23),"—")'),
         ("C:E", "Priced labour   /   USD", "PricedLabour",
-         '=IF(COUNT(I14:I23),ROUND(SUM(I14:I23),2),"—")'),
+         f'=IF({priced},ROUND(SUMPRODUCT({costs},I14:I23),2),"—")'),
         ("F:H", "Listed scope   /   USD", "ScopeCost",
          f'=IFERROR(IF(AND(ISNUMBER(PricedLabour),{open_lines}=0,'
          'EXACT(PurchaseState,"ABSENT")),PricedLabour,"OPEN"),"OPEN")'),
         ("I:J", "Labour lines", "Coverage",
-         '=IF(COUNTA(B14:G23)=0,"No lines entered",COUNT(I14:I23)&" priced   /   "&'
+         f'=IF(COUNTA(B14:G23)=0,"No lines entered",{priced}&" priced   /   "&'
          f'{open_lines}&" open")'),
     )
     for cols, title, label, formula in cards:
@@ -161,7 +165,7 @@ def workbook(example=False):
     put(sheet, "I25:J25", "IF-07 v1", NAVY, WHITE, 10, True, "right")
     notes = (
         "Complete the job details. Select current for each source you have checked. A missing or stale rate leaves hours available.",
-        "Hours = quantity × hours per unit + extra hours for the whole line. Use hourly rates in USD. Only the subtotal rounds to cents.",
+        "Hours = quantity × hours per unit + extra hours for the line. ROUND applies once to the USD subtotal. Half cents round up.",
         "Priced labour covers valid lines only. Listed scope stays open if any line is incomplete or a purchase still needs pricing.",
         "Choose ABSENT for no purchase in this scope or UNKNOWN for an unpriced purchase. This sheet excludes hire and selling price.",
         "Save a copy for each case. Recheck the source and revision, then recalculate before reuse. This sheet cannot refresh outside records.",

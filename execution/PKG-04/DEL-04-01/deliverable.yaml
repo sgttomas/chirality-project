@@ -1,5 +1,11 @@
 id: DEL-04-01
 name: Explain dates from logic
+code_paths:
+  - instruments/plan/network.py
+  - instruments/plan/schedule.py
+checks:
+  - tests/plan/test_schedule.py
+  - tests/plan/test_bid.py
 needs:
   - from: DEL-01-01
     condition: Reference IF-07 checked ranges for effort, durations and dates. The labels, states, units, case, source revision and recalculation evidence must support the selected use. A required unknown leaves dependent dates open.

@@ -49,6 +49,10 @@ and cost open. This starter handles up to ten direct labour lines in USD.
 Use a separate case for a change. If a formula is lost, reopen a clean
 copy. The sheet does not refresh records or calculate a selling price.
 
+**Can the team meet the date?** [Try an estimate with a schedule](Estimate.md).
+Start with a blank copy or change the access date in the separate
+Two gauges P1 example. Compare the daily bookings and the cost of waiting.
+
 ## For the agent handling the job
 
 Use the helper on a trusted local copy, with Python 3.10+, PyYAML

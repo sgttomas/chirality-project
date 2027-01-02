@@ -364,6 +364,27 @@ class StartProject(unittest.TestCase):
         self.command(*save, *apply(second), data=b, refuse=True)
         self.assertEqual(files(self.job), {**old, Path(target): a})
 
+    def test_packaged_plan_and_estimate(self):
+        guide = (self.kit / "Estimate.md").read_text(encoding="utf8")
+        entry = (self.kit / "New project/AGENTS.md").read_text(encoding="utf8")
+        for name in ("Estimate.md", "Labour.xlsx", "Estimate and schedule.xlsx"):
+            self.assertIn(name, entry)
+        for path, total, finish in (("Estimate and schedule.xlsx", "OPEN", "UNKNOWN"),
+                                    ("Examples/Two gauges P1.xlsx", 4900, 7)):
+            self.assertIn(path, guide)
+            workbook = self.kit / path
+            calculated = load_workbook(workbook, data_only=True)
+            formula = load_workbook(workbook)
+            for address, answer in (("B6", total), ("N6", finish)):
+                self.assertEqual(calculated["Overview"][address].value, answer)
+                self.assertEqual(formula["Overview"][address].data_type, "f")
+            self.assertEqual(formula["Plan"]["P13"].data_type, "f")
+            self.assertEqual(formula["Estimate"]["H5"].data_type, "f")
+            with ZipFile(workbook) as parts:
+                self.assertFalse(any(name.startswith("xl/externalLinks/") for name in parts.namelist()))
+                self.assertNotIn("xl/vbaProject.bin", parts.namelist())
+        self.assertFalse(any(self.job.rglob("*P1.xlsx")))
+
     def test_changed_source_job_or_destination_refuses_save(self):
         save = ["save", self.job, "Case.md", "--using", "Brief.md", *RECIPIENT]
         data = b"trial"

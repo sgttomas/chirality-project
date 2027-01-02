@@ -34,6 +34,12 @@ division of work and what we can already estimate or plan. Keep scope,
 exclusions, assumptions, constraints and outstanding decisions visible.
 Cost, offered price and approved budget can differ. A date grants no release.
 
+Use our existing estimating and scheduling practice first. If a starter
+would help, the kit's `Estimate.md` explains `Labour.xlsx` and
+`Estimate and schedule.xlsx`. Check the units, working calendar, resource
+rules and unsupported cases with me. Keep trial assumptions separate from
+our records. Never use the fictional example as job evidence.
+
 On return, begin with the decision and date in question. Read the
 applicable job records again. Recover the case, original evidence,
 revisions and method. Distinguish what was issued, approved or done

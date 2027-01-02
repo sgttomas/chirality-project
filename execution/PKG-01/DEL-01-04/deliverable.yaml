@@ -1,5 +1,11 @@
 id: DEL-01-04
 name: Reopen a calculation
+code_paths:
+  - instruments/basis/case.py
+checks:
+  - tests/plan/test_bid.py
+  - tests/cost/test_estimate.py
+  - tests/job/test_project.py
 needs:
   - from: DEL-01-01
     condition: Take the preceding MOD-04 contribution before adding cases. Reference IF-07 checked ranges and preserve their version, states, source revisions, meaning and refresh and recalculation evidence through a change and restoration.

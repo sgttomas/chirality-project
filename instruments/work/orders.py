@@ -24,6 +24,12 @@ def supplied_number(ref):
     return f"AND(ISNUMBER({ref}),NOT(ISLOGICAL({ref})))"
 
 
+def count_matches(pairs):
+    """Literal, case-sensitive matching in both directions, including wildcard characters."""
+    tests = ",".join(f"--EXACT({cells},{key})" for cells, key in pairs)
+    return f"SUMPRODUCT({tests})"
+
+
 def complete_row(row):
     quantity, amount = supplied_number(f"D{row}"), supplied_number(f"F{row}")
     unit = nonblank_text(f"E{row}")
@@ -40,8 +46,8 @@ def keys_ready():
 
 
 def comparison(row, first):
-    keys = [f"--EXACT(${c}${first}:${c}${first+1},{c}{row})" for c in "BC"]
-    count = f'=IFERROR(IF($E$19="READY",SUMPRODUCT({",".join(keys)}),"OPEN"),"OPEN")'
+    keys = [(f"${c}${first}:${c}${first+1}", f"{c}{row}") for c in "BC"]
+    count = f'=IFERROR(IF($E$19="READY",{count_matches(keys)},"OPEN"),"OPEN")'
     first_matches = f"AND(EXACT(B{row},B{first}),EXACT(C{row},C{first}))"
 
     def compare_with(other):
