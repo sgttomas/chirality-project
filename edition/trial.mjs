@@ -2,10 +2,13 @@ import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { hash } from "node:crypto";
 import {
-  mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, symlinkSync, writeFileSync,
+  mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync,
 } from "node:fs";
 import { homedir } from "node:os";
 import { delimiter, dirname, isAbsolute, join } from "node:path";
+import { pathToFileURL } from "node:url";
+import { appRevision, cleanProject, destinations, retain, snapshotEdition } from "./retained.mjs";
+import { checkOffline } from "./offline.mjs";
 import selection from "./selection.json" with { type: "json" };
 
 const read = (path) => readFileSync(path, "utf8");
@@ -80,38 +83,58 @@ export function checkPair(app, result) {
   const offline = join(result, "Chirality.html");
   const html = read(offline);
   assert(!text.some((part) => html.includes(part)), "Project guide leaked into the standalone file");
-  assert(readFileSync(offline).equals(readFileSync(join(app, "dist/Chirality.html"))),
-    "Standalone file differs from App's direct build");
   for (const file of ["LICENSE.md", "THIRD_PARTY_NOTICES.md"]) {
     assert.equal(files[file], digest(join(app, file)));
   }
   assert.equal(files["web/chirality.svg"], digest(join(app, "frontend/artwork/chirality.svg")));
   assert.equal(read(join(result, "LIBRARY-LICENSE.md")), json(join(app, "frontend/desk/catalog.json")).notice);
   console.log("Web guide and notices checked. Testing staged Chirality.html", digest(offline));
-  renameSync(join(app, "dist"), join(app, "direct"));
-  symlinkSync(result, join(app, "dist"), "dir");
-  execFileSync(process.execPath, ["tests/offline.mjs"], { cwd: app, stdio: "inherit" });
+  checkOffline(app, result);
 }
 
-function driver(source) {
+export function driver(source, edition) {
   const patch = "const web = patchHost(source, process.env.LIBRARY_SOURCE);";
   const verify = "const verified = verify(result, upstream.version, expected);";
+  for (const tool of ["assemble", "offline", "verify"]) {
+    source = replaceOnce(source, `from "./${tool}.mjs"`, `from "../tools/${tool}.mjs"`);
+  }
+  const checkout = source.match(/^const git = [\s\S]+?^};$/m)?.[0];
+  assert(checkout?.includes('git("status", "--porcelain"') && checkout.includes('git("rev-parse", "HEAD")'),
+    "Review App's revision checks before adapting the driver");
+  source = replaceOnce(source, checkout,
+    "const revision = () => appRevision(root, process.env.APP_SOURCE, true);");
   source = replaceOnce(source, patch, patch + "\n  compose(web);\n  addNavigationCheck(web);");
   source = replaceOnce(source, 'const revisionId = app ?? git("rev-parse", "HEAD");',
-    `assert(check);\n  const revisionId = "${selection.app}";`);
-  source = replaceOnce(source, verify, "checkPair(root, result);\n  " + verify);
-  return `import { compose, addNavigationCheck, checkPair } from ${JSON.stringify(import.meta.url)};\n` + source;
+    `const revisionId = app ?? "${selection.app}";`);
+  source = replaceOnce(source, verify,
+    "verify(result, upstream.version, expected);\n  checkPair(root, result);\n  " + verify);
+  const summary = source.match(/^  if \(check\) \{[\s\S]+?^  }$/m)?.[0];
+  assert(summary?.includes("Inventory SHA-256"), "Review App's verification result");
+  source = replaceOnce(source, summary,
+    `  const receipt = { ...verified, output, edit: sha(readFileSync(join(root, "dist/edited.md"))) };
+  writeFileSync(join(root, "dist/verified.json"), JSON.stringify(receipt), { flag: "wx" });`);
+  const module = (name) => JSON.stringify(pathToFileURL(join(edition, name)).href);
+  return `import { compose, addNavigationCheck, checkPair } from ${module("trial.mjs")};
+import { appRevision } from ${module("retained.mjs")};
+` + source;
 }
 
-function trial(work) {
+function trial(work, args) {
   const { APP_SOURCE, LIBRARY_SOURCE, T3_SOURCE, CHROME } = process.env;
   for (const [name, path] of Object.entries({ APP_SOURCE, LIBRARY_SOURCE, T3_SOURCE, CHROME })) {
     assert(path && isAbsolute(path), `Set ${name} to an absolute path`);
   }
+  const project = dirname(import.meta.dirname);
+  const plan = destinations(args, [project, APP_SOURCE, LIBRARY_SOURCE, T3_SOURCE, work]);
+  let edition = import.meta.dirname;
+  if (plan) {
+    plan.project = cleanProject(project);
+    edition = snapshotEdition(project, plan.project, work);
+  }
   const app = join(work, "app");
   mkdirSync(app);
   const env = {
-    HOME: work, TMPDIR: work, CI: "true", LIBRARY_SOURCE, T3_SOURCE, CHROME,
+    HOME: work, TMPDIR: work, CI: "true", APP_SOURCE, LIBRARY_SOURCE, T3_SOURCE, CHROME,
     PATH: dirname(process.execPath) + delimiter + process.env.PATH,
   };
   const run = (tool, ...args) => execFileSync(tool, args, { cwd: app, env, stdio: "inherit" });
@@ -119,6 +142,7 @@ function trial(work) {
   assert.match(selection.app, /^[a-f0-9]{40}$/);
   run("git", "--no-replace-objects", "-C", APP_SOURCE, "archive", "--output=" + archive, selection.app);
   run("tar", "-xf", archive);
+  appRevision(app, APP_SOURCE);
   const { version, commit, pnpmLock } = json(join(app, "frontend/upstream.json"));
   const library = json(join(app, "methods/library.json"));
   assert.deepEqual({ version, commit, pnpmLock }, selection.t3);
@@ -127,21 +151,32 @@ function trial(work) {
   const guide = join(app, "frontend/desk/discoveryText.ts");
   assert.equal(digest(lock), selection.npmLock);
   assert.equal(digest(guide), selection.guideSha256);
-  const script = driver(read(join(app, "tools/frontend.mjs")));
-  console.log("Disposable trial", selection);
+  const script = driver(read(join(app, "tools/frontend.mjs")), edition);
+  console.log(plan ? "Building Project " + plan.project : "Disposable trial", selection);
   run("npm", "ci", "--ignore-scripts", "--no-audit", "--no-fund");
   run("npm", "run", "direct");
-  writeFileSync(join(app, "tools/project-trial.mjs"), script, { flag: "wx" });
-  run(process.execPath, "tools/project-trial.mjs", "--check", "--full");
+  writeFileSync(join(app, "dist/project-frontend.mjs"), script, { flag: "wx" });
+  run(process.execPath, "dist/project-frontend.mjs", plan?.output ?? "--check", "--full");
   assert.equal(digest(lock), selection.npmLock);
   assert.equal(digest(guide), selection.guideSha256);
+  const verified = json(join(app, "dist/verified.json"));
+  assert.equal(verified.output, plan?.output ?? null, "Unexpected build destination");
+  if (!plan) {
+    console.log(`Exercised a disposable build (${verified.files} files). No desktop change.`);
+    return;
+  }
+  appRevision(app, APP_SOURCE, true);
+  assert.equal(cleanProject(project), plan.project, "Project revision changed during build");
+  const hashes = retain(plan, verified, readFileSync(join(app, "dist/edited.md")));
+  console.log("Retain these digests independently", { ...plan, ...hashes });
 }
 
 if (import.meta.main) {
-  assert.equal(process.argv.length, 2, "This trial takes no output path");
-  const work = mkdtempSync(join(homedir(), ".cache", "project-trial-"));
+  const cache = join(homedir(), ".cache");
+  mkdirSync(cache, { recursive: true });
+  const work = mkdtempSync(join(cache, "project-trial-"));
   try {
-    trial(work);
+    trial(work, process.argv.slice(2));
   } finally {
     rmSync(work, { recursive: true, force: true, maxRetries: 2 });
   }

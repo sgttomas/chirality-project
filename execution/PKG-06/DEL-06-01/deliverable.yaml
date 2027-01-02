@@ -2,9 +2,11 @@ id: DEL-06-01
 name: Build the selected frontend
 code_paths:
   - edition/README.md
+  - edition/retained.mjs
   - edition/selection.json
   - edition/trial.mjs
 checks:
+  - tests/edition/retained.test.mjs
   - tests/edition/trial.test.mjs
 needs:
   - from: external:chirality-app

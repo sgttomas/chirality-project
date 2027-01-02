@@ -1,5 +1,13 @@
 id: DEL-06-02
 name: Supply the standalone file
+code_paths:
+  - edition/README.md
+  - edition/offline.mjs
+  - edition/retained.mjs
+  - edition/trial.mjs
+checks:
+  - tests/edition/offline.test.mjs
+  - tests/edition/retained.test.mjs
 needs:
   - from: DEL-06-01
     condition: The MOD-12 assembly and build inspection instructions are available for the next edit to the same module and instructions.
