@@ -12,5 +12,10 @@
   },
   "guideSha256": "489493140ce4e2b097f13782cf56c76fd8bf8c09077a642ee8fc119e616363f7",
   "sample": "Sample drawing. Which dimension changed between revisions?",
+  "start": "Who will deliver the work? Describe a similar job or point to a team profile. What can you estimate from your brief? Ask for a draft design basis, breakdown and open questions in chat. Keep it there until you request a file. See Organisation.md and Initiation.md in the Project kit. New project/AGENTS.md contains starting instructions only.",
+  "resumeTitle": "Resume an engineering project",
+  "resume": "Open the existing job and keep its instructions. What decision do you face, and as of what date? Ask which saved revisions apply, what changed and what can continue. Separate approvals from forecasts. Keep the draft in chat until you ask to save it. See the Project kit README.md.",
+  "bidTitle": "Try the Two gauges bid",
+  "bid": "For a fictional example, see Start.md and Two gauges/Brief.md in the Project kit.",
   "example": "Draft a bid in chat. Inlet design takes 8 hours at 75 USD per hour. What if Outlet needs the same effort? Leave the finish open."
 }

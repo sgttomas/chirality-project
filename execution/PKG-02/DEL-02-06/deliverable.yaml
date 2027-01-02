@@ -2,6 +2,7 @@ id: DEL-02-06
 name: Find the chosen method
 code_paths:
   - tools/job/project.py
+  - tools/job/initiation.py
 checks:
   - tests/job/test_project.py
 needs:

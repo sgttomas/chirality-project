@@ -1,8 +1,10 @@
-"""Preview a specific creation and bind it to its inputs at the time of use."""
+"""Bind a requested file operation to its selected inputs at the time of use."""
 
 from hashlib import sha256
 import json
 from pathlib import PurePosixPath
+
+from tools.job.files import Root
 
 
 ENTRY_FILES = {
@@ -17,12 +19,25 @@ def fingerprint(data):
 
 def preview(root, args):
     revisions = {}
+    plan = {"job": args.job, "directory_id": root.identity, "operation": args.action,
+            "inputs": revisions, "new_folders": []}
     for name in args.using:
-        if root.kind(name) != "file":
+        kind = root.kind(name)
+        if kind != "file":
+            if args.action == "guide" and kind == "missing":
+                plan.setdefault("missing_inputs", []).append(name)
+                continue
             raise ValueError(f"Missing requested input: {name}")
         revisions[name] = fingerprint(root.read(name))
-    return {"job": args.job, "directory_id": root.identity, "operation": args.action,
-            "inputs": revisions, "new_folders": []}
+    if args.profile:
+        folder, _, name = args.profile.rpartition("/")
+        with Root(folder) as source:
+            content = source.read(name)
+            if not content.strip():
+                raise ValueError("Selected organisation profile is empty.")
+            plan["profile"] = {"path": args.profile, "directory_id": source.identity,
+                               "sha256": fingerprint(content)}
+    return plan
 
 
 def missing_folder(root, plan, name):
@@ -54,7 +69,7 @@ def new_file(root, plan, name, data):
     plan["new_file"] = {"path": name, "sha256": fingerprint(data), "bytes": len(data)}
 
 
-def perform(root, plan, args, data, created):
+def perform(root, plan, args, data, created, edited, *, original=None):
     plan["recipient"] = args.recipient
     if not args.recipient.strip():
         raise ValueError("Identify the permitted recipients for this request.")
@@ -66,6 +81,17 @@ def perform(root, plan, args, data, created):
     if key != args.apply:
         raise ValueError("Request or inputs changed. Compare the job, paths, recipient and file "
                          "fingerprints with a fresh preview before proceeding.")
+    if original is not None:
+        edit = plan["initial_needs"]
+        path = edit["path"]
+        if root.read(edit["recovery"]) != original:
+            raise ValueError("The recovery copy changed.")
+        root.replace_prepared(path, original, data)
+        edited.append(path)
+        if root.read(path) != data:
+            raise ValueError(f"Inspect {path} and its recovery copy before retrying.")
+        return {"request": plan, "created": [], "edited": edited,
+                "next": "Check the declared uses against the scope. The recovery copy is unchanged."}
     for name in plan["new_folders"]:
         root.mkdir(name)
         created.append(name + "/")

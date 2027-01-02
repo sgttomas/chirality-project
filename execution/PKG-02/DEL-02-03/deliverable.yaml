@@ -2,13 +2,14 @@ id: DEL-02-03
 name: Prepare and select current work
 code_paths:
   - tools/job/current.py
+  - tools/job/initiation.py
   - tools/job/project.py
 checks:
   - tests/job/test_project.py
 needs:
   - from: DEL-02-02
-    condition: Take the earlier MOD-10 edit defining IF-18. Use its authority, destination and revision checks, preservation, refusals and actual effect reports for every requested folder change.
-    when: Before extending MOD-10 and whenever preparing or restoring folders. Read-only selection requires no write.
+    condition: Take the earlier MOD-10 edit defining IF-18. Use its authority, destination and revision checks, preservation, refusals and actual effect reports for requested setup. Preserve a verified original before filling an initial declaration.
+    when: Before extending MOD-10 and whenever preparing or restoring folders or writing setup records. Read-only selection requires no write.
   - from: external:chirality-library
     condition: Check the adopted edition and IF-02 layout against the agreed breakdown. Identify accepted parents, IDs, names, live scope and declaration paths before reading, keeping separate recipient uses.
     when: For current selection and checkout comparisons. The 5.4.0 recursive reader alone cannot establish membership.

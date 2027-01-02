@@ -41,19 +41,40 @@ if (process.env.APP_SOURCE) {
   assert.deepEqual(selection.library, { tag: library.tag, commit: library.commit });
   assert.equal(hash("sha256", fileAtPin("package-lock.json")), selection.npmLock, "App lock changed");
   const original = fileAtPin("frontend/desk/discoveryText.ts").toString("utf8");
-  const { compose } = await import("../edition/trial.mjs");
+  assert.equal(hash("sha256", original), selection.guideSha256, "App guide changed");
+  assert(!original.includes(selection.example) && !original.includes(selection.start));
+  const { compose, addNavigationCheck } = await import("../edition/trial.mjs");
   const web = mkdtempSync(join(tmpdir(), "project-guide-"));
   try {
     mkdirSync(join(web, "src/chirality"), { recursive: true });
     const guide = join(web, "src/chirality/discoveryText.ts");
     writeFileSync(guide, original);
+    const inspect = async (version) => {
+      const { discoveryText } = await import(pathToFileURL(guide).href + "?" + version);
+      return discoveryText((parts) => parts.join(""));
+    };
+    const expected = await inspect("app");
+    const engineering = expected.paths.find(([title]) => title === "Start an engineering project");
+    assert.equal(engineering[1], "From source material to work that can be assigned.");
+    assert.deepEqual(engineering[2].map(([id]) => id), [
+      "prepare-sources-and-dbm", "project-decomp", "project-setup", "scope-of-work", "dependency-extract",
+    ]);
     compose(web);
-    const changed = readFileSync(guide, "utf8");
-    const hint = "From source material to work that can be assigned.";
-    assert(original.includes(hint) && !original.includes(selection.example));
-    assert(changed === original.replace(hint, () => selection.example + " " + hint),
-      "Expected just the Project sample before the engineering hint");
-    console.log("Exercised guide composition and matched locks and upstream selections at", selection.app);
+    engineering[1] = selection.start + " " + engineering[1];
+    expected.paths.push(
+      ["Resume an engineering project", selection.resume, engineering[2]],
+      ["Try the Two gauges bid", selection.bid + " " + selection.example, engineering[2]],
+    );
+    assert.deepEqual(await inspect("project"), expected, "Unexpected Project guide or Skill choices");
+    assert.throws(() => compose(web), /Engineering guide changed/);
+    const trial = join(web, "src/chirality/Chirality.browser.test.tsx");
+    writeFileSync(trial, fileAtPin("frontend/host/Chirality.browser.test.tsx"));
+    addNavigationCheck(web);
+    const expanded = readFileSync(trial, "utf8");
+    for (const title of [engineering[0], selection.resumeTitle, selection.bidTitle]) {
+      assert(expanded.includes(JSON.stringify(title)), "Missing browser exercise for " + title);
+    }
+    console.log("Matched App guide, five engineering choices, locks and selections at", selection.app);
   } finally {
     rmSync(web, { recursive: true, force: true });
   }

@@ -24,18 +24,25 @@ This repository is for developing the application. Each delivery project
 has its own root folder for its decomposition, work and decisions.
 There is no product release yet.
 
-## Try starting a job
+## Onboard a team and start a project
 
 Use the [local development kit](docs/DEVELOPMENT.md#build-the-local-job-kit)
-with your existing App or T3 Code workspace. A new job starts with a
-short set of instructions. A separate [fictional brief](methods/delivery/example/Brief.md)
-leads to a working design basis, two scopes, an editable labour estimate
-and a provisional plan. Ask what changes if the second drawing is late.
-Then try a different mounting detail.
+with your existing App or T3 Code workspace. Follow the
+[starting guide](methods/delivery/README.md) in the extracted kit.
 
-The [bid example](methods/delivery/Start.md) and
-[organisation profile](methods/delivery/Organisation.md) can also be
-used directly. Choose what to keep. Save only on request.
+- [Describe how you work](methods/delivery/Organisation.md). Bring an
+  example, reuse a saved profile or copy selected practices for a new team.
+- [Start with your brief](methods/delivery/Initiation.md). Draft a design
+  basis and breakdown. From the accepted work, request setup for just the
+  deliverables you want. A colleague can resume from the saved records.
+- [Try a fictional bid](methods/delivery/Start.md). The two-gauge example
+  includes a working basis, two scopes, an editable estimate and a plan.
+  Ask what changes if the second drawing is late or the mounting differs.
+
+Keep drafts in conversation until you request a file. Two
+[optional T3 guides](methods/delivery/Workflows.md) can keep a question
+open between conversations. They ship as text and require no host changes
+to read.
 
 Start with [the delivery organisation and its first project](docs/ORGANISATION_AND_PROJECT.md).
 Explore [what to bring to a new bid or a job in progress](docs/ONBOARDING.md).
@@ -61,6 +68,6 @@ The total is still 1,200 USD. [Try the Excel workbook](docs/DEVELOPMENT.md#try-t
 to see which site was assigned the wrong order. Correct the entries,
 then duplicate a row to see why the comparison needs both directions.
 
-The [App build trial](edition/README.md) exercises a sample addition to
-the engineering guide in a disposable copy. It leaves the installed
+The [App build trial](edition/README.md) exercises starting a job,
+resuming and trying the bid in a disposable web build. It leaves the installed
 desktop and the upstream sources alone.

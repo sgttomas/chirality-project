@@ -2,8 +2,10 @@ id: DEL-01-02
 name: Describe and reuse a practice
 code_paths:
   - methods/delivery/Organisation.md
+  - methods/delivery/Workflows.md
 checks:
   - tests/job/test_project.py
+  - tests/job/guides.test.mjs
 needs:
   - from: DEL-01-01
     condition: Use IF-07 to distinguish supplied practice, job evidence and assumptions by source and revision. Recover the first bid's basis after changing a profile or procedure and identify the uses affected by a correction.
@@ -13,6 +15,9 @@ needs:
   - from: external:organisation
     condition: Identify permitted descriptions, references, recipients and recoverable operations for each organisation. Recheck applicability and access under Q-02 before using the copy. An appointment remains with its job.
     when: Selecting material for reuse.
+  - from: external:t3-code
+    condition: Check the selected host's question and replay behaviour. A topic choice confers no authority and carries no job record.
+    when: Only for the optional organisation guide in the Workflow inbox.
   - from: doc:docs/PRD.md#what-to-preserve-and-how-to-examine-it
     condition: Use the two organisations, changed procedure, external certifier and separate profile-only review edit to challenge independence of the copy and preservation of the first bid.
     when: Comparing the original and copied practices at phase 2.

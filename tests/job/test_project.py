@@ -1,5 +1,6 @@
 """Try the extracted kit from outside the software checkout."""
 
+from hashlib import sha256
 import json
 import os
 from pathlib import Path
@@ -22,6 +23,7 @@ import pack_project
 SITE = "execution/PKG-01/DEL-01-01"
 PLAN = "execution/PKG-02/DEL-02-01"
 REGISTER = "execution/_Decomposition/Deliverables.csv"
+BASIS = "execution/_Decomposition/DECOMPOSITION.md"
 RECIPIENT = ["--recipient", "Bid team"]
 
 
@@ -60,15 +62,21 @@ class StartProject(unittest.TestCase):
             self.assertFalse(result.stdout)
             report = json.loads(result.stderr)
             self.assertEqual(report["created_before_error"], [])
+            self.assertEqual(report["edited_before_error"], [])
             return report["error"]
         self.assertEqual(result.returncode, 0, result.stderr)
         return json.loads(result.stdout)
+
+    def requested(self, *args, data=b""):
+        preview = self.command(*args, data=data)
+        self.assertEqual(preview["created"], [])
+        return self.command(*args, *apply(preview), data=data)
 
     def test_open_without_setup_and_recover_methods(self):
         new = self.kit / "New project"
         self.assertEqual(set(files(new)), {Path("AGENTS.md")})
         self.assertIn("No current register", self.command("status", new)["coverage"])
-        for doc in ("Start.md", "Organisation.md", "README.md"):
+        for doc in ("Start.md", "Organisation.md", "Initiation.md", "Workflows.md", "README.md"):
             self.assertTrue((self.kit / doc).read_text(encoding="utf8").strip())
         methods = self.command("methods")
         self.assertEqual(methods["edition"]["tag"], "library-v5.4.0")
@@ -83,6 +91,241 @@ class StartProject(unittest.TestCase):
         self.assertIn("contract.md", self.command("methods", refuse=True))
         companion.unlink()
         self.assertIn("contract.md", self.command("methods", refuse=True))
+        self.assertIn("contract.md", self.command("guide", new, refuse=True))
+
+    def test_first_conversation_profile_reuse_and_selective_copy(self):
+        job = self.job.parent / "Depot"
+        shutil.copytree(self.kit / "New project", job)
+        brief = job / "Enquiry E1.md"
+        brief.write_text("Quote the lighting layouts in bays A and B by Friday.")
+        before = files(job)
+        initial = self.command("guide", job, "--using", brief.name, "--using", "Bay B.md")
+        self.assertEqual(initial["missing_inputs"], ["Bay B.md"])
+        self.assertNotIn("missing_records", initial)
+        self.assertEqual(initial["inputs"], {brief.name: sha256(brief.read_bytes()).hexdigest()})
+        self.assertIn("Organisation.md", " ".join(initial["choices"]))
+        self.assertEqual([m["method"].split("/")[1] for m in initial["methods"]],
+                         ["prepare-sources-and-dbm", "project-decomp"])
+        self.assertEqual(files(job), before)
+        self.assertFalse((job / "execution").exists())
+
+        office = job.parent / "Practice"
+        office.mkdir()
+        profile = office / "A1.md"
+        practice = b"A1. Check both calendars. QA guide Q4. Internal cost manual E2."
+        self.requested("save", office, profile.name, *RECIPIENT, data=practice)
+        source = ["--profile", profile]
+        with_profile = self.command("guide", job, *source)
+        self.assertEqual(with_profile["profile"]["sha256"], sha256(practice).hexdigest())
+        self.assertNotIn("Internal cost manual", json.dumps(with_profile))
+        copy = ["save", office, "B1.md", *source, "--recipient", "Team B"]
+        permitted = b"B1. Check both calendars. Confirm permission to use QA guide Q4."
+        plan = apply(self.command(*copy, data=permitted))
+        self.command(*copy, *plan, data=practice, refuse=True)
+        self.command(*copy, *plan, data=permitted + b" E2.", refuse=True)
+        self.assertEqual(files(office), {Path("A1.md"): practice})
+        self.command(*copy, *plan, data=permitted)
+        self.assertEqual(files(office), {Path("A1.md"): practice, Path("B1.md"): permitted})
+
+        working = b"D1, E1, A1. Check both calendars. Bay A layout only. Bay B plan outstanding."
+        draft = ["save", job, "DBM.md", "--using", brief.name, *source, *RECIPIENT]
+        plan = apply(self.command(*draft, data=working))
+        profile.write_bytes(practice + b" Procedure replaced.")
+        self.assertIn("changed", self.command(*draft, *plan, data=working, refuse=True))
+        self.assertEqual(files(job), before)
+        profile.write_bytes(practice)
+        self.command(*draft, *plan, data=working)
+        profile.write_bytes(b"A2. Check one calendar.")
+        resumed = self.command("guide", job, "--using", "DBM.md", *source)
+        self.assertNotEqual(resumed["profile"], with_profile["profile"])
+        self.assertEqual((job / "DBM.md").read_bytes(), working)
+        link = office / "Other.md"
+        link.symlink_to(profile)
+        self.command("guide", job, "--profile", link, refuse=True)
+        (job / REGISTER).mkdir(parents=True)
+        self.assertIn("Expected a file", self.command("guide", job, refuse=True))
+
+    def test_selected_setup_matches_the_published_tools_and_recovers(self):
+        job = self.job.parent / "Start"
+        shutil.copytree(self.kit / "New project", job)
+        for name in ("Brief.md", "DBM.md", BASIS, REGISTER):
+            self.requested("save", job, name, *RECIPIENT, data=(self.job / name).read_bytes())
+        before = files(job)
+        choose = ["guide", job, "--select", "DEL-02-01"]
+        guide = self.command(*choose)
+        self.assertEqual(files(job), before)
+        self.assertEqual(guide["contributions"][0]["missing"],
+                         [PLAN + "/ScopeOfWork.md", PLAN + "/deliverable.yaml"])
+        self.assertEqual(self.command("guide", job)["registered"], 2)
+        self.assertEqual(guide["methods"][1]["roles"], ["WORKING_ITEMS"])
+        self.command("scaffold", job, "DEL-02-03", *RECIPIENT, refuse=True)
+        scaffold = ["scaffold", job, "DEL-02-01", "--using", "DBM.md", *RECIPIENT]
+        proposal = self.command(*scaffold)
+        self.assertEqual(files(job), before)
+        source = PLAN + "/deliverable.yaml"
+        self.assertIn("ScopeOfWork.md", self.command("save", job, source, *RECIPIENT,
+                      data=(self.job / source).read_bytes(), refuse=True))
+        self.assertEqual(files(job), before)
+        self.assertEqual(self.command(*scaffold, *apply(proposal))["created"],
+                         ["execution/PKG-02/", PLAN + "/", source])
+        self.command(*scaffold, refuse=True)
+        self.assertFalse((job / SITE).exists())
+        self.assertIn("--select", self.command("status", job, refuse=True))
+
+        library = self.kit / "Library/tools"
+        reference = self.job.parent / "Reference"
+        reference.mkdir()
+        def current(name, *args):
+            subprocess.run(["zsh", library / name, "--current", *args], check=True,
+                           cwd=reference, env=dict(os.environ, PYTHON=sys.executable), timeout=15)
+        current("scaffolding/scaffold_package.sh", reference, "PKG-02", "Bid planning")
+        current("scaffolding/scaffold_deliverable.sh", reference / "PKG-02", "DEL-02-01", "Design bid plan")
+        blank = (reference / "PKG-02/DEL-02-01/deliverable.yaml").read_bytes()
+        self.assertEqual((job / source).read_bytes(), blank)
+        current("validation/check_min_viable_fileset.sh", "--prepared", job / PLAN, "DEL-02-01")
+        self.assertEqual(self.command(*choose)["contributions"][0]["missing"], [PLAN + "/ScopeOfWork.md"])
+        recovery = "Before needs.txt"
+        self.requested("save", job, recovery, "--using", source, *RECIPIENT, data=blank)
+        edit = ["initial-needs", job, "DEL-02-01", "--recovery", recovery, "--using", "DBM.md", *RECIPIENT]
+        needs = (self.job / source).read_bytes().split(b"needs:", 1)[1]
+        self.assertIn("ScopeOfWork.md", self.command(*edit, data=b"needs:" + needs, refuse=True))
+        scope = PLAN + "/ScopeOfWork.md"
+        for old, replacement in [(b"DEL-02-01", b"DEL-01-01"), (b"PKG-02", b"PKG-01")]:
+            changed = (self.job / scope).read_bytes().replace(old, replacement)
+            self.assertIn("identity", self.command("save", job, scope, *RECIPIENT, data=changed, refuse=True))
+        self.requested("save", job, scope, *RECIPIENT, data=(self.job / scope).read_bytes())
+        current("validation/check_min_viable_fileset.sh", job / PLAN, "DEL-02-01")
+        subprocess.run([sys.executable, "-B", library / "scope_of_work/validate_scope_of_work.py",
+                        job / scope, "--require-verification-kind"], cwd=job, check=True, timeout=15)
+        self.assertIn("No needs declared", self.command(*choose)["contributions"][0]["next"])
+        original = files(job)
+        result = self.requested(*edit, data=b"needs:" + needs)
+        self.assertEqual(result["edited"], [source])
+        self.assertEqual(files(job), {**original, Path(source): (self.job / source).read_bytes()})
+        self.command(*edit, data=b"needs:" + needs, refuse=True)
+        self.assertEqual((job / recovery).read_bytes(), blank)
+        made = self.requested("prepare", job, "--select", "DEL-02-01", *RECIPIENT)
+        self.assertEqual(made["created"], ["skills/", "tools/", "workflows/", PLAN + "/Work/"])
+        result = self.command(*choose)["contributions"][0]
+        self.assertEqual(result["missing_folders"], [])
+        status = self.command("status", job, "--select", "DEL-02-01")
+        self.assertEqual(result["needs"], status["selection"]["records"][0]["needs"])
+        self.assertEqual(sum(n["from"] == "DEL-01-01" for n in result["needs"]), 2)
+
+    def test_new_scope_must_start_with_library_frontmatter_even_with_a_bom_in_the_register(self):
+        doc = self.job / PLAN / "ScopeOfWork.md"
+        good = doc.read_bytes()
+        doc.unlink()
+        register = self.job / REGISTER
+        marker = b"\xef\xbb\xbf"
+        register.write_bytes(marker + register.read_bytes())
+        save = ["save", self.job, PLAN + "/ScopeOfWork.md", *RECIPIENT]
+        original = files(self.job)
+        self.assertIn("byte order mark", self.command(*save, data=marker + good, refuse=True))
+        self.assertEqual(files(self.job), original)
+        self.requested(*save, data=good)
+        self.assertEqual(doc.read_bytes(), good)
+        subprocess.run([sys.executable, "-B", self.kit / "Library/tools/scope_of_work/validate_scope_of_work.py",
+                        doc, "--require-verification-kind"], cwd=self.job, check=True, timeout=15)
+
+    def test_register_coverage_is_advisory_when_reopening_a_scope(self):
+        register = self.job / REGISTER
+        original = register.read_text()
+        selected = ["--select", "DEL-02-01"]
+        for hints in ["SOW-0002;SOW-0003", "TBD", '"SOW-0002, SOW-0003"']:
+            with self.subTest(hints=hints):
+                register.write_text(original.replace("SOW-0002", hints).replace("OBJ-002", "TBD"))
+                before = files(self.job)
+                result, = self.command("guide", self.job, *selected)["contributions"]
+                self.assertEqual(result["project_scope_refs"], ["SOW-0002"])
+                self.assertEqual(result["package_objective_refs"], ["OBJ-002"])
+                self.command("status", self.job, *selected)
+                self.command("save", self.job, PLAN + "/Work/Draft.md", *RECIPIENT, data=b"Draft")
+                self.assertEqual(files(self.job), before)
+
+    def test_placeholder_and_interrupted_writes_leave_the_job_recoverable(self):
+        place = self.job / PLAN
+        scope = place / "ScopeOfWork.md"
+        valid = scope.read_bytes()
+        blank = b"id: DEL-02-01\nname: Design bid plan\nneeds: []\n"
+        (place / "deliverable.yaml").write_bytes(blank)
+        (self.job / "Copy.txt").write_bytes(blank)
+        edit = ["initial-needs", self.job, "DEL-02-01", "--recovery", "Copy.txt", *RECIPIENT]
+        needs = b"needs: [{from: DEL-01-01, condition: Confirm mount before pricing}]"
+        approved = apply(self.command(*edit, data=needs))
+        scope.write_bytes(valid.split(b"\n---\n", 1)[0] + b"\n---\nTBD\n")
+        selected = ["--select", "DEL-02-01"]
+        before = files(self.job)
+        self.assertIn("headings", self.command(*edit, data=needs, refuse=True))
+        self.assertIn("headings", self.command("guide", self.job, *selected, refuse=True))
+        self.assertEqual(files(self.job), before)
+        scope.write_bytes(valid)
+        for prefix in [".needs-", ".deliverable-"]:
+            residue = place / (prefix + "ab" * 16)
+            residue.write_bytes(needs)
+            before = files(self.job)
+            for action in (["guide", self.job, *selected], ["status", self.job, *selected],
+                           ["prepare", self.job, *selected, *RECIPIENT], [*edit, *approved]):
+                self.assertIn(residue.name, self.command(*action, data=needs, refuse=True))
+            self.assertEqual(files(self.job), before)
+            residue.unlink()
+        self.assertEqual(self.command(*edit, *approved, data=needs)["edited"], [PLAN + "/deliverable.yaml"])
+
+    def test_incomplete_handoff_and_bounded_discovery(self):
+        (self.job / SITE / "deliverable.yaml").write_text("unreadable: [")
+        other = self.command("guide", self.job, "--select", "DEL-02-01")
+        self.assertEqual([r["name"] for r in other["contributions"]], ["Design bid plan"])
+        self.assertNotIn(SITE + "/deliverable.yaml", other["inputs"])
+        self.command("guide", self.job, "--select", "DEL-02-01", "--select", "DEL-01-01", refuse=True)
+        (self.job / (PLAN + "_old")).mkdir()
+        self.command("guide", self.job, "--select", "DEL-02-01", refuse=True)
+        (self.job / REGISTER).unlink()
+        before = files(self.job)
+        handoff = self.command("guide", self.job)
+        self.assertEqual(handoff["missing_records"], [REGISTER])
+        self.assertNotIn("contributions", handoff)
+        self.assertIn("Recover", handoff["choices"][-1])
+        self.command("guide", self.job, "--select", "DEL-02-01", refuse=True)
+        self.command("scaffold", self.job, "DEL-02-01", *RECIPIENT, refuse=True)
+        self.assertEqual(files(self.job), before)
+
+    def test_initial_needs_respect_boundaries_and_intervening_changes(self):
+        scope = self.job / PLAN / "ScopeOfWork.md"
+        target = self.job / PLAN / "deliverable.yaml"
+        blank = b"id: DEL-02-01\nname: Design bid plan\nneeds: []\n"
+        target.write_bytes(blank)
+        recovery = self.job / "Prior.txt"
+        recovery.write_bytes(blank)
+        needs = b"needs:\n  - from: DEL-01-01\n    condition: Check the mounting detail before pricing."
+        edit = ["initial-needs", self.job, "DEL-02-01", "--recovery", recovery.name,
+                "--using", "Brief.md", *RECIPIENT]
+        start = files(self.job)
+        ok = apply(self.command(*edit, data=needs))
+        cycle = self.command(*edit, data=needs.replace(b"DEL-01-01", b"DEL-02-01"))
+        self.assertIn("Self-reference", cycle["preview"]["review"])
+        for broken in [b"needs: []", b"needs: []\nneeds: []", needs + b"\nname: Other",
+                       b"needs: [&one {from: DEL-01-01, condition: Compare mounts}, *one]",
+                       needs + b"\ncode_paths: []", needs.replace(b"DEL-01-01", b"DEL-99-01"),
+                       needs + b"\n    evidence_date: 2026-12-22",
+                       b"needs: [{from: 'doc:../Elsewhere', condition: Read drawings}]"]:
+            self.command(*edit, data=broken, refuse=True)
+        for options in [ok[:-1], [*ok[:2], "--unwatched"], ["--apply", "old"]]:
+            self.command(*edit, *options, data=needs, refuse=True)
+        self.command(*edit, *ok, data=needs + b" New interpretation.", refuse=True)
+        self.command(*edit[:-1], "Other", *ok, data=needs, refuse=True)
+        self.assertEqual(files(self.job), start)
+        for path in (self.job / "Brief.md", self.job / REGISTER, self.job / BASIS, scope, target, recovery):
+            with self.subTest(path=path):
+                old = path.read_bytes()
+                path.write_bytes(old + b"\n# Revised\n")
+                changed = files(self.job)
+                self.command(*edit, *ok, data=needs, refuse=True)
+                self.assertEqual(files(self.job), changed)
+                path.write_bytes(old)
+        recovery.unlink()
+        recovery.symlink_to(target)
+        self.command(*edit, *ok, data=needs, refuse=True)
+        self.assertEqual(target.read_bytes(), blank)
 
     def test_packer_checks_the_destination_before_building(self):
         destination = self.job.parent / "Prior.zip"
