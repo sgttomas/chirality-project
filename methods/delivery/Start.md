@@ -1,5 +1,8 @@
 # Start with a bid question
 
+Starting with your own brief? [Work through project initiation](Initiation.md).
+The two drafts below use the fictional gauge job.
+
 > Use the team notes in the Two gauges brief G1. What does Inlet
 > design cost? Can we allow the same at Outlet? Can we promise day 8?
 > Keep costs internal and draft here in chat.

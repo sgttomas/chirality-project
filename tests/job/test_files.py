@@ -63,6 +63,25 @@ class JobFiles(unittest.TestCase):
                 self.assertEqual(first.read("note"), b"first")
                 self.assertEqual(second.kind("note"), "missing")
 
+    def test_interrupted_or_stale_initial_fill_preserves_the_declaration(self):
+        path = self.job / "deliverable.yaml"
+        original = b"prepared"
+        path.write_bytes(original)
+        with Root(self.job) as root:
+            for action in ("fsync", "replace"):
+                with patch.object(os, action, side_effect=OSError("interrupted")), self.assertRaises(OSError):
+                    root.replace_prepared(path.name, original, b"new")
+                self.assertEqual(list(self.job.iterdir()), [path])
+                self.assertEqual(path.read_bytes(), original)
+            with self.assertRaises(ValueError):
+                root.replace_prepared(path.name, b"different", b"new")
+            self.assertEqual(path.read_bytes(), original)
+            path.chmod(0o400)
+            with self.assertRaises(ValueError):
+                root.replace_prepared(path.name, original, b"new")
+            self.assertEqual(list(self.job.iterdir()), [path])
+            self.assertEqual(path.read_bytes(), original)
+
     def test_collisions_preserve_intervening_work(self):
         with Root(self.job) as root:
             self.assertEqual(root.kind("bid"), "missing")

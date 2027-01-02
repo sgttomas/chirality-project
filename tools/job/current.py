@@ -2,6 +2,7 @@
 
 import csv
 from io import StringIO
+import json
 import re
 
 import yaml
@@ -56,30 +57,55 @@ def locate(root, rows, selected, *, creating=False):
     return paths
 
 
-def check_scope(text, key, package, name):
+def check_scope(text, key, row, name):
     lines = text.splitlines()
     if not lines or lines[0] != "---" or "---" not in lines[1:]:
         raise ValueError(f"Missing scope header in {name}")
     end = lines.index("---", 1)
     meta = yaml.load("\n".join(lines[1:end]), Loader=UniqueLoader)
     if (not isinstance(meta, dict) or meta.get("schema") != "chirality-deliverable-sow/v1"
-            or meta.get("deliverable_id") != key or meta.get("package_id") != package
+            or meta.get("deliverable_id") != key or meta.get("package_id") != row["PackageID"]
             or meta.get("decomposition_basis") != BASIS
             or not any(line.strip() for line in lines[end+1:])):
         raise ValueError(f"Missing scope or wrong identity in {name}")
+    for field, column in (("project_scope_refs", "CoversScopeItems"),
+                          ("package_objective_refs", "SupportsObjectives")):
+        if row.get(column):
+            refs = meta.get(field)
+            expected = {v.strip() for v in row[column].split(";") if v.strip()}
+            if (not isinstance(refs, list) or not all(isinstance(v, str) for v in refs)
+                    or set(refs) != expected):
+                raise ValueError(f"Check {field} against {REGISTER} for {key}")
+
+
+def read_record(root, plan, name):
+    if root.kind(name) != "file":
+        raise ValueError(f"Missing current record: {name}. An empty folder cannot restore it.")
+    data = root.read(name)
+    plan["inputs"][name] = fingerprint(data)
+    return data.decode("utf-8-sig")
+
+
+def breakdown(root, plan):
+    if not read_record(root, plan, BASIS).strip():
+        raise ValueError(f"Empty project breakdown: {BASIS}")
+    return register(read_record(root, plan, REGISTER))
+
+
+def declaration(text, path, key, rows):
+    record = parse(text, path, expected_id=key)
+    if record.get("name") != rows[key]["Name"]:
+        raise ValueError(f"Name differs from the agreed register: {path}")
+    for need in record["needs"]:
+        if need["from"].startswith("DEL-") and need["from"] not in rows:
+            raise ValueError(f"Unregistered supplier for {key}: {need['from']}")
+    # The selection and its preview must be able to show every proposed use.
+    json.dumps(record["needs"], allow_nan=False)
+    return record
 
 
 def inspect(root, plan, selected, *, prepare_folders=True):
-    def read(name):
-        if root.kind(name) != "file":
-            raise ValueError(f"Missing current record: {name}. An empty folder cannot restore it.")
-        data = root.read(name)
-        plan["inputs"][name] = fingerprint(data)
-        return data.decode("utf-8-sig")
-
-    if not read(BASIS).strip():
-        raise ValueError(f"Empty project breakdown: {BASIS}")
-    rows = register(read(REGISTER))
+    rows = breakdown(root, plan)
     paths = locate(root, rows, selected)
     records = []
     if prepare_folders:
@@ -88,19 +114,14 @@ def inspect(root, plan, selected, *, prepare_folders=True):
     for key, path in paths.items():
         row = rows[key]
         scope = f"{path}/ScopeOfWork.md"
-        declaration = f"{path}/deliverable.yaml"
-        check_scope(read(scope), key, row["PackageID"], scope)
-        record = parse(read(declaration), declaration, expected_id=key)
-        if record.get("name") != row["Name"]:
-            raise ValueError(f"Name differs from the agreed register: {declaration}")
-        for need in record["needs"]:
-            if need["from"].startswith("DEL-") and need["from"] not in rows:
-                raise ValueError(f"Unregistered supplier for {key}: {need['from']}")
+        source = f"{path}/deliverable.yaml"
+        check_scope(read_record(root, plan, scope), key, row, scope)
+        record = declaration(read_record(root, plan, source), source, key, rows)
         if prepare_folders:
             missing_folder(root, plan, f"{path}/Work")
         records.append({"id": key, "name": row["Name"], "canonical": row.get("CanonicalID", key),
                         "responsible": row.get("ResponsibleParty", ""), "scope": scope,
-                        "declaration": declaration, "work": f"{path}/Work", "needs": record["needs"]})
+                        "declaration": source, "work": f"{path}/Work", "needs": record["needs"]})
     plan["selection"] = {"version": 1, "records": records}
 
 
@@ -112,22 +133,19 @@ def check_work_destination(root, plan, destination, data):
     if len(parts) == 4 and parts[3] in {"ScopeOfWork.md", "deliverable.yaml"}:
         if root.kind(REGISTER) != "file":
             raise ValueError(f"Identify the agreed deliverable in {REGISTER} first.")
-        basis = root.read(BASIS)
-        if not basis.strip():
-            raise ValueError(f"Empty project breakdown: {BASIS}")
-        plan["inputs"][BASIS] = fingerprint(basis)
-        source = root.read(REGISTER)
-        plan["inputs"][REGISTER] = fingerprint(source)
-        rows = register(source.decode("utf-8-sig"))
+        rows = breakdown(root, plan)
         key = parts[2]
         paths = locate(root, rows, [key], creating=True)
         if paths[key] != "/".join(parts[:3]):
             raise ValueError(f"Check the selected locality against {REGISTER}")
         text = data.decode("utf-8-sig")
         if parts[3] == "ScopeOfWork.md":
-            check_scope(text, key, parts[1], destination)
-        elif parse(text, destination, expected_id=key).get("name") != rows[key]["Name"]:
-            raise ValueError(f"Name differs from the agreed register: {destination}")
+            check_scope(text, key, rows[key], destination)
+        else:
+            record = declaration(text, destination, key, rows)
+            if record["needs"]:
+                scope = f"{paths[key]}/ScopeOfWork.md"
+                check_scope(read_record(root, plan, scope), key, rows[key], scope)
         return
     if len(parts) < 5 or parts[3] != "Work":
         raise ValueError("Select the responsible deliverable's Work folder for working material.")

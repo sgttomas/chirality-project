@@ -17,22 +17,69 @@ function replaceOnce(text, anchor, replacement) {
   return text.replace(anchor, () => replacement);
 }
 
-export function compose(web, { guideSha256, example } = selection) {
+function guideText({ start, resumeTitle, resume, bidTitle, bid, example }) {
+  return [start, resumeTitle, resume, bidTitle, bid, example];
+}
+
+export function compose(web, inputs = selection) {
+  const { guideSha256, start, resumeTitle, resume, bidTitle, bid, example } = inputs;
   const path = join(web, "src/chirality/discoveryText.ts");
   const original = read(path);
   assert.equal(hash("sha256", original), guideSha256, "Engineering guide changed");
-  assert(example.trim() && !/[`\\$\r\n]/.test(example), "Use plain example text");
+  for (const text of guideText(inputs)) {
+    assert(typeof text === "string" && text.trim() && !/[`\\$\r\n]/.test(text), "Use plain guide text");
+  }
+  assert(resumeTitle !== bidTitle && !original.includes(resumeTitle) && !original.includes(bidTitle),
+    "Project paths need distinct titles");
   const hint = "gt`Start an engineering project`,\n      gt`";
-  writeFileSync(path, replaceOnce(original, hint, hint + example + " "));
+  const updated = replaceOnce(original, hint, hint + start + " ");
+  assert.equal(original.match(/\[\s*\["prepare-sources-and-dbm",/g)?.length, 1,
+    "Expected one path starting with the design basis Skill");
+  const end = "  return { starts, subjects, paths,";
+  const additions = `  const steps = paths.find(([, , options]) => options[0]?.[0] === "prepare-sources-and-dbm")![2];
+  paths.push(
+    [gt\`${resumeTitle}\`, gt\`${resume}\`, steps],
+    [gt\`${bidTitle}\`, gt\`${bid} ${example}\`, steps],
+  );
+`;
+  writeFileSync(path, replaceOnce(updated, end, additions + end));
+}
+
+export function addNavigationCheck(web) {
+  // Extend the disposable desk exercise at its existing Project paths visit.
+  const file = join(web, "src/chirality/Chirality.browser.test.tsx");
+  const next = 'await userEvent.click(button("Make it in a spreadsheet"));';
+  const check = `for (const [heading, phrase] of [
+      ["Start an engineering project", "team profile"],
+      ["Resume an engineering project", "saved revisions"],
+      ["Try the Two gauges bid", "8 hours at 75 USD"],
+    ] as const) {
+      await userEvent.click(button(heading));
+      await expect.element(page.getByRole("heading", { name: heading, exact: true })).toBeVisible();
+      const sheet = document.querySelector(".path-sheet")!;
+      expect(sheet.querySelector(".hint")?.textContent).toContain(phrase);
+      expect(Array.from(sheet.querySelectorAll(".result strong"), n => n.textContent)).toEqual([
+        "Prepare sources and DBM", "Project decomposition", "Project setup", "Scope of work", "Dependency extract",
+      ]);
+      expect(readComposerDraftPrompt(destination)).toBe("");
+    }
+    `;
+  writeFileSync(file, replaceOnce(read(file), next, check + next));
 }
 
 export function checkPair(app, result) {
   const { files } = json(join(result, "inventory.json"));
-  const scripts = Object.keys(files).filter((file) => file.startsWith("web/") && file.endsWith(".js"));
-  assert(scripts.some((file) => read(join(result, file)).includes(selection.example)),
-    "Example absent from compiled web assets");
+  const manifest = json(join(result, "web/.vite/manifest.json"));
+  const page = manifest["src/chirality/SkillPage.tsx"];
+  const scripts = [page, ...(page.imports ?? []).map((key) => manifest[key])];
+  const text = guideText(selection);
+  assert(scripts.some(({ file }) => {
+    const source = read(join(result, "web", file));
+    return text.every((part) => source.includes(part));
+  }), "Project guide missing from the compiled Skills page");
   const offline = join(result, "Chirality.html");
-  assert(!read(offline).includes(selection.example), "Example leaked into the standalone file");
+  const html = read(offline);
+  assert(!text.some((part) => html.includes(part)), "Project guide leaked into the standalone file");
   assert(readFileSync(offline).equals(readFileSync(join(app, "dist/Chirality.html"))),
     "Standalone file differs from App's direct build");
   for (const file of ["LICENSE.md", "THIRD_PARTY_NOTICES.md"]) {
@@ -40,7 +87,7 @@ export function checkPair(app, result) {
   }
   assert.equal(files["web/chirality.svg"], digest(join(app, "frontend/artwork/chirality.svg")));
   assert.equal(read(join(result, "LIBRARY-LICENSE.md")), json(join(app, "frontend/desk/catalog.json")).notice);
-  console.log("Web example and notices checked. Testing staged Chirality.html", digest(offline));
+  console.log("Web guide and notices checked. Testing staged Chirality.html", digest(offline));
   renameSync(join(app, "dist"), join(app, "direct"));
   symlinkSync(result, join(app, "dist"), "dir");
   execFileSync(process.execPath, ["tests/offline.mjs"], { cwd: app, stdio: "inherit" });
@@ -49,11 +96,11 @@ export function checkPair(app, result) {
 function driver(source) {
   const patch = "const web = patchHost(source, process.env.LIBRARY_SOURCE);";
   const verify = "const verified = verify(result, upstream.version, expected);";
-  source = replaceOnce(source, patch, patch + "\n  compose(web);");
+  source = replaceOnce(source, patch, patch + "\n  compose(web);\n  addNavigationCheck(web);");
   source = replaceOnce(source, 'const revisionId = app ?? git("rev-parse", "HEAD");',
     `assert(check);\n  const revisionId = "${selection.app}";`);
   source = replaceOnce(source, verify, "checkPair(root, result);\n  " + verify);
-  return `import { compose, checkPair } from ${JSON.stringify(import.meta.url)};\n` + source;
+  return `import { compose, addNavigationCheck, checkPair } from ${JSON.stringify(import.meta.url)};\n` + source;
 }
 
 function trial(work) {

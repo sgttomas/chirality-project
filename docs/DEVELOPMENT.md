@@ -75,19 +75,22 @@ After verifying the Library, use a new path outside this checkout.
 python3 -B tools/pack_project.py "$HOME/Downloads/Chirality Project.zip"
 ```
 
-Extract into a new folder and read its README. Open **Two gauges** in
-your existing workspace. Use **New project** independently for a new
-job. Neither needs a change to the installed desktop. These are local
-development materials for a practitioner trial. The separate edition
-build exercises the bid question in App's engineering guide.
+Extract into a new folder and follow its [README](../methods/delivery/README.md).
+Use **New project** for your own brief and **Two gauges** for the
+worked example. Both work with the existing desktop. The separate
+edition build adds start, resume and sample guidance to App's web client.
 
-The packer selects job instructions, the organisation and bid guides,
+The packer selects job instructions, onboarding and initiation guides,
 the two-contribution extract, and two editable XLSX files recalculated
 with a disposable LibreOffice profile. The job helper uses the
 verified Library's declaration parser on selected files only. It
 packages that parser and its licence, and supplies the Library's
 methods, roles, tools, supporting documentation and notices alongside
 the jobs. It never installs a Skill or enables a Workflow.
+The [inbox guides](../methods/delivery/Workflows.md) are manual T3
+0.1.18 question sequences delivered as Markdown. Run
+`node --test tests/job/guides.test.mjs` for an isolated trace with
+stand-ins. A real host trial requires separate operator permission.
 
 In both workbooks a required label, key or unit needs some text beyond
 whitespace and formatting controls. The generator uses Python's Unicode
@@ -102,9 +105,12 @@ fresh copy outside the repository. Use Python 3.10+ with PyYAML on
 a POSIX system for the helper. It assumes a trusted local tool, an
 existing physical job directory, a single writer and a caller able to
 verify authority and an unwatched destination. It can create new
-documents, their named parents and missing work areas. It cannot
-edit, issue or transfer working records, enforce unrelated host
-writes or roll back a multi-folder operation. Job permissions, profile
+documents, their named parents and missing work areas. It can also
+fill the first needs of an unchanged Library scaffold with a verified
+recovery copy. The trial compares that scaffold to the Library helpers,
+checks the saved scope and reopens the job in a fresh process. General
+editing, issue, transfer, control of other host writes and multi-folder
+rollback remain outside the helper. Job permissions, profile
 sharing, provision of setup, desktop qualification and professional
 reliance remain [open](../execution/_Decomposition/DECOMPOSITION.md#open-issues).
 
@@ -216,9 +222,10 @@ Node built-ins and its own inputs. A new dependency outside that boundary
 needs its own review and check. With the selected App source available,
 the check compares the npm lock and T3 and Library selections against
 that revision. It runs the recipe on a copy of the real guide and
-checks that only the engineering hint changed.
-The [composition tests](../tests/edition/trial.test.mjs)
-alter one guide hint and try changed and ambiguous sources.
+checks the engineering hint and two additional paths against the
+original Skill choices. The [composition tests](../tests/edition/trial.test.mjs)
+also try changed and ambiguous sources, duplicate headings and a guide
+that appears only in an unrelated chunk.
 
 Run the [isolated build](../edition/README.md) to test a change to the
 recipe or an upstream selection through the actual frontend and offline

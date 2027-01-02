@@ -4,9 +4,12 @@ code_paths:
   - methods/delivery/Start.md
   - methods/delivery/README.md
   - methods/delivery/Job.md
+  - methods/delivery/Initiation.md
+  - methods/delivery/Workflows.md
   - methods/delivery/example/*
 checks:
   - tests/job/test_project.py
+  - tests/job/guides.test.mjs
 needs:
   - from: DEL-01-02
     condition: Take the preceding MOD-11 contribution before adding the bid example. Use its IF-21 practice, unfamiliar record correction and permitted profile copy to compare the two organisations and recover the first bid. The edit order requires no profile to start a conversation.
@@ -14,6 +17,12 @@ needs:
     condition: Use IF-07 to trace the answer to the selected job, sources, method, case and trial premise. Recheck changed context before using a late return.
   - from: DEL-03-01
     condition: IF-12 provides a checked partial design cost and its hours, rate, units and limits for comparison with the brief. Missing installation scope and dates must remain open.
+  - from: DEL-02-06
+    condition: Check the job's actual Skill selection, eligible roles and missing inputs before following the guide from a brief into requested setup or resuming the work.
+    when: Using the selected methods. A first conversation can proceed without setup.
+  - from: external:t3-code
+    condition: Check the selected host's question and replay behaviour. Resume from current sources even if the guide still displays the earlier question.
+    when: Only for the optional initiation guide in the Workflow inbox.
   - from: DEL-02-02
     condition: Use the IF-18 request and refusal rules to distinguish a requested file effect from two drafts and exercise the unavailable route locally.
     when: Preparing the phase 3 example. Conversation alone needs no file operation.

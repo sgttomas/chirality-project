@@ -3,6 +3,7 @@ name: Respect a file request
 code_paths:
   - tools/job/files.py
   - tools/job/request.py
+  - tools/job/project.py
 checks:
   - tests/job/test_files.py
   - tests/job/test_project.py

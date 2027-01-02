@@ -21,7 +21,7 @@ needs:
     condition: A suitable host can exercise all timed checks skipped elsewhere, including the three scroll tests at App selection A with available parallelism of at least eight.
     when: Before claiming coverage of any skipped tests.
   - from: DEL-01-03
-    condition: The bid example identifies the partial estimate, changed premise, draft and limits to carry through the existing engineering guide.
+    condition: The engineering guide distinguishes starting with the team's own brief, resuming from current records and trying the fictional bid. Retain the example's partial estimate, changed premise, draft and limits.
     when: For the phase 4 real addition after the independent synthetic trial.
   - from: external:project-maintainers
     condition: The selected Project revision and actual App, T3 and Library selections can be compared with the sealed inventory and retained independently of the candidate.

@@ -3,6 +3,7 @@
 from contextlib import contextmanager
 import os
 from pathlib import Path
+import secrets
 import stat
 
 
@@ -119,3 +120,26 @@ class Root:
         with self._parent(path) as (parent, name):
             with _open_file(parent, name, "xb") as target:
                 target.write(data)
+
+    def replace_prepared(self, path: str, original: bytes, data: bytes) -> None:
+        """Publish a complete declaration beside its verified single-writer source."""
+        with self._parent(path) as (parent, name):
+            before = os.stat(name, dir_fd=parent, follow_symlinks=False)
+            if (name != "deliverable.yaml" or not _regular(before)
+                    or before.st_uid != os.geteuid() or not before.st_mode & stat.S_IWUSR):
+                raise ValueError("Expected an owned, writable prepared declaration.")
+            temporary = ".needs-" + secrets.token_hex(16)
+            fd = os.open(temporary, os.O_CREAT | os.O_EXCL | os.O_WRONLY,
+                         before.st_mode & 0o666, dir_fd=parent)
+            try:
+                with os.fdopen(fd, "wb") as target:
+                    target.write(data)
+                    target.flush()
+                    os.fsync(target.fileno())
+                if (self.read(path) != original
+                        or not os.path.samestat(before, os.stat(name, dir_fd=parent, follow_symlinks=False))):
+                    raise ValueError(f"Prepared declaration changed: {path}")
+                os.replace(temporary, name, src_dir_fd=parent, dst_dir_fd=parent)
+            except BaseException:
+                os.unlink(temporary, dir_fd=parent)
+                raise
