@@ -2,11 +2,13 @@
 
 from openpyxl.styles import Alignment
 
-from instruments.basis.case import AMBER, MINT, PALE, ROWS, field, headings, numeric_input, page, put
+from instruments.basis.case import (
+    AMBER, MINT, PALE, ROWS, field, headings, numeric_input, page, put, source_choices, source_support,
+)
 from instruments.basis.effort import choices
-from instruments.basis.labels import MUTED, NAVY, TEAL, WHITE, name_cell
+from instruments.basis.labels import MUTED, NAVY, TEAL, WHITE, name_cell, nonblank_text
 from instruments.plan.dispatch import add_dispatch
-from instruments.plan.network import add_network
+from instruments.plan.network import add_network, whole
 
 
 # Activity, two finish predecessors, optional site order, days, crews, kits, priority.
@@ -21,11 +23,30 @@ P1 = (
 )
 
 
+def _duration_sources(sheet):
+    """An empty group inherits the plan. An incomplete source never falls back."""
+    put(sheet, "U5:Z5", "Duration in F   /   Leave U to Y empty to use the Plan source on Basis.",
+        TEAL, WHITE, bold=True)
+    put(sheet, "U6:Z6", "For a separate source fill all five fields. Move them with the activity.", PALE, MUTED)
+    put(sheet, "U8:Z8", "Separate duration source   /   Check revision even when days stay the same.",
+        NAVY, WHITE, bold=True)
+    source_choices(sheet, "X10:X19", "Y10:Y19")
+    for row in ROWS:
+        for col in "UVWXY":
+            field(sheet, f"{col}{row}", None)
+        separate = source_support(*(f"{col}{row}" for col in "UVWXY"))
+        valid = (f'AND(PlanState="VALUE",{nonblank_text(f"B{row}")},{whole(f"F{row}", 1)},'
+                 f'OR(COUNTA(U{row}:Y{row})=0,{separate}))')
+        put(sheet, f"Z{row}", f'=IFERROR(IF(COUNTA(B{row}:L{row},U{row}:Y{row})=0,"",'
+            f'IF({valid},F{row},"UNKNOWN")),"UNKNOWN")', MINT, TEAL, bold=True, name=f"CheckedDays_{row}")
+
+
 def _plan(book, example):
     sheet = page(book, "Plan", "When can we finish?",
                  "Blue cells are editable. Match each Scope activity once. Use consecutive eight-hour working days from day 1. "
                  "Follow the keys to Releases for conditions and permission.",
-                 (12, 11, 11, 13, 12, 14, 12, 12, 14, 12, 12, 12, 12, 13, 12, 12, 29, 14, 29), 28)
+                 (12, 11, 11, 13, 12, 14, 12, 12, 14, 12, 12, 12, 12, 13, 12, 12, 29, 14, 29,
+                  23, 15, 15, 16, 16, 15), 28)
     sheet.freeze_panes = "C10"
     sheet.row_dimensions[5].height = 36
     sheet.row_dimensions[9].height = 38
@@ -35,12 +56,14 @@ def _plan(book, example):
     for col in "BC":
         field(sheet, f"{col}6", 1 if example else None, numeric=True)
     field(sheet, "D6", 0, numeric=True)
-    put(sheet, "B8:L8", "Plan inputs   /   Use keys for links. A smaller priority number goes first.", NAVY, WHITE, bold=True)
+    put(sheet, "B8:L8", "Plan inputs   /   Lower numbers go first. Use U to Y for a separate duration source.", NAVY, WHITE, bold=True)
     put(sheet, "M8:T8", "Checked dates   /   Forecasts do not grant permission to start.", NAVY, WHITE, bold=True)
     headings(sheet, 9, ("Activity", "After 1", "After 2", "Extra order", "Days", "Crews per day",
                         "Kits per day", "Priority", "Supplied state", "Supplied start", "Actual end",
                         "Release", "Logic start", "Logic end", "Booked start", "Booked end", "Timing / check",
-                        "Supplied", "Release finding"))
+                        "Supplied", "Release finding", "Source / location", "Required rev.", "Revision read",
+                        "Basis", "Refresh", "Checked days"))
+    _duration_sources(sheet)
     choices(sheet, "J10:J19", "ABSENT,UNKNOWN,VALUE")
     for address in ("B6:C6", "G10:H19"):
         numeric_input(sheet, address, integer=True)

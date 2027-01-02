@@ -43,7 +43,7 @@ def cell(book, address):
 def _clear(first, last):
     return {tab + col + str(row): None
             for row in range(first, last + 1)
-            for tab, cols in (("", "BCDEFGHIJKL"), ("Scope!", "BCDEFGHKLMN"),
+            for tab, cols in (("", "BCDEFGHIJKLUVWXY"), ("Scope!", "BCDEFGHKLMN"),
                               ("Releases!", "BCFGHIJKLMN"))
             for col in cols}
 
@@ -107,6 +107,26 @@ def trials(folder):
     case("sequence_cycle", {"E13": "TO"}, {**OPEN, "LogicFinish": 6, "R13": "Sequence cycle"})
     case("missing_order", {"E13": "Q"}, {**OPEN, "LogicFinish": 6, "R13": "Missing sequence"})
     case("stale_network", {"Basis!E12": "old"}, {**OPEN, "LogicFinish": UNKNOWN})
+    duration = dict(zip(("U13", "V13", "W13", "X13", "Y13"),
+                        ("Outlet work sheet", "D2", "D2", "Supplied", "current")))
+    blocked = {**OPEN, "LogicFinish": UNKNOWN, "F13": 1, "M13": 4, "CheckedDays_13": UNKNOWN,
+               "R13": "Check duration source", "N13": UNKNOWN, "O13": UNKNOWN, "O15": UNKNOWN,
+               "O16": UNKNOWN, "Q13": UNKNOWN, "Q15": UNKNOWN, "Q16": UNKNOWN,
+               "O12": 3, "O14": 4, "Q12": 3, "Q14": 4, "Basis!H12": "VALUE"}
+    for tag, field, value in (
+        ("source", "U13", "\u200b"), ("required", "V13", None), ("revision", "W13", "d2"),
+        ("origin", "X13", "other"), ("stale", "Y13", "stale"), ("missing", "Y13", "missing"),
+        ("ambiguous", "Y13", "ambiguous"),
+    ):
+        case("duration_" + tag, {**duration, field: value}, blocked)
+    case("partial_source", {"U13": "Outlet work sheet"}, blocked)
+    moved = _swap(book, "Plan", "BCDEFGHIJKLUVWXY", 12, 13)
+    moved.update({key.replace("13", "12"): value for key, value in duration.items()})
+    case("moved_duration", {**moved, "Y12": "stale"}, {**OPEN, "B12": "IO", "B13": "II",
+         "R12": "Check duration source", "O12": UNKNOWN, "O13": 3, "O14": 4, "O15": UNKNOWN, "O16": UNKNOWN})
+    case("orphan_source", {"U17": "Unassigned"}, {**OPEN, "R17": "Need key"})
+    case("global_stale", {**duration, "Basis!G12": "stale"}, {**OPEN, "O12": UNKNOWN, "O13": UNKNOWN})
+    case("duration_restored", duration, {**P1, "CheckedDays_13": 1, "O13": 4, "O15": 5, "O16": 6})
     case("stale_capacity", {"Basis!G13": "stale"}, {**OPEN, "LogicFinish": 6})
     case("missing_terminal", {col+"16": None for col in "BCDEFGHIJKL"},
          {**OPEN, "LogicFinish": UNKNOWN, "O6": UNKNOWN, "Logic!M16": "Check HD"})

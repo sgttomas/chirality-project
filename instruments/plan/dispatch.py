@@ -33,7 +33,7 @@ def _ordered(sheet):
             put(sheet, f"{col}{row}", formula, TEAL if row == 9 else PALE,
                 WHITE if row == 9 else NAVY, size=10, bold=row == 9)
 
-        for row, field in ((5, "I"), (6, "G"), (7, "H"), (8, "F"), (9, "B"), (50, "L"), (51, "M")):
+        for row, field in ((5, "I"), (6, "G"), (7, "H"), (8, "Z"), (9, "B"), (50, "L"), (51, "M")):
             show(row, source("Plan", field))
         show(46, source("Logic", "J"))
         for row, field in enumerate("EFG", 47):

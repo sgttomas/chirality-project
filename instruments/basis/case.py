@@ -78,6 +78,19 @@ def headings(sheet, row, labels):
         put(sheet, f"{get_column_letter(col)}{row}", label, TEAL, WHITE, size=10, bold=True, align="center")
 
 
+def source_support(source, required, read, origin, refresh):
+    """Use the same evidence checks for the case and an individual duration."""
+    return (f'AND(CaseState="VALUE",{nonblank_text(source)},{nonblank_text(required)},'
+            f'ISTEXT({read}),EXACT({required},{read}),EXACT({refresh},"current"),'
+            f'OR(EXACT({origin},"Supplied"),EXACT({origin},"Observed"),'
+            f'EXACT({origin},"Assumed"),EXACT({origin},"Calculated")))')
+
+
+def source_choices(sheet, origin, refresh):
+    choices(sheet, origin, "Supplied,Observed,Assumed,Calculated")
+    choices(sheet, refresh, "current,stale,missing,ambiguous")
+
+
 def add_case(book, example=False):
     """An explicit source comparison. Only the practitioner can confirm external freshness."""
     if "BlankCharacters" not in book.defined_names:
@@ -115,18 +128,15 @@ def add_case(book, example=False):
         for col, value in zip("CDEFG", (source, revision, revision, origin, "current")):
             field(sheet, f"{col}{row}", value if example else None,
                   name=f"{key}Source" if col == "C" else None)
-        test = (f'AND(CaseState="VALUE",{nonblank_text(f"C{row}")},{nonblank_text(f"D{row}")},'
-                f'ISTEXT(E{row}),EXACT(D{row},E{row}),EXACT(G{row},"current"),'
-                f'OR(EXACT(F{row},"Supplied"),EXACT(F{row},"Observed"),EXACT(F{row},"Assumed"),EXACT(F{row},"Calculated")))')
+        test = source_support(*(f"{col}{row}" for col in "CDEFG"))
         put(sheet, f"H{row}", f'=IFERROR(IF({test},"VALUE","UNKNOWN"),"UNKNOWN")',
             MINT, TEAL, bold=True, name=f"{key}State")
-    choices(sheet, "F11:F15", "Supplied,Observed,Assumed,Calculated")
-    choices(sheet, "G11:G15", "current,stale,missing,ambiguous")
+    source_choices(sheet, "F11:F15", "G11:G15")
     put(sheet, "B17:C17", "Checked deadline · day", NAVY, WHITE, bold=True)
     put(sheet, "D17", f'=IFERROR(IF(AND(CaseState="VALUE",{number("DueInput")},'
         'DueInput>=1,INT(DueInput)=DueInput),DueInput,"UNKNOWN"),"UNKNOWN")',
         MINT, TEAL, name="Deadline", bold=True)
-    put(sheet, "E17:H17", "Working days / 8 hours   ·   USD   ·   Calculation v1", NAVY, WHITE, bold=True)
+    put(sheet, "E17:H17", "Working days / 8 hours   ·   USD   ·   Calculation v2", NAVY, WHITE, bold=True)
     for row, text in enumerate((
         "Keep the source records with each copy. Identify the exact practice or profile revision and any job exceptions above.",
         "Record the revision required for this use, then the one you actually read. Change only one premise when comparing cases.",

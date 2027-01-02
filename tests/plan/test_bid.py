@@ -176,6 +176,25 @@ class CombinedCase(unittest.TestCase):
         self.compare(output / "alternate.xlsx", {"TotalCost": 5050})
         self.compare(self.saved / "P1.xlsx", p1)
 
+    def test_same_duration_new_revision_and_recovery(self):
+        # The drawings, access assumption and price stay the same throughout.
+        source = {"Plan!U13": "Outlet installation note", "Plan!V13": "D2", "Plan!W13": "D1",
+                  "Plan!X13": "Supplied", "Plan!Y13": "current"}
+        unchanged = {"Plan!F13": 1, "Plan!M13": 4, "Plan!O12": 3, "Plan!O14": 4,
+                     "Plan!Q12": 3, "Plan!Q14": 4, "PreHire": 4500, "WorkMatches": "VALUE"}
+        blocked = {**unchanged, "Plan!R13": "Check duration source", "Plan!O13": "UNKNOWN",
+                   "Plan!O15": "UNKNOWN", "Plan!O16": "UNKNOWN", "BookedFinish": "UNKNOWN",
+                   "HireCharge": "OPEN", "TotalCost": "OPEN", "Overview!Z6": "OPEN"}
+        output = self.recalculate("P1.xlsx", {"old": (source, blocked)})
+        book = load_workbook(output / "old.xlsx")
+        change(book, {"Plan!W13": "D2"})
+        path = self.root / "corrected.xlsx"
+        book.save(path)
+        saved = calculate(self.root, "checked", [path])
+        self.compare(saved / path.name, {**unchanged, "CheckedDays_13": 1, "Plan!O13": 4,
+                     "Plan!O15": 5, "LogicFinish": 6, "BookedFinish": 7, "HireCharge": 400, "TotalCost": 4900})
+        self.compare(output / "old.xlsx", blocked)
+
     def test_unrelated_job_from_the_blank_copy(self):
         # With one crew both panels consume a day. With two, both fit on day 2.
         # The independent inspection still waits until the lift is free on day 2.

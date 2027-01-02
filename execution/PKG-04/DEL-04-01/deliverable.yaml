@@ -8,7 +8,7 @@ checks:
   - tests/plan/test_bid.py
 needs:
   - from: DEL-01-01
-    condition: Reference IF-07 checked ranges for effort, durations and dates. The labels, states, units, case, source revision and recalculation evidence must support the selected use. A required unknown leaves dependent dates open.
+    condition: Reference IF-07 checked ranges for effort, durations and dates. The labels, states, units, case, source revision and recalculation evidence must support the selected use. Check a separate duration source for its own activity, even at equal days. A required unknown leaves dependent dates open.
     when: Building or revisiting the logic network.
   - from: DEL-02-05
     condition: IF-10 identifies each affected activity, supplier, use, timing, condition, evidence and reason for waiting. Retain the distinction between expected release, undertaking, receipt, adequacy and permission.
