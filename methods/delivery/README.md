@@ -155,14 +155,17 @@ an empty declaration.
    needs. The team checks that the scope actually describes the result.
 3. Examine the recipient's actual uses and inputs. For the first needs
    of a pristine scaffold, verify a separate, permitted recovery copy
-   of its exact original bytes. A requested new `.txt` copy can use
-   `save` separately. The edit takes just the `needs:` section on
+   of its exact original bytes. In the example below the separately
+   requested `save` of `Work/Initial.txt` can create `Work/` first.
+   Check the proposed parent folder in the preview and the saved bytes
+   before editing. The edit takes just the `needs:` section on
    standard input. Keep distinct uses and omit exact duplicates. Examine
    any flagged self-reference before applying. If there are no needs,
    leave the empty list intact.
-4. Check `status` and preview `prepare` for the selected work. This
-   restores omitted `Work/` folders and the job's `skills/`, `tools/`
-   and `workflows/`. Check expected files separately with `--using`.
+4. Check the scope and declared needs with `status`, then preview
+   `prepare` for the selected work. It adds any missing `Work/`,
+   `skills/`, `tools/` and `workflows/` folders and preserves the
+   recovery copy. Check expected files separately with `--using`.
 
 ```sh
 D="execution/PKG-02/DEL-02-01"
@@ -171,6 +174,7 @@ python3 -IB "$KIT/Project.pyz" save "$JOB" "$D/ScopeOfWork.md" --recipient "Bid 
 python3 -B "$KIT/Library/tools/scope_of_work/validate_scope_of_work.py" "$JOB/$D/ScopeOfWork.md" --require-verification-kind
 python3 -IB "$KIT/Project.pyz" save "$JOB" "$D/Work/Initial.txt" --using "$D/deliverable.yaml" --recipient "Bid team" < "$JOB/$D/deliverable.yaml"
 python3 -IB "$KIT/Project.pyz" initial-needs "$JOB" DEL-02-01 --recovery "$D/Work/Initial.txt" --recipient "Bid team" < "$NEEDS"
+python3 -IB "$KIT/Project.pyz" status "$JOB" --select DEL-02-01
 python3 -IB "$KIT/Project.pyz" prepare "$JOB" --select DEL-02-01 --recipient "Bid team"
 ```
 

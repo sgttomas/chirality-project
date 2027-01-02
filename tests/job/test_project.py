@@ -228,6 +228,38 @@ class StartProject(unittest.TestCase):
         subprocess.run([sys.executable, "-B", self.kit / "Library/tools/scope_of_work/validate_scope_of_work.py",
                         doc, "--require-verification-kind"], cwd=self.job, check=True, timeout=15)
 
+    def test_recovery_save_can_create_work_before_prepare(self):
+        # Follow the kit example with a checked scope and a pristine declaration.
+        source = PLAN + "/deliverable.yaml"
+        recovery = PLAN + "/Work/Initial.txt"
+        job = self.job.parent / "Initial setup"
+        shutil.copytree(self.kit / "New project", job)
+        for name in ("Brief.md", "DBM.md", BASIS, REGISTER):
+            self.requested("save", job, name, *RECIPIENT, data=(self.job / name).read_bytes())
+        self.requested("scaffold", job, "DEL-02-01", *RECIPIENT)
+        scope = PLAN + "/ScopeOfWork.md"
+        self.requested("save", job, scope, *RECIPIENT, data=(self.job / scope).read_bytes())
+        blank = (job / source).read_bytes()
+        save = ["save", job, recovery, "--using", source, *RECIPIENT]
+        preview = self.command(*save, data=blank)
+        self.assertEqual(preview["preview"]["new_folders"], [PLAN + "/Work"])
+        self.assertFalse((job / PLAN / "Work").exists())
+        saved = self.command(*save, *apply(preview), data=blank)
+        self.assertEqual(saved["created"], [PLAN + "/Work/", recovery])
+        self.assertEqual((job / recovery).read_bytes(), blank)
+        needs = b"needs:" + (self.job / source).read_bytes().split(b"needs:", 1)[1]
+        self.requested("initial-needs", job, "DEL-02-01", "--recovery", recovery, *RECIPIENT, data=needs)
+        selected = ["--select", "DEL-02-01"]
+        status = self.command("status", job, *selected)
+        self.assertEqual(len(status["selection"]["records"][0]["needs"]), 4)
+        before = files(job)
+        made = self.requested("prepare", job, *selected, *RECIPIENT)
+        self.assertEqual(made["created"], ["skills/", "tools/", "workflows/"])
+        self.assertEqual(self.requested("prepare", job, *selected, *RECIPIENT)["created"], [])
+        self.assertEqual(files(job), before)
+        self.assertEqual((job / recovery).read_bytes(), blank)
+        self.assertFalse((job / SITE).exists())
+
     def test_register_coverage_is_advisory_when_reopening_a_scope(self):
         register = self.job / REGISTER
         original = register.read_text()

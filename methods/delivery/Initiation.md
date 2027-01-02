@@ -80,9 +80,11 @@ deliverable from the accepted breakdown.
 > scope, needs and work folder. Show me what you'd create first.
 
 Follow the [setup procedure](README.md#requested-engineering-setup).
-Write the scope before describing its needs. Check both before
-preparing `Work/`. On a repeat, preserve existing work and flag
-missing records or conflicts.
+Write and check the scope before describing its needs. Before filling
+the initial declaration, verify a separate recovery copy. If you ask
+to save that copy in `Work/`, the save can create the folder. Check
+the scope and declared needs, then use `prepare` to add any missing
+folders. Preserve existing work and flag missing records or conflicts.
 
 ## Leave a colleague a useful starting point
 
