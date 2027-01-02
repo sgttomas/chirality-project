@@ -1,5 +1,7 @@
 id: DEL-06-05
 name: Compare general capabilities
+checks:
+  - docs/FRONTEND_TRIALS.md#general-tasks
 needs:
   - from: external:chirality-app
     condition: The selected App's responsibilities, active PRD requirements and actual supplied capabilities establish the tasks and expected outcomes independently of the candidate test list.

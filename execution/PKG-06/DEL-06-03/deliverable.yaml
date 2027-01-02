@@ -1,5 +1,10 @@
 id: DEL-06-03
 name: Check a candidate before selection
+code_paths:
+  - tools/verify/project.mjs
+  - tools/verify/README.md
+checks:
+  - tests/edition/verify.test.mjs
 needs:
   - from: DEL-06-01
     condition: The IF-23 inventory covers the web and offline outputs. Its independently retained digest and separate Project binding identify the build to verify.

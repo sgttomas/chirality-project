@@ -1,5 +1,7 @@
 id: DEL-06-06
 name: Check delivery work on an update
+checks:
+  - docs/FRONTEND_TRIALS.md#delivery-tasks-and-decision
 needs:
   - from: DEL-06-05
     condition: The general comparison instructions are available for the integration lead's next edit to the shared instructions.

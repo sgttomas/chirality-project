@@ -106,5 +106,27 @@ pins and locks with the previous revision. Recheck any changed insertion
 point and repeat the comparisons and build.
 
 Both routes check the guide text in the compiled Skills page and its
-imports, then check for its absence offline. Independent verification,
-installed desktop comparisons and practitioner trials remain separate.
+imports, then check for its absence offline. Use the
+[independent verification command](../tools/verify/README.md) before
+considering selection on the desktop.
+
+## Try an App update
+
+Fetch the proposed App commit into a separate source repository that
+also contains the present selection. Point `APP_SOURCE` at that repository.
+Use the full commit and a new temporary file outside the Project checkout.
+
+```sh
+node edition/update.mjs "$APP_COMMIT" > "$PROPOSAL"
+diff -u edition/selection.json "$PROPOSAL"
+```
+
+The [proposal command](update.mjs) prints the two upstream selections
+and changed paths to the terminal. It derives the new lock, guide digest,
+Library and desktop selections from committed files and keeps the Project
+addition. A changed digest warrants inspecting the change itself.
+Review the patches, licences, assets and actual tests before using the
+proposal as the next `edition/selection.json` on a candidate branch.
+Keep the working pair intact. Commit the candidate inputs and repeat
+the build and preselection checks in new locations. The proposal and a
+successful build alone leave [adoption](../docs/FRONTEND_TRIALS.md) open.

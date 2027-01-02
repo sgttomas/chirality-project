@@ -74,7 +74,7 @@ jobs:
           /usr/bin/python3 -B tools/check_setup.py --base "$BASE_COMMIT"
           /usr/bin/python3 -B tools/test_setup.py
           if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]] ||
-             ! git diff --quiet "$BASE_COMMIT...HEAD" -- edition tests/edition tools/check_edition.mjs .github/workflows/checks.yml; then
+             ! git diff --quiet "$BASE_COMMIT...HEAD" -- edition tests/edition tools/verify tools/check_edition.mjs .github/workflows/checks.yml; then
             echo "Run the disposable App build for the selected revision"
             echo "edition=true" >> "$GITHUB_OUTPUT"
           else
@@ -88,6 +88,7 @@ jobs:
         env:
           APP_SOURCE: ${{ runner.temp }}/app.git
           T3_SOURCE: ${{ runner.temp }}/t3.git
+          APP_VERIFIER: ${{ runner.temp }}/verified-app
           CHROME: /usr/bin/google-chrome
         run: |
           tag="v$(node -p 'require("./edition/selection.json").t3.version')"
@@ -95,4 +96,8 @@ jobs:
           git init --quiet --bare "$T3_SOURCE"
           git -C "$T3_SOURCE" fetch --no-tags --depth=1 https://github.com/pingdotgg/t3code.git "refs/tags/$tag:refs/tags/$tag"
           mkdir -p "$HOME/.cache"
+          mkdir "$APP_VERIFIER"
+          git -C "$APP_SOURCE" archive "$(node -p 'require("./edition/selection.json").app')" | tar xf - -C "$APP_VERIFIER"
+          (cd "$APP_VERIFIER" && npm ci --ignore-scripts --no-audit --no-fund)
+          node --test tests/edition/verify.test.mjs
           LIBRARY_SOURCE="$CHIRALITY_LIBRARY" node edition/trial.mjs

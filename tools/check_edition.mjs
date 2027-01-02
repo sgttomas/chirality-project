@@ -26,6 +26,8 @@ for (const file of inputs) {
       `Unregistered edition input ${specifier}`);
     const target = fileURLToPath(new URL(specifier, pathToFileURL(file)));
     assert(inputs.has(target), `Import outside the edition: ${specifier}`);
+    assert(!file.startsWith(resolve("edition") + "/") || target.startsWith(resolve("edition") + "/"),
+      "The build cannot depend on its preselection verifier");
   }
 }
 

@@ -292,7 +292,14 @@ Entry files, guides, tests, development checks and the execution documents
 sit outside the application. The [evidence sheet](../instruments/basis/labels.py)
 provides named cells for the [order comparison](../instruments/work/orders.py).
 The check examines their static Python imports against the module order.
-The [App trial](../edition/README.md) uses a separate source tree.
+The [App build](../edition/README.md) uses a separate source tree.
+The [preselection check](../tools/verify/README.md) reads a separately
+prepared export of the selected App and checks Project's binding. Set
+`APP_VERIFIER` as described there to include the real App verifier in
+local tests. With no prepared export that integration reports a skip.
+The full build job prepares the export and runs the comparison explicitly.
+The command checks installed bundles only on macOS. Software checks
+cannot decide desktop trust.
 When another module gains product files, extend the coverage with its
 actual instrument or build system. Preserve the
 [interface conditions](../execution/PRODUCT_STRUCTURE.md#interface-register).

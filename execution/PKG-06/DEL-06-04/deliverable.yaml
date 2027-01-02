@@ -1,5 +1,7 @@
 id: DEL-06-04
 name: Prove both recovery routes
+checks:
+  - docs/FRONTEND_TRIALS.md#before-a-hosted-trial
 needs:
   - from: DEL-06-01
     condition: The isolated candidate and paired inventory identify the exact frontend to exercise while preserving the working combination.

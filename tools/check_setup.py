@@ -143,7 +143,7 @@ def check_paths(paths, roots):
         owners = [key for folder, key in roots.items() if path.is_relative_to(folder)]
         require(int(shared) + len(owners) == 1, f"Ambiguous or unallocated path: {path}")
         if owners:
-            require(owners[0] in {"MOD-04", "MOD-05", "MOD-07", "MOD-10", "MOD-11", "MOD-12"},
+            require(owners[0] in {"MOD-04", "MOD-05", "MOD-07", "MOD-10", "MOD-11", "MOD-12", "MOD-13"},
                     f"{path} enters {owners[0]}: add native product checks")
             product[path] = owners[0]
     return product
@@ -174,7 +174,7 @@ def check_instrument_imports(product, dependencies):
                     {"ScopeOfWork.md.example", "deliverable.yaml.example"},
                     f"Expected a delivery guide or example: {path}")
             continue
-        if owner == "MOD-12" or path.suffix == ".md":
+        if owner in {"MOD-12", "MOD-13"} or path.suffix == ".md":
             continue
         require(path.suffix == ".py", f"No source check for instrument input {path}")
         tree = ast.parse((ROOT / path).read_text(encoding="utf8"), filename=str(path))
@@ -199,7 +199,7 @@ def check_instrument_imports(product, dependencies):
 
 
 def check_trials(product, files):
-    inputs = sorted(path for path, owner in product.items() if owner == "MOD-12")
+    inputs = sorted(path for path, owner in product.items() if owner in {"MOD-12", "MOD-13"})
     print(run("node", "--experimental-vm-modules", "tools/check_edition.mjs", *inputs).strip())
     tests = {p for p in files if p.parts[0] == "tests"}
     python = sorted(p for p in tests if p.match("test_*.py"))
@@ -210,6 +210,7 @@ def check_trials(product, files):
     require(Path("tests/job/test_project.py") in python, "Missing packaged project check")
     require(Path("tests/cost/test_labour.py") in python, "Missing labour estimate check")
     require(Path("tests/edition/trial.test.mjs") in node, "Missing composition check")
+    require(Path("tests/edition/verify.test.mjs") in node, "Missing preselection check")
     print("Fast checks on every change:", *python, *node, flush=True)
     for test in python:
         subprocess.run([sys.executable, "-B", test, "-v"], cwd=ROOT, check=True)
