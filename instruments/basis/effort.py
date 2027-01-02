@@ -10,8 +10,8 @@ def number(ref):
     return f"AND(ISNUMBER({ref}),NOT(ISLOGICAL({ref})),{ref}>=0)"
 
 
-def choices(sheet, address, items):
-    rule = DataValidation(type="list", formula1=f'"{items}"', showErrorMessage=True)
+def choices(sheet, address, items, *, optional=False):
+    rule = DataValidation(type="list", formula1=f'"{items}"', showErrorMessage=True, allow_blank=optional)
     rule.error = "Choose a value from the list."
     rule.add(address)
     sheet.add_data_validation(rule)

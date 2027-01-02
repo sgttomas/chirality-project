@@ -86,9 +86,9 @@ def source_support(source, required, read, origin, refresh):
             f'EXACT({origin},"Assumed"),EXACT({origin},"Calculated")))')
 
 
-def source_choices(sheet, origin, refresh):
-    choices(sheet, origin, "Supplied,Observed,Assumed,Calculated")
-    choices(sheet, refresh, "current,stale,missing,ambiguous")
+def source_choices(sheet, origin, refresh, *, optional=False):
+    choices(sheet, origin, "Supplied,Observed,Assumed,Calculated", optional=optional)
+    choices(sheet, refresh, "current,stale,missing,ambiguous", optional=optional)
 
 
 def add_case(book, example=False):

@@ -49,7 +49,7 @@ def _passes(sheet, top, links, title):
 
 def _check_row(sheet, plan, row):
     key = f"Plan!B{row}"
-    used = f'COUNTA(Plan!B{row}:L{row},Plan!U{row}:Y{row})'
+    used = f'COUNTA(Plan!B{row}:L{row})'
     scope = f'Scope!B{row}'
     keys = span("B", "Plan")
     scope_ok = lookup(key, span("B", "Scope"), span("I", "Scope"))

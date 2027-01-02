@@ -178,8 +178,8 @@ class CombinedCase(unittest.TestCase):
 
     def test_same_duration_new_revision_and_recovery(self):
         # The drawings, access assumption and price stay the same throughout.
-        source = {"Plan!U13": "Outlet installation note", "Plan!V13": "D2", "Plan!W13": "D1",
-                  "Plan!X13": "Supplied", "Plan!Y13": "current"}
+        source = {"Plan!B32": "IO", "Plan!C32": "Outlet installation note", "Plan!D32": "D2",
+                  "Plan!E32": "D1", "Plan!F32": "Supplied", "Plan!G32": "current"}
         unchanged = {"Plan!F13": 1, "Plan!M13": 4, "Plan!O12": 3, "Plan!O14": 4,
                      "Plan!Q12": 3, "Plan!Q14": 4, "PreHire": 4500, "WorkMatches": "VALUE"}
         blocked = {**unchanged, "Plan!R13": "Check duration source", "Plan!O13": "UNKNOWN",
@@ -187,7 +187,11 @@ class CombinedCase(unittest.TestCase):
                    "HireCharge": "OPEN", "TotalCost": "OPEN", "Overview!Z6": "OPEN"}
         output = self.recalculate("P1.xlsx", {"old": (source, blocked)})
         book = load_workbook(output / "old.xlsx")
-        change(book, {"Plan!W13": "D2"})
+        for cell in ("F32", "G41"):
+            rules = [rule for rule in book["Plan"].data_validations.dataValidation if cell in rule]
+            self.assertEqual(len(rules), 1)
+            self.assertTrue(rules[0].allow_blank)
+        change(book, {"Plan!E32": "D2"})
         path = self.root / "corrected.xlsx"
         book.save(path)
         saved = calculate(self.root, "checked", [path])
